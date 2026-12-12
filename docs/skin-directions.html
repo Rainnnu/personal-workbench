@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>个人办公工作台 · 皮肤提案</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --sans:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --song:Georgia,"Songti SC","STSong","SimSun",serif;
+  --mono:Consolas,"SFMono-Regular",monospace;
+  --ink:#1b202b;--sub:#5a6373;--rule:#dfe2e8;
+  --accent:#284cde;--height:clamp(410px,52vh,518px);
+  font:15px/1.55 var(--sans);color:var(--ink);background:#f7f8fa;
+  font-variant-numeric:tabular-nums;
+}
+body,h1,h2,h3,p,dl,dd,figure{margin:0}
+a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+button{border:0;padding:0;background:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.wrap{width:min(91%,1320px);margin:auto}
+header{border-bottom:1px solid var(--rule);background:white}
+header .wrap,nav,.brand,.brand h1,.pager,.heading,.foot,.word,.bar,.pair,.line,.mini,.summary,.choices{display:flex;align-items:center}
+header .wrap,.heading,.bar,.pair,.mini,.foot{justify-content:space-between}
+header .wrap{min-height:68px;gap:24px}
+.brand,.word{gap:11px}
+.brand h1{font-size:18px;gap:14px;white-space:nowrap;letter-spacing:-.03em}
+.brand h1 small{font-weight:500;font-size:14px;color:var(--sub);border-left:1px solid var(--rule);padding-left:14px}
+.mark{display:inline-block;width:26px;height:24px;position:relative;color:inherit;flex:none}
+.mark:before,.mark:after{content:"";position:absolute;inset:0 auto 0 0;background:currentColor;width:25%;border-radius:4px}
+.mark:before{box-shadow:19px 0 var(--mark,var(--accent))}
+.mark:after{left:37%;height:64%;opacity:.55}
+nav{align-self:stretch;gap:clamp(18px,2.6vw,42px)}
+nav a{position:relative;display:flex;gap:9px;align-items:center;height:100%;font-weight:600;color:var(--sub);white-space:nowrap}
+nav i{width:15px;height:15px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #0001}
+nav a:hover,nav [aria-current]{color:#131826}
+nav [aria-current]:after{content:"";position:absolute;bottom:-1px;width:100%;height:3px;background:var(--c)}
+.compare{font-size:14px;display:flex;align-items:center;gap:10px;color:#394151}
+.compare:after{content:"↗";font:20px/1 var(--sans)}
+.compare:hover{color:var(--accent)}
+.sheet{display:none;scroll-margin-top:160px}
+.sheet:target,body:not(:has(.sheet:target)) #blue{display:block}
+.heading{gap:20px;padding:clamp(18px,3vh,36px) 0}
+.heading>div:first-child{display:flex;gap:24px;align-items:baseline}
+h2{font-size:clamp(32px,2.9vw,46px);letter-spacing:-.045em;line-height:1.25}
+.heading p{color:var(--sub);font-size:16px}
+.pager{gap:10px;white-space:nowrap}
+.pager span{font:15px var(--mono);color:#717985;padding-right:10px}
+.pager b{color:var(--ink)}
+.pager a,.close{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;border:1px solid #cfd4dc;background:white}
+.pager a:hover,.close:hover{background:#e9edf3}
+.pager a:before{content:"";border:solid currentColor;border-width:1.6px 1.6px 0 0;width:8px;height:8px;transform:translateX(-2px) rotate(45deg)}
+.pager a:first-of-type:before{transform:translateX(2px) rotate(-135deg)}
+/* 四张静态示意图共用的排版和 CSS 图标 */
+figure{
+  display:grid;position:relative;isolation:isolate;min-height:var(--height);overflow:hidden;
+  border-radius:16px;box-shadow:0 14px 34px -14px #17264e25,0 0 0 1px #17264e16;
+  font-size:14px;color:var(--fg);background:var(--paper);
+}
+figure>*{min-width:0}
+figure small,.mini,.pair,.line em,.choices{font-size:13px;color:var(--muted);font-style:normal}
+figure strong{font-weight:650}
+figure h3{font-size:22px;line-height:1.35;letter-spacing:-.02em}
+.word{font-weight:700;font-size:17px;letter-spacing:-.02em}
+.word .mark{transform:scale(.8);margin-left:-2px}
+.links{display:grid;gap:4px}
+.links>span{display:flex;gap:13px;align-items:center;padding:0 13px;height:38px;white-space:nowrap}
+.links b{margin-left:auto;font-size:13px}
+.symbol{display:inline-block;flex:none;height:15px;width:15px;border:1.5px solid;border-radius:3px;position:relative}
+.symbol:before,.symbol:after{content:"";position:absolute}
+.focus{border-radius:50%}
+.focus:before{inset:3px;border-radius:50%;background:currentColor}
+.check:before,.tick.done:before{content:"";position:absolute;width:7px;height:3px;transform:rotate(-45deg);border:solid currentColor;border-width:0 0 1.5px 1.5px;left:22%;top:26%}
+.note:before{height:1px;width:60%;left:20%;top:32%;background:currentColor;box-shadow:0 4px}
+.folder{height:12px;border-top-left-radius:0;margin-top:3px}
+.folder:before{left:-1px;top:-4px;width:53%;height:3px;border:1px solid;border-bottom:none;border-radius:2px 3px 0 0}
+.stats{border:0;border-bottom:1px solid;border-radius:0}
+.stats:before{height:7px;width:2px;bottom:2px;left:2px;background:currentColor;box-shadow:5px -5px,10px -2px}
+.info{border-radius:50%}
+.info:before{content:"i";inset:0;text-align:center;font:bold 12px/13px Georgia}
+.tick{display:inline-block;width:16px;height:16px;vertical-align:middle;position:relative;border:1.5px solid var(--check,#a2aec6);border-radius:5px;flex:none}
+.tick.done{background:var(--key);border-color:transparent;color:var(--paper)}
+.line{gap:12px;min-width:0}
+.line em{margin-left:auto}
+.mini{gap:12px}
+.add{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:8px;background:var(--key);color:white;font-size:13px;font-weight:600}
+.add:before{content:"+";font:18px/1 Arial}
+.more{letter-spacing:2px;font-weight:bold}
+.priority{color:#bf4428;font-weight:600}
+.progress{border-radius:8px;height:6px;background:var(--track,#dfe5fa);overflow:hidden}
+.progress:after{content:"";display:block;height:100%;width:40%;border-radius:inherit;background:var(--key)}
+/* 规格与选型说明 */
+.spec{display:grid;grid-template-columns:1.32fr 1fr 1fr;gap:3%;margin:clamp(20px,3.6vh,38px) 0 0}
+.spec>div+div{padding-left:8%;border-left:1px solid var(--rule)}
+.spec h3{font-size:16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.spec h3 span{font-size:14px;color:var(--key)}
+.spec p,.foot{font-size:14px;color:#4f5969;line-height:1.7}
+.spec p+p{margin-top:6px}
+.spec b{color:#272f3d;font-weight:600;margin-right:7px}
+.swatches{display:flex;gap:6px;margin-bottom:10px}
+.swatches span{flex:1;color:#525d70;font:13px var(--mono)}
+.swatches span:before{display:block;content:"";background:var(--sw);box-shadow:inset 0 0 0 1px #1c283213;height:24px;border-radius:5px;margin-bottom:5px}
+.foot{border-top:1px solid var(--rule);padding:14px 0 20px;margin-top:22px;color:#626b7b;font-size:13px;gap:15px}
+dialog{color:var(--ink);width:min(610px,92%);padding:30px;border:0;border-radius:18px;box-shadow:0 20px 70px #0b142c40}
+dialog::backdrop{background:#0d183864;backdrop-filter:blur(4px)}
+dialog h2{font-size:25px}
+dialog dl{margin:18px 0 0}
+dialog dl>div{display:grid;grid-template-columns:100px 1fr;border-top:1px solid var(--rule);padding:16px 0;gap:12px}
+dialog dt{font-weight:700}
+dialog dt:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:9px}
+dialog dd,dialog p{color:#4f5969}
+dialog p{font-size:14px;padding:15px;background:#f4f6fa;border-radius:9px}
+/* 群青日程 */
+#blue{--key:#284cde;--fg:#17254b;--paper:#fff;--muted:#586888}
+.agenda{grid-template-columns:18% 1fr 29%}
+.sky{--mark:#92caff;position:relative;isolation:isolate;background:linear-gradient(145deg,#2f59ea,#203bc2 85%);padding:26px 7% 0;color:white}
+.sky .word{padding:0 9px;margin-bottom:28px}
+.sky .links>span{color:#edf3ff;border-radius:9px}
+.sky .links .on{background:#fff;color:var(--key);font-weight:700}
+.orbit{position:absolute;inset:auto 0 0;height:38%;z-index:-1;overflow:hidden;background:
+ radial-gradient(circle at 66% 47%,white 0 1px,transparent 2px),
+ radial-gradient(circle at 83% 29%,#fff 0 1px,transparent 2px),
+ radial-gradient(circle at 21% 39%,#fff 0 1px,transparent 2px),
+ radial-gradient(circle at 76% 75%,#95d4ff 0 2px,transparent 3px)}
+.orbit i,.orbit:before,.orbit:after{content:"";position:absolute;height:52%;width:155%;left:-29%;bottom:1%;border-radius:50%;border:1px solid #ddf0ff80;transform:rotate(-26deg)}
+.orbit i{background:linear-gradient(180deg,#83cbff66,#81bbff00 72%);bottom:-12%}
+.orbit:after{bottom:-24%;background:linear-gradient(180deg,#9dd9ffa6,#769bff00)}
+.orbit b{position:absolute;width:24%;aspect-ratio:1;bottom:25%;left:32%;background:linear-gradient(135deg,#fff 18%,#abcfff 56%,#2c53e6 90%);border-radius:50%;box-shadow:0 0 20px #a2dcff55}
+.orbit em{position:absolute;width:15px;height:15px;left:56%;top:27%;background:#f4ffff;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+.cal{padding:24px 5%;display:flex;flex-direction:column;gap:16px}
+.cal h3 small{font-weight:500;margin-left:12px}
+.week{display:flex;justify-content:space-between;padding-bottom:15px;border-bottom:1px solid #e5eafa}
+.week span{display:grid;text-align:center;gap:2px;font-size:13px;color:var(--muted);padding:6px 0;width:12%;border-radius:10px}
+.week b{font-size:16px;color:var(--fg)}
+.week .current,.week .current b{background:var(--key);color:white}
+.days{flex:auto;display:grid;grid-template-rows:2fr 1fr 1fr;gap:6px}
+.day{display:grid;position:relative;grid-template-columns:78px 1fr;align-items:stretch}
+.day:not(:last-child):before{content:"";position:absolute;left:60px;top:50%;bottom:calc(-50% - 6px);width:1px;background:#d7def4}
+.day:first-child:before{top:25%;bottom:calc(-25% - 6px)}
+.day>strong{position:relative;display:flex;align-items:center;color:var(--muted)}
+.day:first-child>strong{height:50%;color:var(--key)}
+.day>strong:after{content:"";position:absolute;top:calc(50% - 4.5px);left:56px;width:7px;height:7px;background:white;border:1px solid #9eaecf;border-radius:50%}
+.day:first-child>strong:after{background:currentColor;border-color:currentColor;box-shadow:0 0 0 4px #e8efff}
+.day>div{display:grid;grid-auto-rows:1fr}
+.day .line{padding:0 13px;min-height:44px;border-radius:10px;font-size:15px}
+.day .selected{background:#eaf0ff;color:var(--key);--check:var(--key);font-weight:600}
+.day .selected em{color:var(--key);font-weight:500}
+.detail{padding:28px 9%;background:#f0f4ff;border-left:1px solid #e3e9fc}
+.detail h3{margin:22px 0 18px;font-size:21px}
+.detail .pair{min-height:34px}
+.detail .pair b{color:var(--fg);font-weight:600}
+.detail .pair .priority{color:#b54330}
+.detail .progress{margin:7px 0 16px}
+.related{border-top:1px solid #d9e1f6;margin-top:19px;padding-top:14px}
+.related .line{min-height:30px;font-size:13px}
+.related s{color:var(--muted)}
+.related .tick{border-radius:50%}
+/* 杏仁看板 */
+#peach{--key:#ac4421;--fg:#3c3029;--paper:#f6efe5;--muted:#736054}
+.board{grid-template-columns:76px 1fr;grid-template-rows:1fr auto}
+.rail{grid-row:1/3;padding:24px 0;background:#48372f;color:#fcecdf;--mark:#ff9569;text-align:center}
+.rail .links{margin-top:28px;justify-items:center;gap:10px}
+.rail .links span{width:42px;height:42px;justify-content:center;padding:0}
+.rail .on{background:#ffbc91;color:#48372f;border-radius:14px}
+.projects{padding:20px 3% 14px;display:flex;flex-direction:column}
+.projects .add{border-radius:24px}
+.lanes{flex:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:2.2%;margin-top:12px}
+.lane{min-width:0;display:flex;flex-direction:column;gap:10px}
+.lane .mini{justify-content:flex-start;gap:9px;color:var(--fg);font-size:15px}
+.lane .mini:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--dot)}
+.lane .mini span{color:var(--muted);margin-left:auto;font-size:13px}
+.tile{padding:14px 17px;background:#fffcf8;border-radius:18px;box-shadow:0 3px 8px #63351512}
+.tile.first{flex:auto;display:flex;flex-direction:column}
+.tile .line{font-size:16px;font-weight:600;--check:#af9b8b}
+.tile small{display:block;margin-top:6px}
+.tile.chosen{outline:2px solid var(--key);outline-offset:-2px}
+.art{flex:1;min-height:54px;position:relative;overflow:hidden;border-radius:12px;margin:0 0 10px}
+.dunes{background:radial-gradient(circle at 66% 45%,#fff9df 0 20px,transparent 21px),#ffcc99}
+.dunes:before,.dunes:after{content:"";position:absolute;bottom:-55%;left:-20%;width:110%;height:110%;border-radius:50%;background:#e68a5a;transform:rotate(7deg)}
+.dunes:after{left:30%;background:#ab4826;transform:rotate(-12deg)}
+.arch{background:linear-gradient(120deg,#c0d1bf 35%,#e6ead6 35%)}
+.arch:after{content:"";position:absolute;inset:10% 23% 0;background:repeating-radial-gradient(ellipse at 50% 115%,#325c50 0 9px,#f4ebce 10px 17px);border-radius:100px 100px 0 0}
+.fold{background:repeating-linear-gradient(54deg,#edb166 0 30px,#ffdc96 31px 60px)}
+.fold:after{content:"";position:absolute;inset:0;background:#9e572d;clip-path:polygon(0 26%,35% 69%,74% 9%,100% 78%,100% 100%,0 100%)}
+.summary{gap:4%;background:#fffcf8;border-top:1px solid #dfd1c3;padding:15px 3%}
+.summary strong{font-size:16px}
+.summary div{display:grid;gap:4px}
+.summary div:first-child{border-right:1px solid #dfd1c3;padding-right:5%}
+.summary div:last-child{flex:1}
+.summary .progress{--track:#f4e3d5}
+/* 夜航清单 */
+#night{--key:#c1ef79;--fg:#eef4f5;--paper:#131c26;--muted:#a3b4c3}
+#night .spec h3 span{color:#416222}
+.console{grid-template-columns:19% 1fr;--check:#8194a4}
+.filters{background:#1c2835;padding:24px 10%;--mark:var(--key)}
+.filters .word{color:var(--key);margin-bottom:30px}
+.filters .links{gap:2px}
+.filters .links>span{height:34px;padding:0 9px;font-size:13px;color:#d2dce7;border-radius:4px}
+.filters .links .on{color:var(--key);background:#314435}
+.filters hr{border:0;border-top:1px solid #384652;margin:18px 0}
+.filters .pair{height:29px}
+.filters .pair b,.matrix em,.matrix code,.readout b{font:14px var(--mono);color:inherit}
+.ledger{display:flex;flex-direction:column;padding:21px 3%}
+.ledger .add{border-radius:4px;color:#16231b}
+.choices{gap:22px;margin:17px 0 8px}
+.choices b{color:var(--key);border-bottom:2px solid;padding-bottom:3px}
+.matrix{display:grid;flex:1;grid-template-columns:minmax(0,1fr) 17% 16% 14% 11%;align-items:center;min-height:36px;border-bottom:1px solid #2c3845;padding:0 14px}
+.matrix.head{color:var(--muted);font-size:13px;min-height:28px}
+.matrix .tick{border-radius:3px;margin-right:12px}
+.matrix code{color:var(--muted)}
+.matrix .urgent{color:#ff9d82}
+.matrix.pick{color:var(--key);background:#293a36;box-shadow:inset 3px 0 var(--key);border:0;--check:var(--key)}
+.readout{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.1fr;gap:15px;padding:14px 5%;background:#202f35;border-bottom:1px solid #3a494f}
+.readout>div{display:grid;gap:6px}
+.readout .progress{--track:#475658;border-radius:0;margin-top:6px;mask:repeating-linear-gradient(90deg,black 0 calc(20% - 3px),transparent calc(20% - 3px) 20%)}
+.readout .progress:after{border-radius:0}
+/* 朱墨头版 */
+#red{--key:#b62f24;--fg:#262521;--paper:#faf8f1;--muted:#706d65}
+.edition{grid-template-columns:13% 33% 1fr;padding:26px 0;--rule:#d5d0c3}
+.edition>div{padding-inline:clamp(20px,2.3vw,40px)}
+.edition>div+div{border-left:1px solid var(--rule)}
+.almanac{display:flex;flex-direction:column;align-items:center;gap:14px}
+.date{text-align:center;border-bottom:3px double var(--fg);padding-bottom:18px;width:100%}
+.date b{display:block;font:64px/1.2 var(--song);color:var(--key)}
+.almanac .links>span{padding:0;height:34px}
+.almanac .links .on{color:var(--key);font-weight:bold}
+.almanac .links .on:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;margin-left:-19px}
+.column{display:flex;flex-direction:column}
+.column .bar{border-bottom:2px solid;padding-bottom:14px}
+.column h3,.column .line,.feature h3{font-family:var(--song)}
+.column .line{flex:1;min-height:56px;border-bottom:1px solid var(--rule);font-size:17px;gap:12px}
+.column .line i{border-radius:50%;--check:#aea799}
+.column .line.active{color:var(--key);font-weight:700;--check:var(--key)}
+.column .line.active i{background:var(--key);border:3px solid var(--paper);outline:1px solid var(--key)}
+.feature{display:flex;flex-direction:column;position:relative;isolation:isolate}
+.feature .mini{border-top:2px solid var(--fg);padding-top:12px}
+.feature .mini strong{color:var(--key)}
+.feature h3{font-size:clamp(32px,3.2vw,50px);margin:26px 0 12px;font-weight:700;letter-spacing:.01em}
+.feature .meta{color:var(--muted);word-spacing:12px}
+.feature p{font:17px/1.85 var(--song);margin-top:18px}
+.seal{font:700 16px/1.1 var(--song);padding:5px 3px;color:var(--key);border:2px solid;writing-mode:vertical-rl;transform:rotate(4deg);position:absolute;bottom:8%;right:9%}
+.land{position:relative;flex:1;min-height:126px;overflow:hidden;background:radial-gradient(circle at 74% 36%,#c9452f 0 30px,transparent 31px)}
+.land i{position:absolute;inset:0;background:linear-gradient(#859597,#e9e7d900 94%);clip-path:polygon(0 37%,9% 24%,13% 32%,15% 31%,22% 48%,26% 43%,30% 53%,37% 38%,47% 61%,52% 54%,58% 63%,76% 50%,91% 35%,94% 39%,100% 27%,100% 100%,0 100%)}
+.land i+i{transform:scaleX(-1) translateY(15%);background:linear-gradient(#495d60,#ebe7da 84%)}
+.land i:last-child{transform:translateY(31%);background:linear-gradient(150deg,#223b40 10%,#9fa9a5 49%,#f2f0e6 72%)}
+.land b{position:absolute;left:46%;top:27%;transform:rotate(-9deg);color:#414342}
+.land b:after,.land b:before{content:"";position:absolute;width:12px;height:6px;border-radius:50%;border-top:2px solid;transform:rotate(18deg)}
+.land b:after{left:10px;transform:rotate(-18deg)}
+.land b:nth-child(2){top:16%;left:52%;transform:scale(.68) rotate(12deg)}
+.land b:nth-child(3){top:35%;left:53%;transform:scale(.5)}
+@media(max-height:860px) and (min-width:901px){
+  :root{--height:clamp(374px,51vh,410px)}
+  header .wrap{min-height:56px}
+  .heading{padding:16px 0}
+  .spec{margin-top:20px}
+  .spec h3{margin-bottom:6px}
+  .spec p{line-height:1.55}
+  .swatches{margin-bottom:6px}
+  .swatches span:before{height:19px}
+  .foot{margin-top:12px;padding:8px 0}
+  .cal,.detail,.sky,.filters,.ledger,.edition{padding-block:17px}
+  .detail h3{margin:12px 0}
+  .related{margin-top:10px;padding-top:8px}
+  .related .line{min-height:28px}
+  .detail .pair{min-height:29px}
+  .cal{gap:10px}
+  .week{padding-bottom:10px}
+  .links>span{height:33px}
+  .sky .word,.filters .word{margin-bottom:14px}
+  .filters hr{margin:12px 0}
+  .filters .pair{height:24px}
+  .tile{padding:10px 13px}
+  .summary{padding-block:12px}
+  .choices{margin-top:9px}
+  .readout{padding-block:9px}
+  .matrix{min-height:32px}
+  .filters .links>span{height:31px}
+  .column .line{min-height:48px}
+  .feature h3{margin-top:16px}
+}
+@media(max-height:740px) and (min-width:901px){
+  header .wrap{min-height:50px}
+  .heading{padding:11px 0}
+  h2{font-size:32px}
+  .spec{margin-top:15px}
+  .spec p{line-height:1.45}
+  .spec p+p{margin-top:3px}
+  .readout,.ledger,.filters,.detail,.sky,.edition{padding-block:10px}
+  .projects{padding-block:12px}
+  .matrix{min-height:30px}
+  .related .line{min-height:25px}
+  .rail{padding-block:14px}
+  .rail .links{margin-top:16px}
+}
+@media(max-width:1150px){
+  .wrap{width:94%}
+  nav{gap:18px}
+  .brand h1 small{display:none}
+  .spec{gap:2%;grid-template-columns:1.25fr 1fr 1fr}
+  .spec>div+div{padding-left:6%}
+  .cal{padding-inline:4%}
+  .detail{padding-inline:7%}
+  .day{grid-template-columns:68px 1fr}
+  .day .line{gap:8px;padding-inline:9px}
+  .edition>div{padding-inline:18px}
+  .sky .word{padding-inline:0}
+  .filters{padding-inline:7%}
+  .sky .links>span,.filters .links>span{padding-inline:8px;gap:9px}
+  .tile .line{font-size:15px;gap:7px}
+}
+@media(max-width:900px){
+  header .wrap{flex-wrap:wrap;padding-top:14px;gap:6px}
+  nav{order:3;width:100%;justify-content:space-between;height:46px}
+  .heading{padding:20px 0}
+  .heading>div:first-child{display:block}
+  .heading p{margin-top:5px;font-size:14px}
+  .spec{grid-template-columns:1fr 1fr;gap:20px}
+  .spec>div:first-child{grid-column:1/-1}
+  .spec>div+div{padding:0;border:none}
+  .spec>div{border-top:1px solid var(--rule);padding-top:14px}
+  .agenda,.console{grid-template-columns:1fr}
+  .sky,.filters,.rail{display:flex;align-items:center;justify-content:space-between;padding:14px 3%;gap:10px;grid-row:auto}
+  .sky .word,.filters .word,.rail .links{margin:0}
+  .orbit,.filters hr,.filters .pair,.filters small{display:none}
+  .links{display:flex;justify-content:space-between}
+  .links>span:nth-child(n+5),.links b{display:none}
+  .cal{padding:18px 4%}
+  .detail{padding:18px 4%;display:grid;grid-template-columns:1fr 1fr;column-gap:8%;border:0}
+  .detail h3{margin:8px 0}
+  .related{grid-column:2;grid-row:1/7;margin:0;padding:0;border:none}
+  .board{grid-template-columns:1fr;grid-template-rows:auto}
+  .rail .links>span{width:36px;height:36px}
+  .summary{gap:3%}
+  .tile{padding:10px}
+  .tile .line{font-size:14px}
+  .edition{grid-template-columns:16% 34% 1fr}
+  .almanac .links{display:grid}
+  .almanac .links>span{display:flex}
+  .column .line{font-size:15px;gap:7px}
+  .foot{flex-wrap:wrap}
+}
+@media(max-width:700px){
+  .wrap{width:92%}
+  .brand h1{font-size:16px}
+  .brand{gap:7px}
+  .brand .mark{transform:scale(.8)}
+  nav{gap:0}
+  nav a{gap:5px;font-size:14px}
+  nav i{width:10px;height:10px}
+  .compare{font-size:13px;gap:4px}
+  .heading{position:relative}
+  .heading p{padding-top:6px}
+  .pager{position:absolute;top:22px;right:0;gap:6px}
+  .pager a{width:32px;height:32px}
+  .pager span{padding-right:3px;font-size:13px}
+  .spec,.detail{display:block}
+  .spec>div+div{margin-top:18px;padding-top:14px;border-top:1px solid var(--rule)}
+  .swatches span{font-size:12px}
+  figure{border-radius:12px}
+  .sky,.filters,.rail{padding:12px 4%}
+  .sky .links>span,.filters .links>span{justify-content:center;width:34px}
+  .sky .nav-text,.filters .nav-text,.cal h3 small,.day .line em{display:none}
+  .word{font-size:15px;gap:5px}
+  .day .line{font-size:14px}
+  .day>strong{font-size:13px}
+  .related{margin-top:12px}
+  .detail h3{margin-block:14px}
+  .lanes{display:block}
+  .lane+.lane{margin-top:14px}
+  .projects{padding:18px 4%}
+  .art{min-height:70px}
+  .tile{padding:14px}
+  .summary{display:grid;grid-template-columns:1fr 1fr;padding:18px 5%;gap:14px}
+  .summary div:first-child{border:none;padding:0}
+  .choices{gap:13px}
+  .matrix{padding:0 8px;grid-template-columns:1fr 17% 19%;font-size:13px;min-height:44px}
+  .matrix>:nth-child(2),.matrix>:nth-child(5){display:none}
+  .matrix .tick{margin-right:6px}
+  .matrix code,.matrix em{font-size:13px}
+  .readout{grid-template-columns:1fr 1fr}
+  .edition{display:flex;flex-direction:column;padding-top:0}
+  .edition>div+div{border:none}
+  .almanac{flex-direction:row;border-bottom:1px solid var(--rule);padding-block:12px}
+  .date{width:auto;padding:0;border:none}
+  .date b{font-size:30px}
+  .date small,.almanac .links>span:nth-child(n+4){display:none}
+  .almanac .links{display:flex;flex:1}
+  .almanac .links .on:before{display:none}
+  .column{padding-block:18px}
+  .column .line{min-height:42px}
+  .feature .mini{border:none}
+  .land{margin-top:16px}
+  dialog{padding:22px}
+  dialog dl>div{grid-template-columns:1fr;gap:5px}
+}
+@media(max-width:370px){
+  nav i,.word .mark{display:none}
+  .swatches span{font-size:11px}
+  .summary,.spec p{font-size:13px}
+  .choices{gap:8px}
+}
+@media print{
+  @page{size:A4 landscape;margin:8mm}
+  :root{--height:390px;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  header,.foot,.pager{display:none}
+  .wrap{width:100%}
+  .sheet,.sheet:target{display:block;break-after:page}
+  .sheet:last-child{break-after:auto}
+  .heading{padding:8px 0 16px}
+  .spec{margin-top:18px}
+  figure{box-shadow:none;border:1px solid var(--rule)}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><i class="mark"></i><h1>个人办公工作台<small>皮肤提案</small></h1></div>
+    <nav aria-label="选择方向">
+      <a href="#blue" style="--c:#284CDE" aria-current="page"><i></i>群青日程</a>
+      <a href="#peach" style="--c:#AC4421"><i></i>杏仁看板</a>
+      <a href="#night" style="--c:#3D604A"><i></i>夜航清单</a>
+      <a href="#red" style="--c:#B62F24"><i></i>朱墨头版</a>
+    </nav>
+    <button class="compare" aria-haspopup="dialog">现有皮肤建议</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="sheet" id="blue" aria-labelledby="h-blue">
+    <div class="heading">
+      <div><h2 id="h-blue">群青日程</h2><p>用一周刻度和每日清单，提前看清哪天最忙。</p></div>
+      <div class="pager">
+        <span><b>01</b> / 04</span>
+        <a href="#red" aria-label="上一个方向"></a>
+        <a href="#peach" aria-label="下一个方向"></a>
+      </div>
+    </div>
+    <figure class="agenda" aria-label="静态示意图，左侧导航、中间按日期排列任务、右侧展示选中任务">
+      <div class="sky">
+        <div class="word"><i class="mark"></i>个人工作台</div>
+        <div class="links">
+          <span><i class="symbol focus"></i><span class="nav-text">今日焦点</span></span>
+          <span class="on"><i class="symbol check"></i><span class="nav-text">今天待办</span><b>2</b></span>
+          <span><i class="symbol note"></i><span class="nav-text">灵感速记</span></span>
+          <span><i class="symbol folder"></i><span class="nav-text">项目跟进</span></span>
+          <span><i class="symbol stats"></i><span class="nav-text">每周复盘</span></span>
+          <span><i class="symbol info"></i><span class="nav-text">数据说明</span></span>
+        </div>
+        <div class="orbit" aria-hidden="true"><i></i><b></b><em></em></div>
+      </div>
+      <div class="cal">
+        <div class="bar"><h3>本周日程<small>2026 年 5 月</small></h3><span class="add">新建任务</span></div>
+        <div class="week"><span>一<b>11</b></span><span>二<b>12</b></span><span class="current">三<b>13</b></span><span>四<b>14</b></span><span>五<b>15</b></span><span>六<b>16</b></span><span>日<b>17</b></span></div>
+        <div class="days">
+          <div class="day"><strong>今天</strong><div>
+            <div class="line selected"><i class="tick"></i>确认展览主视觉<em>春季展览</em></div>
+            <div class="line"><i class="tick"></i>整理访谈录音<em>城市手记</em></div>
+          </div></div>
+          <div class="day"><strong>明天</strong><div>
+            <div class="line"><i class="tick"></i>校对导览手册<em>春季展览</em></div>
+          </div></div>
+          <div class="day"><strong>周五</strong><div>
+            <div class="line"><i class="tick"></i>发送印刷清单<em>月刊编辑</em></div>
+          </div></div>
+        </div>
+      </div>
+      <div class="detail">
+        <div class="mini"><strong>任务详情</strong><span class="more">•••</span></div>
+        <h3>确认展览主视觉</h3>
+        <div class="pair">截止日期<b>5 月 13 日 · 今天</b></div>
+        <div class="pair">优先级<b class="priority">P1 · 紧急重要</b></div>
+        <div class="pair">所属项目<b>春季展览</b></div>
+        <div class="related">
+          <div class="pair">项目进度<b>2 / 5</b></div>
+          <div class="progress"></div>
+          <div class="line"><i class="tick done"></i><s>收集参展作品</s></div>
+          <div class="line"><i class="tick done"></i><s>整理场地尺寸</s></div>
+          <div class="line"><i class="tick"></i>确认展览主视觉</div>
+          <div class="line"><i class="tick"></i>校对导览手册</div>
+          <div class="line"><i class="tick"></i>跟进海报打样</div>
+        </div>
+      </div>
+    </figure>
+    <div class="spec">
+      <div>
+        <h3>配色与规格</h3>
+        <div class="swatches"><span style="--sw:#284CDE">#284CDE</span><span style="--sw:#17254B">#17254B</span><span style="--sw:#F0F4FF">#F0F4FF</span><span style="--sw:#FFFFFF">#FFFFFF</span><span style="--sw:#B54330">#B54330</span></div>
+        <p>微软雅黑 / 苹方，标题 22、任务 15、注释 13 px。圆角 10 px，无阴影。舒适行高 48 px，紧凑 38 px。</p>
+      </div>
+      <div><h3>版式变化</h3><p>侧栏保留六个入口。待办页把新增表单收进「新建」，顶部横排一周，任务按截止日分组。右栏常驻任务详情和项目进度。</p><p>窄屏把详情移到清单下方，逾期与无日期任务另列。</p></div>
+      <div>
+        <h3>实现成本<span>中 · 3 至 4 人日</span></h3>
+        <p><b>素材</b>周历和星轨用 CSS，外部资源 0 KB。</p>
+        <p><b>回归</b>跨周、跨月和顺延后核对日期与计数，检查选中任务是否仍在正确分组。</p>
+      </div>
+    </div>
+  </section>
+  <section class="sheet" id="peach" aria-labelledby="h-peach">
+    <div class="heading">
+      <div><h2 id="h-peach">杏仁看板</h2><p>把不同项目摊开在桌面上，适合来回切换工作。</p></div>
+      <div class="pager">
+        <span><b>02</b> / 04</span>
+        <a href="#blue" aria-label="上一个方向"></a>
+        <a href="#night" aria-label="下一个方向"></a>
+      </div>
+    </div>
+    <figure class="board" aria-label="静态示意图，图标导航、三列项目任务卡片和底部详情">
+      <div class="rail">
+        <i class="mark"></i>
+        <div class="links">
+          <span aria-label="今日焦点"><i class="symbol focus"></i></span>
+          <span class="on" aria-label="今天待办"><i class="symbol check"></i></span>
+          <span aria-label="灵感速记"><i class="symbol note"></i></span>
+          <span aria-label="项目跟进"><i class="symbol folder"></i></span>
+          <span aria-label="每周复盘"><i class="symbol stats"></i></span>
+          <span aria-label="数据说明"><i class="symbol info"></i></span>
+        </div>
+      </div>
+      <div class="projects">
+        <div class="bar"><h3>项目看板</h3><span class="add">新建任务</span></div>
+        <div class="lanes">
+          <div class="lane" style="--dot:#d76639">
+            <div class="mini"><strong>春季展览</strong><span>待办 3</span></div>
+            <div class="tile first chosen">
+              <div class="art dunes"></div>
+              <div class="line"><i class="tick"></i>确认展览主视觉</div>
+              <small>今天　·　P1</small>
+            </div>
+            <div class="tile"><div class="line"><i class="tick"></i>校对导览手册</div><small>明天　·　P2　　另有 1 件</small></div>
+          </div>
+          <div class="lane" style="--dot:#477763">
+            <div class="mini"><strong>城市手记</strong><span>待办 2</span></div>
+            <div class="tile first">
+              <div class="art arch"></div>
+              <div class="line"><i class="tick"></i>整理访谈录音</div>
+              <small>今天　·　P2</small>
+            </div>
+            <div class="tile"><div class="line"><i class="tick"></i>补拍街区照片</div><small>5 月 18 日　·　P2</small></div>
+          </div>
+          <div class="lane" style="--dot:#d89b32">
+            <div class="mini"><strong>月刊编辑</strong><span>待办 2</span></div>
+            <div class="tile first">
+              <div class="art fold"></div>
+              <div class="line"><i class="tick"></i>发送印刷清单</div>
+              <small>周五　·　P2</small>
+            </div>
+            <div class="tile"><div class="line"><i class="tick"></i>列出六月选题</div><small>无日期　·　P2</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="summary">
+        <div><small>任务详情</small><strong>确认展览主视觉</strong></div>
+        <div><small>所属项目</small>春季展览</div>
+        <div><small>截止日期</small>5 月 13 日</div>
+        <div><small>优先级</small><b class="priority">P1 · 紧急重要</b></div>
+        <div><small>项目进度　2 / 5</small><div class="progress"></div></div>
+      </div>
+    </figure>
+    <div class="spec">
+      <div>
+        <h3>配色与规格</h3>
+        <div class="swatches"><span style="--sw:#AC4421">#AC4421</span><span style="--sw:#48372F">#48372F</span><span style="--sw:#F6EFE5">#F6EFE5</span><span style="--sw:#FFFCF8">#FFFCF8</span><span style="--sw:#325C50">#325C50</span></div>
+        <p>微软雅黑 / 苹方，标题 22、卡题 16、注释 13 px。圆角 18 px，阴影 0 3px 8px #63351512。卡距 10 px，紧凑时隐藏图案。</p>
+      </div>
+      <div><h3>版式变化</h3><p>导航缩成图标栏。待办按所属项目分列，未关联任务单列，列内按优先级排序。底栏显示选中卡的详情。</p><p>窄屏按项目纵向堆叠，保留项目筛选。</p></div>
+      <div>
+        <h3>实现成本<span>高 · 4 至 6 人日</span></h3>
+        <p><b>素材</b>三款卡面用 CSS，外部资源 0 KB。</p>
+        <p><b>回归</b>删除项目后核对未关联列，覆盖空列、超长标题、项目过多和筛选后焦点恢复。</p>
+      </div>
+    </div>
+  </section>
+  <section class="sheet" id="night" aria-labelledby="h-night">
+    <div class="heading">
+      <div><h2 id="h-night">夜航清单</h2><p>让优先级、日期和顺延次数上下对齐，方便逐行核对。</p></div>
+      <div class="pager">
+        <span><b>03</b> / 04</span>
+        <a href="#peach" aria-label="上一个方向"></a>
+        <a href="#red" aria-label="下一个方向"></a>
+      </div>
+    </div>
+    <figure class="console" aria-label="静态示意图，侧边筛选、紧凑任务表和行内详情">
+      <div class="filters">
+        <div class="word"><i class="mark"></i>个人工作台</div>
+        <div class="links">
+          <span><i class="symbol focus"></i><span class="nav-text">今日焦点</span></span>
+          <span class="on"><i class="symbol check"></i><span class="nav-text">今天待办</span></span>
+          <span><i class="symbol note"></i><span class="nav-text">灵感速记</span></span>
+          <span><i class="symbol folder"></i><span class="nav-text">项目跟进</span></span>
+          <span><i class="symbol stats"></i><span class="nav-text">每周复盘</span></span>
+          <span><i class="symbol info"></i><span class="nav-text">数据说明</span></span>
+        </div>
+        <hr>
+        <small>按优先级筛选</small>
+        <div class="pair">紧急重要<b>01</b></div>
+        <div class="pair">重要不紧急<b>05</b></div>
+        <div class="pair">紧急不重要<b>01</b></div>
+      </div>
+      <div class="ledger">
+        <div class="bar"><h3>任务清单</h3><span class="add">新建任务</span></div>
+        <div class="choices"><b>全部</b>今天　2<span>逾期</span><span>即将到来</span><span>已完成</span></div>
+        <div class="matrix head"><span>任务标题</span><span>所属项目</span><span>优先级 ↑</span><span>截止</span><span>顺延</span></div>
+        <div class="matrix pick"><span><i class="tick"></i>确认展览主视觉</span><span>春季展览</span><em class="urgent">P1</em><code>05/13</code><code>1</code></div>
+        <div class="readout">
+          <div><small>任务详情</small>春季展览</div>
+          <div><small>创建日期</small><b>2026/05/08</b></div>
+          <div><small>顺延次数</small><b>01</b></div>
+          <div><small>项目进度　2 / 5</small><div class="progress"></div></div>
+        </div>
+        <div class="matrix"><span><i class="tick"></i>整理访谈录音</span><span>城市手记</span><em>P2</em><code>05/13</code><code>0</code></div>
+        <div class="matrix"><span><i class="tick"></i>校对导览手册</span><span>春季展览</span><em>P2</em><code>05/14</code><code>0</code></div>
+        <div class="matrix"><span><i class="tick"></i>发送印刷清单</span><span>月刊编辑</span><em>P2</em><code>05/15</code><code>2</code></div>
+        <div class="matrix"><span><i class="tick"></i>补拍街区照片</span><span>城市手记</span><em>P2</em><code>05/18</code><code>0</code></div>
+        <div class="matrix"><span><i class="tick"></i>列出六月选题</span><span>月刊编辑</span><em>P2</em><code>无日期</code><code>0</code></div>
+        <div class="matrix"><span><i class="tick"></i>跟进海报打样</span><span>春季展览</span><em>P3</em><code>05/21</code><code>0</code></div>
+      </div>
+    </figure>
+    <div class="spec">
+      <div>
+        <h3>配色与规格</h3>
+        <div class="swatches"><span style="--sw:#131C26">#131C26</span><span style="--sw:#1C2835">#1C2835</span><span style="--sw:#EEF4F5">#EEF4F5</span><span style="--sw:#C1EF79">#C1EF79</span><span style="--sw:#FF9D82">#FF9D82</span></div>
+        <p>微软雅黑 / 苹方配 Consolas 数字。标题 22、行文 14、列名 13 px。圆角 4 px，无阴影。标准行高 36 px，紧凑 30 px。</p>
+      </div>
+      <div><h3>版式变化</h3><p>侧栏加优先级筛选，新增入口收进表头。任务改为定宽字段表，选中行下展开详情，其他行保持单行。</p><p>窄屏把项目和顺延次数收进详情。</p></div>
+      <div>
+        <h3>实现成本<span>中 · 2 至 3 人日</span></h3>
+        <p><b>素材</b>用系统字体与 CSS 刻度，外部资源 0 KB。</p>
+        <p><b>回归</b>区分展开与标题行内编辑，测试回车、Esc、撤销和深浅模式下的键盘焦点。</p>
+      </div>
+    </div>
+  </section>
+  <section class="sheet" id="red" aria-labelledby="h-red">
+    <div class="heading">
+      <div><h2 id="h-red">朱墨头版</h2><p>把最重要的一件事放大到头版，留出专心阅读的空间。</p></div>
+      <div class="pager">
+        <span><b>04</b> / 04</span>
+        <a href="#night" aria-label="上一个方向"></a>
+        <a href="#blue" aria-label="下一个方向"></a>
+      </div>
+    </div>
+    <figure class="edition" aria-label="静态示意图，日期导航、今日待办和右侧大幅任务详情">
+      <div class="almanac">
+        <div class="date"><small>二〇二六年</small><b>13</b><small>五月 · 星期三</small></div>
+        <div class="links">
+          <span class="on"><span class="nav-text">今日焦点</span></span>
+          <span><span class="nav-text">今天待办</span></span>
+          <span><span class="nav-text">灵感速记</span></span>
+          <span><span class="nav-text">项目跟进</span></span>
+          <span><span class="nav-text">每周复盘</span></span>
+          <span><span class="nav-text">数据说明</span></span>
+        </div>
+      </div>
+      <div class="column">
+        <div class="bar"><h3>今日清单</h3><small>待办 2 件</small></div>
+        <div class="line active"><i class="tick"></i>确认展览主视觉<em>P1</em></div>
+        <div class="line"><i class="tick"></i>整理访谈录音<em>P2</em></div>
+        <div class="line"><i class="tick done"></i><s>整理场地尺寸</s><em>完成</em></div>
+        <div class="line"><i class="tick done"></i><s>收集参展作品</s><em>完成</em></div>
+      </div>
+      <div class="feature">
+        <div class="mini"><strong>今日首要任务</strong><span>春季展览　·　已完成 2 / 5</span></div>
+        <h3>确认展览主视觉</h3>
+        <div class="meta">今日截止 / 紧急重要 / 顺延 1 次</div>
+        <p><strong>项目下一步</strong>　对照场地尺寸确认海报比例，把选定的方案发给印厂打样。</p>
+        <div class="land" aria-hidden="true"><b></b><b></b><b></b><i></i><i></i><i></i></div>
+        <span class="seal">春展</span>
+      </div>
+    </figure>
+    <div class="spec">
+      <div>
+        <h3>配色与规格</h3>
+        <div class="swatches"><span style="--sw:#B62F24">#B62F24</span><span style="--sw:#262521">#262521</span><span style="--sw:#FAF8F1">#FAF8F1</span><span style="--sw:#D5D0C3">#D5D0C3</span><span style="--sw:#495D60">#495D60</span></div>
+        <p>宋体 / 华文宋体配 Georgia，主标题 44、列表 17、注释 13 px。直角，无阴影。宽松行高 60 px，紧凑 46 px。</p>
+      </div>
+      <div><h3>版式变化</h3><p>今日焦点改为左侧日历与导航、中间今日清单、右侧头版。头版展示选中任务和关联项目的下一步。</p><p>单栏或窄屏时，头版移到清单下方。</p></div>
+      <div>
+        <h3>实现成本<span>中 · 3 至 4 人日</span></h3>
+        <p><b>素材</b>山景与印章用 CSS，系统宋体，外部资源 0 KB。</p>
+        <p><b>回归</b>验证无任务、无关联项目和长标题换行，确保逾期与卡点提醒不被头版挤走。</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap foot">
+  <span>静态示意 · 使用虚构任务，离线可阅。工期按单人完成明暗两套、窄屏适配与回归估算。</span>
+  <span>仅调整界面，沿用本地 JSON 与 CSV 读写。</span>
+</footer>
+<dialog aria-labelledby="suggestions">
+  <div class="bar"><h2 id="suggestions">现有皮肤建议</h2><button class="close" aria-label="关闭建议">✕</button></div>
+  <dl>
+    <div style="--c:#b8502e"><dt>Claude</dt><dd>保留暖纸底与衬线标题。把焦点页问候图压到两行高度，把逾期和卡点提前到首屏。减淡棕色标签背景，红色留给逾期。</dd></div>
+    <div style="--c:#0969da"><dt>GitHub</dt><dd>把待办筛选和列表合进同一块描边面板。优先级、截止日期按列对齐，项目链接沿用蓝色，窄屏将字段折回标题下。</dd></div>
+    <div style="--c:#7c5cff"><dt>Linear</dt><dd>给紧凑列表预留固定的操作区，避免悬停时标题跳动。暗色下提亮日期和快捷键文字，让键盘焦点与紫色选中态有明显区别。</dd></div>
+    <div style="--c:#37352f"><dt>Notion</dt><dd>让速记和复盘共用一条正文左边线，收起非必要卡框。长文限制行宽，宽屏把项目进度放到页边，保留正文留白。</dd></div>
+  </dl>
+  <p>四套都保留现有的分栏、紧凑和跟随系统选项。当前版本另有石印 Litho，作为分栏与快速录入的参照，本轮维持原样。</p>
+</dialog>
+<script>
+  const tabs = [...document.querySelectorAll('nav a')];
+  function syncPage() {
+    const current = tabs.find(tab => tab.hash === location.hash) || tabs[0];
+    for (const tab of tabs) {
+      if (tab === current) tab.setAttribute('aria-current', 'page');
+      else tab.removeAttribute('aria-current');
+    }
+    window.scrollTo(0, 0);
+  }
+  syncPage();
+  window.addEventListener('hashchange', syncPage);
+  const dialog = document.querySelector('dialog');
+  document.querySelector('.compare').onclick = () => dialog.showModal();
+  document.querySelector('.close').onclick = () => dialog.close();
+  document.addEventListener('keydown', event => {
+    if (dialog.open || event.altKey || event.ctrlKey || event.metaKey) return;
+    const step = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : 0;
+    if (!step) return;
+    event.preventDefault();
+    const index = tabs.findIndex(tab => tab.hasAttribute('aria-current'));
+    tabs[(index + step + tabs.length) % tabs.length].click();
+  });
+</script>
+</body>
+</html>
