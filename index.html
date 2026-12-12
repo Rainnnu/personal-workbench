@@ -7,9 +7,9 @@
 (function(){
   try{
     var r=JSON.parse(localStorage.getItem('personal_workbench_theme')||'null');
-    var s=r&&/^(claude|notion|litho|almond|vermilion)$/.test(r.skin)?r.skin:'notion';
+    var s=r&&/^(claude|notion|litho|almond|vermilion|sky)$/.test(r.skin)?r.skin:'notion';
     var m=r&&/^(auto|light|dark)$/.test(r.mode)?r.mode:'auto';
-    var sp=r&&typeof r.split==='boolean'?r.split:(s==='litho'||s==='vermilion');
+    var sp=r&&typeof r.split==='boolean'?r.split:(s==='litho'||s==='vermilion'||s==='sky');
     var dn=r&&typeof r.dense==='boolean'?r.dense:false;
     var el=document.documentElement;
     el.setAttribute('data-skin',s);
@@ -522,6 +522,7 @@ button{cursor:pointer;border:none;background:none;padding:0}
 .theme-sw.s-litho{background:linear-gradient(135deg,#146356 50%,#f2f3f0 50%);border-color:#146356}
 .theme-sw.s-almond{background:linear-gradient(135deg,#ac4421 50%,#f6efe5 50%);border-color:#ac4421}
 .theme-sw.s-vermilion{background:linear-gradient(135deg,#b62f24 50%,#faf8f1 50%);border-color:#b62f24}
+.theme-sw.s-sky{background:linear-gradient(135deg,#c9e8ff 0%,#52d896 100%);border-color:#2ab271;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
 .theme-opt.wide{grid-column:1 / -1;justify-content:space-between}
 .theme-opt-tag{font-size:10.5px;color:var(--accent-deep);background:var(--accent-soft);padding:1px 6px;border-radius:3px;font-weight:700}
 .theme-prefs{display:flex;flex-direction:column;gap:5px;margin-top:10px;padding-top:9px;border-top:1px solid var(--line-soft)}
@@ -2035,6 +2036,1043 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{
   }
 }
 
+/* 琉璃晴 Glassy —— 治愈晴空薄荷风 + 悬浮白卡 + 磨砂玻璃文件夹收纳展开动效 + 卡片式待办网格。
+   视觉语言：顶部晴空浅蓝 + 柔云微光 + 清新薄荷绿主色 + 薄荷/天蓝/薰衣草/奶油淡彩；
+   交互形态：宽屏居中、待办收纳为磨砂琉璃文件夹，悬停扇形探出，点击展开多列任务卡片。 */
+:root[data-skin="sky"]{
+  scrollbar-gutter:stable;
+  --font-body:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+  --font-head:var(--font-body);
+  --nav-w:244px;
+  --bg:light-dark(#eef6fc,#0b1520);
+  --bg-2:light-dark(#e3eff8,#142230);
+  --surface:light-dark(#ffffff,#14202d);
+  --surface-2:light-dark(#f4faf8,#1a2938);
+  --text:light-dark(#182634,#ecf5fb);
+  --text-2:light-dark(#495c6f,#c0d0df);
+  --text-3:light-dark(#76899b,#8fa3b8);
+  --text-4:var(--text-3);
+  --line:light-dark(#c3d6e4,#32465a);
+  --line-soft:light-dark(#e4eff6,#213244);
+  --accent:light-dark(#32be7a,#4fd995);
+  --accent-dark:light-dark(#22a364,#6ce4a8);
+  --accent-deep:light-dark(#157a49,#a3f4cb);
+  --on-accent:light-dark(#ffffff,#082315);
+  --accent-soft:light-dark(#e3f9ee,#143326);
+  --accent-soft2:light-dark(#f1fcf6,#10261d);
+  --cyan:light-dark(#3692e3,#72baf9);
+  --cyan-soft:light-dark(#e9f4ff,#152d42);
+  --info:var(--cyan);--info-soft:var(--cyan-soft);
+  --success:light-dark(#24a868,#5ee0a0);
+  --success-soft:light-dark(#e1f8ec,#133022);
+  --danger:light-dark(#e14c58,#ff818b);
+  --danger-soft:light-dark(#fff0f1,#371b21);
+  --danger-line:light-dark(#f1b0b6,#8f4750);
+  --warn:light-dark(#b7740e,#f0be67);
+  --warn-soft:light-dark(#fef6e2,#322716);
+  --warn-line:light-dark(#e8ca86,#8a6d38);
+  --sky-lav:light-dark(#7d69e6,#b4a5ff);
+  --sky-lav-soft:light-dark(#f3f0ff,#211c38);
+  --focus-ring:color-mix(in srgb,var(--accent) 26%,transparent);
+  --scroll-thumb:light-dark(#c5d8e6,#34485c);--scroll-thumb-h:var(--line);
+  --toast-bg:light-dark(#172736,#eaf5fc);--toast-text:light-dark(#f4fbff,#11202e);
+  --toast-err-bg:light-dark(#9a202d,#ffdce0);--toast-err-text:light-dark(#fff5f6,#4a0e18);
+  --mask-bg:rgba(14,32,48,.34);
+  --nav-bg:light-dark(rgba(255,255,255,.68),rgba(13,23,34,.68));
+  --nav-mobile-bg:light-dark(rgba(255,255,255,.9),rgba(13,23,34,.9));
+  --radius:22px;--radius-sm:16px;--radius-xs:11px;
+  --sh-1:0 2px 6px rgba(24,68,98,.04),0 1px 2px rgba(24,68,98,.03);
+  --sh-2:0 8px 26px -10px rgba(24,72,108,.11),0 2px 6px -2px rgba(24,72,108,.04);
+  --sh-3:0 14px 36px -12px rgba(24,72,108,.16),0 4px 10px -3px rgba(24,72,108,.05);
+  --sh-4:0 26px 60px -14px rgba(16,44,68,.26),0 4px 12px rgba(16,44,68,.08);
+  --hero-img-opacity:1;
+  --hero-img-filter:none;
+  --hero-ov:none;
+  --hero-ov-m:none;
+  --sky-spring:cubic-bezier(.34,1.56,.64,1);
+  --sky-ease:cubic-bezier(.22,1,.36,1);
+
+  /* 琉璃晴画布：顶部晴空天蓝 + 右上薄荷阳光 + 左下淡紫柔光，透过磨砂琉璃卡折射出柔和渐变 */
+  body{
+    background:
+      radial-gradient(720px 360px at 92% 0%,light-dark(rgba(116,232,176,.28),rgba(79,217,149,.14)) 0%,transparent 68%),
+      radial-gradient(860px 420px at 22% -8%,light-dark(rgba(154,212,255,.62),rgba(70,148,220,.19)) 0%,transparent 66%),
+      radial-gradient(640px 460px at 14% 88%,light-dark(rgba(196,188,255,.24),rgba(130,114,235,.12)) 0%,transparent 66%),
+      radial-gradient(560px 400px at 88% 82%,light-dark(rgba(146,226,204,.22),rgba(62,176,154,.1)) 0%,transparent 68%),
+      linear-gradient(180deg,light-dark(#d4edff,#0c1a29) 0%,light-dark(#e6f4ff,#0c1825) 28%,light-dark(#f1f9fd,#0a1420) 60%,light-dark(#f5fbf9,#081019) 100%);
+    background-attachment:fixed;
+  }
+
+  /* 宽屏居中 + 撑满视口高度，避免切换视图或展开收起时页面上下/左右跳变 */
+  .main{
+    max-width:1280px;width:100%;margin-inline:auto;
+    min-height:100vh;display:flex;flex-direction:column;
+    padding:24px clamp(20px,2.8vw,42px) 28px;
+  }
+  #view{flex:1;display:flex;flex-direction:column;min-height:0}
+  .sky-tasks-card{
+    flex:1 0 auto;display:flex;flex-direction:column;
+    margin-bottom:0;min-height:460px;
+  }
+  .sky-tasks-card > .card-h{min-height:60px;flex:0 0 auto}
+  .sky-tasks-card > .subbar{flex:0 0 auto}
+  .sky-tasks-card > .card-b.tight{
+    flex:1;display:flex;flex-direction:column;
+    padding:10px 22px 22px;
+  }
+  .sky-tasks-card .empty{margin:auto;padding:48px 16px}
+
+  /* 磨砂侧栏 */
+  .nav{
+    background:var(--nav-bg);
+    -webkit-backdrop-filter:blur(22px) saturate(1.65);backdrop-filter:blur(22px) saturate(1.65);
+    border-right:1px solid light-dark(rgba(255,255,255,.8),rgba(255,255,255,.07));
+    box-shadow:1px 0 0 light-dark(rgba(28,82,122,.05),rgba(0,0,0,.32));
+    padding:22px 14px 18px;
+  }
+  .brand{padding:0 4px 16px;border-bottom:1px solid light-dark(rgba(28,82,122,.08),rgba(255,255,255,.07))}
+  .brand-mark{
+    border-radius:14px;
+    background:linear-gradient(145deg,#5ce09e 0%,#28b46e 100%);
+    box-shadow:0 8px 18px -8px rgba(40,180,110,.65);
+  }
+  .brand-t{letter-spacing:-.01em;font-weight:700}
+  .nav-item{border-radius:14px;font-weight:550;color:var(--text-2);transition:background-color .16s var(--sky-ease),color .16s var(--sky-ease),transform .18s var(--sky-spring),box-shadow .16s var(--sky-ease)}
+  .nav-item:hover{background:light-dark(rgba(255,255,255,.82),rgba(255,255,255,.07));color:var(--text)}
+  .nav-item.on{
+    background:light-dark(#ffffff,rgba(79,217,149,.14));
+    color:var(--accent-deep);font-weight:660;
+    box-shadow:0 6px 16px -8px rgba(24,96,74,.22),inset 0 0 0 1px light-dark(rgba(50,190,122,.22),rgba(79,217,149,.26));
+  }
+  .nav-item.on::before{display:none}
+  .nav-count{border-radius:999px;background:var(--accent-soft);color:var(--accent-deep);font-weight:700}
+  .nav-item.on .nav-count{background:var(--accent);color:var(--on-accent)}
+  .nav-label{letter-spacing:1.2px}
+  .nav-foot{border-top:1px solid light-dark(rgba(28,82,122,.08),rgba(255,255,255,.07));font-size:11.5px}
+  .theme-trigger,.cmd-trigger{
+    border-radius:13px;border-color:light-dark(rgba(28,82,122,.1),rgba(255,255,255,.09));
+    background:light-dark(rgba(255,255,255,.82),rgba(255,255,255,.05));box-shadow:none;
+  }
+  .theme-trigger:hover,.cmd-trigger:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line-soft));background:light-dark(#fff,rgba(255,255,255,.08))}
+  .theme-pop{border-radius:18px;border-color:var(--line-soft)}
+  .theme-opt,.theme-mode{border-radius:10px}
+
+  /* 磨砂琉璃卡：通透微光 + 顶部高光切边 + 柔和景深 */
+  .card{
+    border:1px solid light-dark(rgba(255,255,255,.86),rgba(176,216,248,.11));
+    border-radius:var(--radius);
+    background:light-dark(rgba(255,255,255,.76),rgba(17,29,43,.74));
+    -webkit-backdrop-filter:blur(20px) saturate(1.55);backdrop-filter:blur(20px) saturate(1.55);
+    box-shadow:
+      var(--sh-2),
+      inset 0 1px 0 light-dark(rgba(255,255,255,.98),rgba(255,255,255,.1)),
+      inset 0 -1px 0 light-dark(rgba(196,222,242,.24),rgba(0,0,0,.18));
+  }
+  .card:hover{
+    box-shadow:
+      var(--sh-3),
+      inset 0 1px 0 light-dark(rgba(255,255,255,1),rgba(255,255,255,.12));
+  }
+  .card-h{background:transparent;border-bottom:1px solid light-dark(rgba(192,218,238,.55),rgba(255,255,255,.07));padding:16px 22px}
+  .card-h h2{font-size:15.5px;font-weight:700;letter-spacing:-.01em}
+  .card-b{padding:18px 22px}
+  .card-b.tight{padding:10px 22px 20px}
+  .subbar{background:light-dark(rgba(240,249,255,.55),rgba(255,255,255,.025));padding:11px 22px;border-bottom:1px solid light-dark(rgba(192,218,238,.45),rgba(255,255,255,.06))}
+
+  /* 焦点双栏比例 */
+  @media (min-width:1080px){
+    &[data-split="1"] .focus-grid{
+      grid-template-columns:minmax(0,1.56fr) minmax(300px,1fr);
+      gap:22px;
+    }
+  }
+
+  /* 焦点紧急提醒：改为两列卡片网，不再超长拉伸 */
+  .focus{
+    border:1px solid light-dark(rgba(244,186,192,.72),rgba(255,129,139,.25));
+    border-radius:var(--radius);
+    background:light-dark(rgba(255,255,255,.78),rgba(22,28,38,.76));
+    -webkit-backdrop-filter:blur(18px) saturate(1.45);backdrop-filter:blur(18px) saturate(1.45);
+    box-shadow:var(--sh-2),inset 0 1px 0 light-dark(rgba(255,255,255,.95),rgba(255,255,255,.08));
+  }
+  .focus.clear{border-color:light-dark(#cdeedd,rgba(79,217,149,.24))}
+  .focus-h{
+    padding:14px 22px;border-bottom-color:light-dark(rgba(225,76,88,.14),rgba(255,129,139,.2));
+    background:light-dark(linear-gradient(90deg,#fff3f4 0%,#fff9fa 100%),linear-gradient(90deg,rgba(225,76,88,.14),transparent));
+  }
+  .focus.clear .focus-h{
+    background:light-dark(linear-gradient(90deg,#ecfaf3 0%,#f5fcf8 100%),linear-gradient(90deg,rgba(79,217,149,.12),transparent));
+  }
+  .focus-b{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));
+    gap:12px;padding:14px 22px 18px;
+  }
+  .focus.clear .focus-b{display:block;padding:8px 22px 12px}
+  .frow{
+    margin:0;padding:13px 15px;border-radius:var(--radius-sm);
+    border:1px solid light-dark(#f4e1e4,rgba(255,129,139,.18));
+    background:light-dark(#fffafb,rgba(255,129,139,.05));
+    flex-direction:column;gap:9px;
+    transition:transform .18s var(--sky-spring),box-shadow .18s var(--sky-ease),border-color .16s;
+  }
+  .frow:last-child{border-bottom:1px solid light-dark(#f4e1e4,rgba(255,129,139,.18))}
+  .frow:hover{background:light-dark(#fff5f6,rgba(255,129,139,.09));transform:translateY(-2px);box-shadow:var(--sh-2)}
+  .frow .dot{display:none}
+  .frow .ft{width:100%}
+  .frow .ft b{font-size:14px;display:flex;align-items:center;gap:7px}
+  .frow .ft b::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--danger);flex:none;box-shadow:0 0 0 3px var(--danger-soft)}
+  .frow .fa{width:100%;justify-content:flex-start;padding-top:4px;border-top:1px dashed light-dark(rgba(225,76,88,.16),rgba(255,129,139,.18))}
+  .mini-alert{border-radius:var(--radius-sm);border-color:light-dark(#f3c6cb,rgba(255,129,139,.3))}
+
+  /* 琉璃晴首屏 Hero：清透折射玻璃层 + 斜向微光高光 + 交互式饼图 */
+  .hero{
+    border:1px solid light-dark(rgba(255,255,255,.92),rgba(176,218,248,.13));
+    border-radius:calc(var(--radius) + 4px);
+    -webkit-backdrop-filter:blur(22px) saturate(1.55);backdrop-filter:blur(22px) saturate(1.55);
+    box-shadow:
+      var(--sh-3),
+      inset 0 1.5px 0 light-dark(rgba(255,255,255,.98),rgba(255,255,255,.12));
+    background:
+      linear-gradient(125deg,light-dark(rgba(255,255,255,.46),rgba(255,255,255,.05)) 0%,transparent 42%),
+      radial-gradient(460px 240px at 94% 6%,light-dark(rgba(116,228,172,.34),rgba(79,217,149,.16)) 0%,transparent 70%),
+      radial-gradient(520px 260px at 66% 10%,light-dark(rgba(162,216,255,.46),rgba(72,152,226,.18)) 0%,transparent 72%),
+      linear-gradient(135deg,light-dark(rgba(232,246,255,.84),rgba(18,34,50,.8)) 0%,light-dark(rgba(246,251,255,.8),rgba(17,31,45,.78)) 48%,light-dark(rgba(240,252,246,.82),rgba(15,34,32,.78)) 100%);
+    min-height:170px;
+  }
+  .hero-img,.hero-ov{display:none}
+  .hero-c{
+    max-width:none;width:100%;padding:24px 28px;
+    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 28px;align-items:center;
+  }
+  .hero-eyebrow{
+    display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;
+    background:light-dark(rgba(255,255,255,.86),rgba(255,255,255,.08));
+    border:1px solid light-dark(rgba(200,226,245,.9),rgba(255,255,255,.09));
+    color:var(--text-2);font-size:12px;font-weight:650;letter-spacing:.2px;text-transform:none;margin-bottom:10px;
+    box-shadow:var(--sh-1);
+  }
+  .hero-eyebrow svg{color:var(--accent)}
+  .hero-title-row{display:flex;align-items:center;gap:8px}
+  .hero h1{font-size:28px;font-weight:750;letter-spacing:-.02em}
+  .sky-sprout{width:24px;height:24px;color:var(--accent);flex:none;filter:drop-shadow(0 3px 6px rgba(50,190,122,.28))}
+  .hero p{margin-top:6px;font-size:13.5px;color:var(--text-2);max-width:560px}
+
+  /* 晴空快速输入条（呼应参考图「快速记录」浅薄荷输入区） */
+  .litho-quick{
+    display:flex;align-items:center;gap:8px;margin-top:14px;max-width:540px;
+    padding:6px 6px 6px 14px;border-radius:16px;
+    background:light-dark(rgba(235,250,242,.92),rgba(20,48,36,.78));
+    border:1px solid light-dark(#c8eedb,rgba(79,217,149,.26));
+    box-shadow:inset 0 1px 0 light-dark(rgba(255,255,255,.85),rgba(255,255,255,.05));
+    transition:border-color .16s,box-shadow .16s,background-color .16s;
+  }
+  .litho-quick:focus-within{
+    background:light-dark(#ffffff,#142820);
+    border-color:var(--accent);
+    box-shadow:0 0 0 3.5px var(--focus-ring),var(--sh-2);
+  }
+  .litho-quick input{
+    flex:1;min-width:0;border:none !important;background:transparent !important;
+    padding:5px 0 !important;box-shadow:none !important;font-size:13.5px;
+  }
+  .litho-quick .q-prio{
+    padding:5px 9px;border-radius:10px;font-size:11.5px;font-weight:700;
+    background:light-dark(#ffffff,rgba(255,255,255,.09));
+    border:1px solid var(--line-soft);color:var(--text-2);transition:.15s;
+  }
+  .litho-quick .q-prio[data-p="1"]{background:var(--danger-soft);color:var(--danger);border-color:var(--danger-line)}
+  .litho-quick .q-prio[data-p="2"]{background:var(--warn-soft);color:var(--warn);border-color:var(--warn-line)}
+  .litho-quick .q-prio[data-p="3"]{background:var(--cyan-soft);color:var(--cyan)}
+  .litho-quick .btn-primary{border-radius:12px;padding:7px 14px}
+
+  /* 焦点页交互式饼图统计卡（突出展示今日进展分布，支持扇区/图例联动与一键直达） */
+  .sky-ring-box{
+    display:flex;align-items:center;gap:18px;
+    padding:14px 18px 14px 14px;border-radius:22px;
+    background:light-dark(rgba(255,255,255,.88),rgba(17,30,44,.82));
+    border:1px solid light-dark(rgba(255,255,255,.96),rgba(255,255,255,.09));
+    -webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
+    box-shadow:var(--sh-2),inset 0 1px 0 light-dark(rgba(255,255,255,.95),rgba(255,255,255,.06));
+    transition:box-shadow .24s var(--sky-ease),border-color .24s var(--sky-ease);
+  }
+  .sky-ring-box:hover{box-shadow:var(--sh-3),inset 0 1px 0 light-dark(rgba(255,255,255,1),rgba(255,255,255,.08))}
+
+  .sky-pie-wrap{
+    position:relative;width:152px;height:152px;flex:none;
+    display:flex;align-items:center;justify-content:center;
+    --pie-glow:transparent;
+  }
+  .sky-pie-wrap::before{
+    content:"";position:absolute;inset:12px;border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle,var(--pie-glow) 0%,transparent 70%);
+    opacity:.26;transition:background .28s var(--sky-ease),opacity .28s var(--sky-ease),transform .32s var(--sky-ease);
+    transform:scale(.92);
+  }
+  .sky-pie-wrap.has-active::before{opacity:.42;transform:scale(1.06)}
+  .sky-pie-svg{
+    width:152px;height:152px;overflow:visible;
+    animation:skyPieIn .46s var(--sky-ease) both;
+  }
+  .sky-pie-track{fill:none;stroke:light-dark(rgba(208,228,240,.55),rgba(255,255,255,.07));stroke-width:24}
+  .sky-pie-halo{
+    fill:none;stroke:var(--sky-lav);stroke-width:2.5;stroke-dasharray:4 4;
+    opacity:0;transform-origin:80px 80px;transform:scale(.94);
+    transition:opacity .26s var(--sky-ease),transform .32s var(--sky-ease);
+    pointer-events:none;
+  }
+  .sky-ring-box[data-active="projects"] .sky-pie-halo{opacity:.85;transform:scale(1.01)}
+  .sky-pie-slice{
+    cursor:pointer;outline:none;
+    transform-origin:80px 80px;
+    transition:transform .3s var(--sky-ease),opacity .22s ease,filter .24s ease;
+  }
+  .sky-pie-wrap.has-active .sky-pie-slice:not(.is-active){opacity:.36}
+  .sky-pie-slice.is-active{
+    transform:translate(var(--px,0px),var(--py,0px)) scale(1.03);
+    filter:drop-shadow(0 8px 14px color-mix(in srgb,var(--slice-c,var(--accent)) 45%,transparent));
+  }
+  .sky-pie-slice.is-full.is-active{transform:scale(1.045)}
+  .sky-pie-slice:focus-visible{filter:drop-shadow(0 0 8px var(--slice-c,var(--accent)))}
+
+  .sky-pie-center{
+    position:absolute;width:78px;height:78px;border-radius:50%;pointer-events:none;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    padding:4px;
+    background:light-dark(rgba(255,255,255,.9),rgba(17,30,44,.86));
+    box-shadow:
+      0 4px 14px -4px light-dark(rgba(20,58,88,.14),rgba(0,0,0,.45)),
+      inset 0 1px 0 light-dark(rgba(255,255,255,1),rgba(255,255,255,.08));
+    transition:transform .26s var(--sky-ease),box-shadow .26s var(--sky-ease);
+  }
+  .sky-pie-wrap.has-active .sky-pie-center{transform:scale(1.04)}
+  .sky-pie-center b{
+    font-size:22px;font-weight:820;line-height:1.05;letter-spacing:-.6px;
+    color:var(--pie-text,var(--text));
+    transition:color .2s var(--sky-ease);
+  }
+  .sky-pie-center span{
+    font-size:10.5px;font-weight:650;color:var(--text-3);margin-top:3px;
+    line-height:1.15;max-width:68px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+
+  .sky-pie-legend{
+    display:flex;flex-direction:column;gap:5px;min-width:162px;
+  }
+  .sky-pie-item{
+    display:flex;align-items:center;gap:8px;width:100%;
+    padding:6px 10px 6px 9px;border-radius:12px;text-align:left;
+    background:transparent;border:1px solid transparent;
+    transition:background-color .18s var(--sky-ease),border-color .18s var(--sky-ease),transform .2s var(--sky-ease),opacity .2s ease;
+  }
+  .sky-pie-item:hover,.sky-pie-item.is-active,.sky-pie-item:focus-visible{
+    background:light-dark(color-mix(in srgb,var(--item-c) 10%,#ffffff),color-mix(in srgb,var(--item-c) 16%,rgba(20,33,46,.9)));
+    border-color:color-mix(in srgb,var(--item-c) 30%,transparent);
+    transform:translateX(3px);
+  }
+  .sky-ring-box[data-active] .sky-pie-item:not(.is-active){opacity:.58}
+  .sky-pie-dot{
+    width:9px;height:9px;border-radius:50%;flex:none;background:var(--item-c);
+    box-shadow:0 0 0 3px color-mix(in srgb,var(--item-c) 20%,transparent);
+    transition:transform .2s var(--sky-spring);
+  }
+  .sky-pie-item.is-active .sky-pie-dot{transform:scale(1.18)}
+  .sky-pie-lbl{font-size:12px;font-weight:620;color:var(--text-2);flex:1;min-width:0;white-space:nowrap}
+  .sky-pie-num{font-size:14.5px;font-weight:780;color:var(--text);font-variant-numeric:tabular-nums}
+  .sky-pie-item.is-zero .sky-pie-num{color:var(--text-3);font-weight:650}
+  .sky-pie-item[data-pie-key="overdue"]:not(.is-zero) .sky-pie-num{color:var(--danger)}
+  .sky-pie-item[data-pie-key="done"]:not(.is-zero) .sky-pie-num{color:var(--accent-dark)}
+  .sky-pie-arr{
+    font-size:13px;font-weight:700;color:var(--item-c);line-height:1;
+    opacity:0;transform:translateX(-4px);
+    transition:opacity .18s var(--sky-ease),transform .2s var(--sky-ease);
+  }
+  .sky-pie-item:hover .sky-pie-arr,.sky-pie-item.is-active .sky-pie-arr,.sky-pie-item:focus-visible .sky-pie-arr{
+    opacity:1;transform:translateX(0);
+  }
+
+  /* 复盘页圆环（供每周复盘页复用） */
+  .sky-donut{position:relative;width:96px;height:96px;flex:none;display:flex;align-items:center;justify-content:center}
+  .sky-donut svg{width:96px;height:96px;transform:rotate(-90deg)}
+  .sky-donut .ring-bg{fill:none;stroke:light-dark(#e4f2ec,#1c3229);stroke-width:8.5}
+  .sky-donut .ring-fg{
+    fill:none;stroke:var(--accent);stroke-width:8.5;stroke-linecap:round;
+    transition:stroke-dashoffset .65s var(--sky-ease);
+  }
+  .sky-donut-val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+  .sky-donut-val b{font-size:21px;font-weight:800;color:var(--text);letter-spacing:-.5px}
+  .sky-donut-val span{font-size:10.5px;color:var(--text-3);margin-top:3px;font-weight:600}
+
+  /* 表单输入：浅薄荷/浅晴空柔底 */
+  input[type=text],input[type=date],select,textarea{
+    border-color:var(--line-soft);border-radius:13px;
+    background:light-dark(#f4faf8,#172534);
+  }
+  input[type=text]:hover,input[type=date]:hover,select:hover,textarea:hover{
+    border-color:color-mix(in srgb,var(--accent) 45%,var(--line-soft));
+  }
+  input:focus,select:focus,textarea:focus{
+    background:var(--surface);border-color:var(--accent);
+  }
+
+  /* 磨砂琉璃胶囊分段切换 */
+  .seg{
+    border-radius:999px;padding:3.5px;
+    background:light-dark(rgba(234,244,251,.72),rgba(18,32,47,.68));
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    border:1px solid light-dark(rgba(255,255,255,.88),rgba(255,255,255,.08));
+    box-shadow:inset 0 1px 2px light-dark(rgba(24,68,104,.06),rgba(0,0,0,.28));
+  }
+  .seg button{border-radius:999px;padding:5.5px 14px;font-weight:600;transition:background-color .16s,color .16s,transform .16s var(--sky-spring)}
+  .seg button.on{
+    background:linear-gradient(135deg,light-dark(#56dc9a,#4fd694) 0%,light-dark(#2ab671,#2ca56a) 100%);
+    color:var(--on-accent);
+    box-shadow:0 5px 14px -6px rgba(44,184,115,.65),inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .sky-mode-seg{margin-left:2px}
+  .sky-mode-seg button{display:inline-flex;align-items:center;gap:5px;padding:5px 10.5px;font-size:12px}
+  .sky-mode-seg button svg{width:13px;height:13px}
+  .sky-close-btn{height:28px;padding:0 11px;font-size:12px}
+
+  /* ========== 磨砂玻璃文件夹：收纳总览 ↔ 左右分栏展开工作区 ========== */
+  /* 舞台容器：全收纳态为宽屏陈列柜；展开态切换为「左侧玻璃文件夹纵列 + 右侧平齐任务卡工作区」 */
+  .sky-stage{flex:1;display:flex;flex-direction:column;min-height:0}
+  .sky-stage.has-open{
+    display:grid;
+    grid-template-columns:272px minmax(0,1fr);
+    gap:22px;
+    align-items:stretch;
+  }
+  .sky-shelf{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(238px,1fr));
+    gap:28px 20px;
+    padding:22px 4px 14px;
+    align-content:start;
+  }
+  .sky-stage.has-open .sky-shelf{
+    display:flex;flex-direction:column;
+    gap:22px;
+    padding:22px 2px 12px;
+  }
+
+  /* 单个磨砂玻璃文件夹：严格平铺层叠上下文（绝不用 preserve-3d，彻底杜绝 Chromium 悬停移出时毛玻璃前袋穿模/闪烁） */
+  .sky-folder{
+    position:relative;height:184px;width:100%;
+    text-align:left;cursor:pointer;
+    isolation:isolate;z-index:1;
+    border-radius:22px;
+    transition:transform .32s var(--sky-ease);
+    /* 浅色 / 深色双态高辨识度荧光琉璃色板 */
+    --sf-back-a:light-dark(#89f0be,#2fd189);
+    --sf-back-b:light-dark(#3ec982,#146e48);
+    --sf-accent:light-dark(#14804a,#6ef0b0);
+    --sf-glass-a:light-dark(rgba(255,255,255,.74),rgba(20,38,48,.62));
+    --sf-glass-b:light-dark(rgba(240,253,247,.44),rgba(13,26,35,.38));
+    --sf-glass-border:light-dark(rgba(255,255,255,.84),rgba(130,242,188,.24));
+    --sf-ring:light-dark(rgba(62,201,130,.36),rgba(79,217,149,.42));
+  }
+  .sky-stage.has-open .sky-folder{height:150px}
+  .sky-folder.sky-tone-blue{
+    --sf-back-a:light-dark(#98d6ff,#429ef0);
+    --sf-back-b:light-dark(#48a0f4,#18528e);
+    --sf-accent:light-dark(#1a6bc0,#82c8ff);
+    --sf-glass-a:light-dark(rgba(255,255,255,.74),rgba(20,35,52,.62));
+    --sf-glass-b:light-dark(rgba(238,248,255,.44),rgba(13,24,38,.38));
+    --sf-glass-border:light-dark(rgba(255,255,255,.84),rgba(130,200,255,.24));
+    --sf-ring:light-dark(rgba(72,160,244,.36),rgba(114,186,249,.44));
+  }
+  .sky-folder.sky-tone-lav{
+    --sf-back-a:light-dark(#cdc2ff,#8e7af2);
+    --sf-back-b:light-dark(#8d7af0,#443294);
+    --sf-accent:light-dark(#5842c9,#c6baff);
+    --sf-glass-a:light-dark(rgba(255,255,255,.74),rgba(30,26,54,.64));
+    --sf-glass-b:light-dark(rgba(247,244,255,.46),rgba(20,18,40,.4));
+    --sf-glass-border:light-dark(rgba(255,255,255,.84),rgba(196,182,255,.24));
+    --sf-ring:light-dark(rgba(141,122,240,.36),rgba(180,165,255,.44));
+  }
+  .sky-folder.sky-tone-cream{
+    --sf-back-a:light-dark(#ffe596,#e0a532);
+    --sf-back-b:light-dark(#f0b53a,#7d5310);
+    --sf-accent:light-dark(#9e6208,#ffd77a);
+    --sf-glass-a:light-dark(rgba(255,255,255,.74),rgba(42,34,20,.64));
+    --sf-glass-b:light-dark(rgba(255,250,236,.46),rgba(28,23,14,.4));
+    --sf-glass-border:light-dark(rgba(255,255,255,.84),rgba(255,215,122,.24));
+    --sf-ring:light-dark(rgba(240,181,58,.38),rgba(240,190,103,.44));
+  }
+  .sky-folder.sky-tone-peach{
+    --sf-back-a:light-dark(#ffc0c9,#e65d72);
+    --sf-back-b:light-dark(#ef687b,#852334);
+    --sf-accent:light-dark(#c62b40,#ff9aa7);
+    --sf-glass-a:light-dark(rgba(255,255,255,.74),rgba(46,24,32,.64));
+    --sf-glass-b:light-dark(rgba(255,244,246,.46),rgba(30,16,22,.4));
+    --sf-glass-border:light-dark(rgba(255,255,255,.84),rgba(255,154,167,.26));
+    --sf-ring:light-dark(rgba(239,104,123,.38),rgba(255,129,139,.44));
+  }
+  .sky-folder:hover{z-index:6;transform:translateY(-3px)}
+  .sky-folder.is-open{z-index:4;transform:translateY(-2px)}
+  .sky-stage.has-open .sky-folder.is-open{transform:translateX(6px)}
+  .sky-stage.has-open .sky-folder.is-open:hover{z-index:6;transform:translateX(6px) translateY(-2px)}
+
+  /* 文件夹背板：纯 CSS 渐变 + SVG Mask 贝塞尔耳标（浅色/深色原生即时响应，无内联 SVG 渐变残留问题） */
+  .sky-folder-back{
+    position:absolute;inset:0;z-index:1;pointer-events:none;
+    filter:drop-shadow(0 12px 22px light-dark(rgba(26,74,108,.12),rgba(0,0,0,.46)));
+  }
+  .sky-folder-back-fill{
+    position:absolute;inset:0;
+    background:linear-gradient(148deg,var(--sf-back-a) 0%,var(--sf-back-b) 100%);
+    -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 184' preserveAspectRatio='none'%3E%3Cpath d='M18 0H86C98 0 105 4 114 14C121 21 127 24 139 24H242C252 24 260 32 260 42V162C260 174 250 184 238 184H22C10 184 0 174 0 162V18C0 8 8 0 18 0Z' fill='%23000'/%3E%3C/svg%3E");
+    mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 184' preserveAspectRatio='none'%3E%3Cpath d='M18 0H86C98 0 105 4 114 14C121 21 127 24 139 24H242C252 24 260 32 260 42V162C260 174 250 184 238 184H22C10 184 0 174 0 162V18C0 8 8 0 18 0Z' fill='%23000'/%3E%3C/svg%3E");
+    -webkit-mask-size:100% 100%;mask-size:100% 100%;
+    -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  }
+
+  /* 文件夹内收纳的迷你任务卡片（z-index:2 严格夹在背板与玻璃前袋之间） */
+  .sky-folder-stack{
+    position:absolute;left:12px;right:12px;top:14px;height:122px;z-index:2;
+    pointer-events:none;
+  }
+  .sky-mini-card{
+    position:absolute;left:50%;top:10px;width:78%;height:92px;
+    margin-left:-39%;padding:9px 11px;border-radius:14px;
+    background:light-dark(#ffffff,#1f3144);
+    border:1px solid light-dark(rgba(218,234,246,.95),rgba(255,255,255,.16));
+    border-top:4px solid var(--sf-back-a);
+    box-shadow:0 8px 18px -6px light-dark(rgba(18,52,82,.22),rgba(0,0,0,.48));
+    display:flex;flex-direction:column;gap:5px;overflow:hidden;
+    transform-origin:50% 92%;
+    will-change:transform;
+    transition:transform .42s var(--sky-spring),box-shadow .3s var(--sky-ease);
+  }
+  .sky-stage.has-open .sky-mini-card{height:76px;padding:7px 10px}
+  .sky-mini-card.c2{border-top-color:var(--cyan)}
+  .sky-mini-card.c3{border-top-color:var(--sky-lav)}
+  .sky-mini-card.c4{border-top-color:var(--warn)}
+  .sky-mini-card .smc-row{display:flex;align-items:center;gap:6px;min-width:0}
+  .sky-mini-card .smc-dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--accent)}
+  .sky-mini-card .smc-dot.p1{background:var(--danger)}
+  .sky-mini-card .smc-dot.p2{background:var(--warn)}
+  .sky-mini-card .smc-dot.p3{background:var(--cyan)}
+  .sky-mini-card .smc-dot.p4{background:var(--text-3)}
+  .sky-mini-card .smc-t{
+    font-size:11.5px;font-weight:680;color:var(--text);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .sky-mini-card .smc-sub{
+    display:flex;align-items:center;gap:5px;font-size:10px;color:var(--text-3);
+  }
+  .sky-mini-card .smc-bar{
+    height:12px;border-radius:7px;width:72%;margin-top:auto;
+    background:linear-gradient(90deg,var(--sf-back-a),var(--sf-back-b));
+    opacity:light-dark(.46,.62);
+  }
+  /* 收纳闭态位置：顶端微露，主体在毛玻璃后透出柔和色块 */
+  .sky-mini-card.c1{z-index:4;transform:translate3d(0,-2px,0) rotate(-1.5deg) scale(.96)}
+  .sky-mini-card.c2{z-index:3;transform:translate3d(6px,5px,0) rotate(2.5deg) scale(.92)}
+  .sky-mini-card.c3{z-index:2;transform:translate3d(-6px,10px,0) rotate(-3.5deg) scale(.88)}
+  .sky-mini-card.c4{z-index:1;transform:translate3d(2px,14px,0) rotate(3.5deg) scale(.84)}
+
+  /* 悬停 & 展开态：卡片扇形弹起（参考图 2） */
+  .sky-folder:is(:hover,:focus-visible,.is-open) .sky-mini-card.c1{
+    transform:translate3d(-22px,-30px,0) rotate(-9deg) scale(1.01);
+    box-shadow:0 12px 24px -6px light-dark(rgba(18,52,82,.26),rgba(0,0,0,.55));
+  }
+  .sky-folder:is(:hover,:focus-visible,.is-open) .sky-mini-card.c2{
+    transform:translate3d(2px,-38px,0) rotate(-1.5deg) scale(1.03);
+    box-shadow:0 14px 26px -6px light-dark(rgba(18,52,82,.28),rgba(0,0,0,.58));
+    transition-delay:.025s;
+  }
+  .sky-folder:is(:hover,:focus-visible,.is-open) .sky-mini-card.c3{
+    transform:translate3d(22px,-28px,0) rotate(8.5deg) scale(1.01);
+    box-shadow:0 12px 24px -6px light-dark(rgba(18,52,82,.25),rgba(0,0,0,.55));
+    transition-delay:.05s;
+  }
+  .sky-folder:is(:hover,:focus-visible,.is-open) .sky-mini-card.c4{
+    transform:translate3d(8px,-44px,0) rotate(4deg) scale(.96);
+    transition-delay:.07s;
+  }
+  /* 纵列导航态略收幅度，避免遮挡上方文件夹 */
+  .sky-stage.has-open .sky-folder:is(:hover,:focus-visible,.is-open) .sky-mini-card.c1{transform:translate3d(-18px,-22px,0) rotate(-7deg) scale(.98)}
+  .sky-stage.has-open .sky-folder:is(:hover,:focus-visible,.is-open) .sky-mini-card.c2{transform:translate3d(2px,-27px,0) rotate(-1deg) scale(1)}
+  .sky-stage.has-open .sky-folder:is(:hover,:focus-visible,.is-open) .sky-mini-card.c3{transform:translate3d(18px,-20px,0) rotate(7deg) scale(.98)}
+  .sky-stage.has-open .sky-folder:is(:hover,:focus-visible,.is-open) .sky-mini-card.c4{transform:translate3d(6px,-31px,0) rotate(3deg) scale(.94)}
+
+  /* 磨砂玻璃前袋（z-index:3 永远位于最前；同构 transform + 无过冲缓动，移出零闪烁） */
+  .sky-folder-front{
+    position:absolute;inset:38px 0 0 0;z-index:3;
+    border-radius:19px 19px 22px 22px;
+    padding:13px 16px 13px;
+    display:flex;flex-direction:column;justify-content:space-between;
+    background:linear-gradient(155deg,var(--sf-glass-a) 0%,var(--sf-glass-b) 100%);
+    -webkit-backdrop-filter:blur(18px) saturate(1.65);backdrop-filter:blur(18px) saturate(1.65);
+    border:1px solid var(--sf-glass-border);
+    box-shadow:
+      inset 0 1.5px 0 light-dark(rgba(255,255,255,.92),rgba(255,255,255,.22)),
+      inset 0 -1px 0 light-dark(rgba(255,255,255,.4),rgba(255,255,255,.06)),
+      0 14px 28px -12px light-dark(rgba(22,64,98,.2),rgba(0,0,0,.5));
+    transform-origin:50% 100%;
+    transform:perspective(900px) rotateX(0deg) translate3d(0,0,0);
+    backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    will-change:transform;
+    transition:transform .34s var(--sky-ease),box-shadow .28s var(--sky-ease),border-color .22s;
+    overflow:hidden;
+  }
+  .sky-stage.has-open .sky-folder-front{inset:32px 0 0 0;padding:11px 14px 11px}
+  .sky-folder-glare{
+    position:absolute;inset:0;pointer-events:none;opacity:light-dark(.55,.32);
+    background:linear-gradient(122deg,rgba(255,255,255,.52) 0%,rgba(255,255,255,.1) 34%,transparent 54%);
+    transition:opacity .28s var(--sky-ease);
+  }
+  .sky-folder:is(:hover,:focus-visible) .sky-folder-front{
+    transform:perspective(900px) rotateX(-12deg) translate3d(0,4px,0);
+  }
+  .sky-folder.is-open .sky-folder-front{
+    transform:perspective(900px) rotateX(-13deg) translate3d(0,4px,0);
+    border-color:var(--sf-back-a);
+    box-shadow:
+      inset 0 1.5px 0 light-dark(rgba(255,255,255,.95),rgba(255,255,255,.28)),
+      0 0 0 3px var(--sf-ring),
+      0 18px 34px -12px light-dark(rgba(22,64,98,.24),rgba(0,0,0,.58));
+  }
+  .sky-folder:is(:hover,:focus-visible,.is-open) .sky-folder-glare{opacity:light-dark(.9,.52)}
+
+  .sky-folder-top{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:1}
+  .sky-folder-badge{
+    display:inline-flex;align-items:center;gap:4px;
+    padding:2.5px 9px;border-radius:999px;font-size:11px;font-weight:700;
+    background:light-dark(rgba(255,255,255,.84),rgba(12,22,32,.68));
+    color:var(--sf-accent);
+    box-shadow:0 1px 3px rgba(0,0,0,.08);
+  }
+  .sky-folder-state{
+    font-size:11px;font-weight:650;color:var(--text-2);
+    display:inline-flex;align-items:center;gap:3px;
+    padding:2px 8px;border-radius:999px;
+    background:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.1));
+  }
+  .sky-folder.is-open .sky-folder-state{background:var(--sf-accent);color:light-dark(#ffffff,#0a1d15)}
+  .sky-folder-meta{position:relative;z-index:1;margin-top:auto;padding-top:8px}
+  .sky-folder-title{
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    font-size:15px;font-weight:780;line-height:1.28;letter-spacing:-.02em;
+    color:light-dark(#132332,#f4faff);
+    text-shadow:0 1px 0 light-dark(rgba(255,255,255,.65),rgba(0,0,0,.35));
+  }
+  .sky-folder-sub{
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    margin-top:4px;font-size:11.5px;font-weight:650;color:var(--text-2);
+  }
+  .sky-folder-sub .sky-f-od{color:var(--danger);font-weight:750}
+  .sky-folder-bar{
+    position:relative;z-index:1;margin-top:8px;height:5px;border-radius:999px;
+    background:light-dark(rgba(18,44,68,.1),rgba(255,255,255,.16));overflow:hidden;
+  }
+  .sky-folder-bar span{
+    display:block;height:100%;border-radius:999px;
+    background:linear-gradient(90deg,var(--sf-back-a),var(--sf-accent));
+    transition:width .45s var(--sky-ease);
+  }
+
+  /* 展开后的文件夹任务卡片工作区（与左侧玻璃文件夹呼应的磨砂琉璃面） */
+  .sky-deck{
+    margin-top:22px;padding:18px 20px 20px;border-radius:20px;
+    align-self:stretch;display:flex;flex-direction:column;min-height:280px;
+    border:1px solid light-dark(rgba(196,226,214,.76),rgba(79,217,149,.22));
+    background:light-dark(linear-gradient(180deg,rgba(240,251,246,.82) 0%,rgba(249,253,252,.86) 100%),linear-gradient(180deg,rgba(16,38,32,.72) 0%,rgba(15,27,37,.8) 100%));
+    -webkit-backdrop-filter:blur(14px) saturate(1.35);backdrop-filter:blur(14px) saturate(1.35);
+    box-shadow:inset 0 1px 0 light-dark(rgba(255,255,255,.96),rgba(255,255,255,.08));
+    animation:skyDeckIn .22s var(--sky-ease);
+  }
+  .sky-deck.sky-tone-blue{
+    border-color:light-dark(rgba(186,218,248,.75),rgba(114,186,249,.24));
+    background:light-dark(linear-gradient(180deg,rgba(241,248,255,.9) 0%,rgba(248,252,255,.95) 100%),linear-gradient(180deg,rgba(16,34,52,.78) 0%,rgba(15,26,38,.86) 100%));
+  }
+  .sky-deck.sky-tone-lav{
+    border-color:light-dark(rgba(212,204,248,.78),rgba(180,165,255,.24));
+    background:light-dark(linear-gradient(180deg,rgba(245,243,255,.9) 0%,rgba(250,249,255,.95) 100%),linear-gradient(180deg,rgba(25,23,48,.78) 0%,rgba(18,23,38,.86) 100%));
+  }
+  .sky-deck.sky-tone-cream{
+    border-color:light-dark(rgba(238,218,168,.75),rgba(240,190,103,.24));
+    background:light-dark(linear-gradient(180deg,rgba(255,250,238,.9) 0%,rgba(255,253,247,.95) 100%),linear-gradient(180deg,rgba(36,30,18,.78) 0%,rgba(20,25,34,.86) 100%));
+  }
+  .sky-deck.sky-tone-peach{
+    border-color:light-dark(rgba(244,198,206,.78),rgba(255,129,139,.26));
+    background:light-dark(linear-gradient(180deg,rgba(255,245,247,.9) 0%,rgba(255,250,251,.95) 100%),linear-gradient(180deg,rgba(40,21,28,.78) 0%,rgba(20,23,34,.86) 100%));
+  }
+  .sky-deck-h{
+    flex:0 0 auto;
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    padding-bottom:13px;margin-bottom:15px;
+    border-bottom:1px solid light-dark(rgba(24,62,92,.07),rgba(255,255,255,.07));
+  }
+  .sky-deck-dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+  .sky-deck.sky-tone-blue .sky-deck-dot{background:var(--cyan);box-shadow:0 0 0 4px var(--cyan-soft)}
+  .sky-deck.sky-tone-lav .sky-deck-dot{background:var(--sky-lav);box-shadow:0 0 0 4px var(--sky-lav-soft)}
+  .sky-deck.sky-tone-cream .sky-deck-dot{background:var(--warn);box-shadow:0 0 0 4px var(--warn-soft)}
+  .sky-deck.sky-tone-peach .sky-deck-dot{background:var(--danger);box-shadow:0 0 0 4px var(--danger-soft)}
+  .sky-deck-h h3{margin:0;font-size:15.5px;font-weight:750;letter-spacing:-.015em;color:var(--text)}
+  .sky-deck-h .sky-deck-sub{font-size:12px;color:var(--text-3);font-weight:550}
+  .sky-deck-h .sp{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+
+  /* ========== 精致卡片式待办网格 ========== */
+  .card-b.tight .list:not(.sky-timeline),
+  .sky-flat-cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(286px,1fr));
+    gap:12px;
+    padding:8px 0 2px;
+    align-content:start;
+  }
+  .sky-deck .list{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(268px,1fr));
+    gap:12px;
+    padding:0;
+    align-content:start;
+  }
+  .card-b.tight .list:not(.sky-timeline) > .item,
+  .sky-deck .list > .item,
+  .sky-flat-cards > .item,
+  .dgroup .list > .item{
+    margin:0;padding:14px 15px 13px;
+    border:1px solid light-dark(rgba(255,255,255,.92),rgba(182,218,248,.1));
+    border-radius:16px;
+    background:light-dark(rgba(255,255,255,.86),rgba(21,35,50,.82));
+    -webkit-backdrop-filter:blur(12px) saturate(1.35);backdrop-filter:blur(12px) saturate(1.35);
+    box-shadow:
+      inset 0 1px 0 light-dark(rgba(255,255,255,1),rgba(255,255,255,.09)),
+      0 2px 10px -3px light-dark(rgba(18,54,86,.08),rgba(0,0,0,.34)),
+      0 1px 2px light-dark(rgba(18,54,86,.04),rgba(0,0,0,.2));
+    display:grid;
+    grid-template-columns:20px minmax(0,1fr) auto;
+    grid-template-rows:auto auto;
+    align-content:start;
+    gap:9px 10px;
+    align-items:start;
+    overflow:hidden;
+    transition:transform .2s var(--sky-ease),box-shadow .22s var(--sky-ease),border-color .18s,background-color .18s,opacity .18s var(--sky-ease);
+  }
+  .sky-no-anim .sky-deck,
+  .sky-no-anim .sky-deck .list > .item,
+  .sky-no-anim .sky-pie-svg,
+  .sky-deck .list.sky-list-settled > .item{animation:none !important}
+  .sky-deck .list > .item{animation:skyCardPop .24s var(--sky-ease) both}
+  .sky-deck .list > .item:nth-child(2){animation-delay:.025s}
+  .sky-deck .list > .item:nth-child(3){animation-delay:.05s}
+  .sky-deck .list > .item:nth-child(4){animation-delay:.075s}
+  .sky-deck .list > .item:nth-child(n+5){animation-delay:.095s}
+
+  /* 去掉生硬左侧竖条，改用优先级圆环勾选框 + 圆点微标签表达轻重缓急 */
+  .card-b.tight .list:not(.sky-timeline) > .item::before,
+  .sky-deck .list > .item::before,
+  .sky-flat-cards > .item::before,
+  .dgroup .list > .item::before{display:none}
+
+  .card-b.tight .list:not(.sky-timeline) > .item:hover,
+  .sky-deck .list > .item:hover,
+  .sky-flat-cards > .item:hover,
+  .dgroup .list > .item:hover{
+    background:light-dark(#ffffff,rgba(27,42,58,.98));
+    border-color:color-mix(in srgb,var(--accent) 42%,light-dark(rgba(22,58,90,.12),rgba(255,255,255,.14)));
+    transform:translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 light-dark(rgba(255,255,255,1),rgba(255,255,255,.08)),
+      0 12px 26px -12px light-dark(rgba(18,60,92,.16),rgba(0,0,0,.52)),
+      0 2px 6px -2px light-dark(rgba(18,60,92,.06),rgba(0,0,0,.25));
+  }
+  .card-b.tight .list:not(.sky-timeline) > .item.od,
+  .sky-deck .list > .item.od,
+  .sky-flat-cards > .item.od,
+  .dgroup .list > .item.od{
+    margin:0;padding:14px 15px 13px;
+    background:light-dark(#fff9f9,rgba(225,76,88,.1));
+    border-color:light-dark(rgba(225,76,88,.24),rgba(255,129,139,.28));
+  }
+  .card-b.tight .list:not(.sky-timeline) > .item.od:hover,
+  .sky-deck .list > .item.od:hover,
+  .sky-flat-cards > .item.od:hover,
+  .dgroup .list > .item.od:hover{
+    background:light-dark(#fff5f6,rgba(225,76,88,.14));
+    border-color:light-dark(rgba(225,76,88,.42),rgba(255,129,139,.44));
+  }
+  .card-b.tight .list:not(.sky-timeline) > .item.done,
+  .sky-deck .list > .item.done,
+  .sky-flat-cards > .item.done,
+  .dgroup .list > .item.done{
+    background:light-dark(rgba(246,251,249,.82),rgba(19,31,44,.65));
+    opacity:.8;
+  }
+
+  /* 卡片内紧凑两行排版：上行「圆形勾选框 + 标题 + 右上轻量操作」，下行「全宽微标签」避免窄卡挤压换行与空白拉伸 */
+  .card-b.tight .list:not(.sky-timeline) > .item .chk,
+  .sky-deck .list > .item .chk,
+  .sky-flat-cards > .item .chk,
+  .dgroup .list > .item .chk{grid-column:1;grid-row:1;margin-top:1px}
+  .card-b.tight .list:not(.sky-timeline) > .item .it-main,
+  .sky-deck .list > .item .it-main,
+  .sky-flat-cards > .item .it-main,
+  .dgroup .list > .item .it-main{display:contents}
+  .card-b.tight .list:not(.sky-timeline) > .item .it-title,
+  .sky-deck .list > .item .it-title,
+  .sky-flat-cards > .item .it-title,
+  .dgroup .list > .item .it-title{
+    grid-column:2;grid-row:1;
+    font-size:14.4px;font-weight:620;line-height:1.45;letter-spacing:-.01em;color:var(--text);
+  }
+  .card-b.tight .list:not(.sky-timeline) > .item .it-meta,
+  .sky-deck .list > .item .it-meta,
+  .sky-flat-cards > .item .it-meta,
+  .dgroup .list > .item .it-meta{
+    grid-column:2 / -1;grid-row:2;align-self:start;
+    margin-top:0;gap:5px;min-width:0;
+  }
+  .card-b.tight .list:not(.sky-timeline) > .item .it-act,
+  .sky-deck .list > .item .it-act,
+  .sky-flat-cards > .item .it-act,
+  .dgroup .list > .item .it-act{
+    grid-column:3;grid-row:1;align-self:start;justify-self:end;
+    margin:-3px -4px 0 0;padding-top:0;border-top:none;gap:1px;
+    opacity:.42;transition:opacity .16s var(--sky-ease);
+  }
+  .card-b.tight .list:not(.sky-timeline) > .item:is(:hover,:focus-within) .it-act,
+  .sky-deck .list > .item:is(:hover,:focus-within) .it-act,
+  .sky-flat-cards > .item:is(:hover,:focus-within) .it-act,
+  .dgroup .list > .item:is(:hover,:focus-within) .it-act{opacity:1}
+
+  .item .it-main{min-width:0}
+  .item .it-title{font-size:14.4px;font-weight:620;line-height:1.46;color:var(--text)}
+  .item .it-meta{margin-top:6px;gap:5px}
+  &[data-dense="1"] .card-b.tight .list:not(.sky-timeline) > .item,
+  &[data-dense="1"] .sky-deck .list > .item,
+  &[data-dense="1"] .sky-flat-cards > .item,
+  &[data-dense="1"] .dgroup .list > .item{padding:11px 13px 10px;gap:7px 9px}
+
+  /* 焦点页「接下来几天」：通透无底色时间线 + 淡紫竖轴空心圆环节点 + 彩点标题 + 悬停微光底色 */
+  .sky-tl-card-b{padding:12px 20px 18px !important}
+  .sky-tl{
+    position:relative;
+    display:flex;flex-direction:column;gap:14px;
+    padding:4px 2px 4px 26px;
+    background:transparent;
+    border:none;
+  }
+  .sky-tl::before{
+    content:"";position:absolute;left:9px;top:11px;bottom:12px;width:2px;border-radius:99px;
+    background:light-dark(
+      linear-gradient(180deg,#b7b1f0 0%,#c7c3f4 72%,rgba(199,195,244,.22) 100%),
+      linear-gradient(180deg,#6e67b8 0%,#525096 72%,rgba(82,80,150,.2) 100%)
+    );
+  }
+  .sky-tl-group{display:flex;flex-direction:column;gap:6px;position:relative}
+  .sky-tl-date{
+    display:flex;align-items:center;gap:9px;position:relative;
+    line-height:1.2;padding:2px 0;
+  }
+  .sky-tl-node{
+    position:absolute;left:-22px;top:50%;transform:translateY(-50%);
+    width:12px;height:12px;border-radius:50%;
+    background:light-dark(#ffffff,#142234);
+    border:3px solid light-dark(#9a92e8,#9d93f5);
+    box-shadow:0 0 0 3px light-dark(rgba(154,146,232,.15),rgba(157,147,245,.2));
+  }
+  .sky-tl-d{
+    font-size:13.5px;font-weight:760;letter-spacing:.03em;
+    color:light-dark(#566485,#b6c7e2);
+    font-variant-numeric:tabular-nums;
+  }
+  .sky-tl-rel{
+    font-size:11.5px;font-weight:600;
+    color:light-dark(#7d8da8,#8598b5);
+  }
+  .sky-tl-items{display:flex;flex-direction:column;gap:4px}
+  .sky-tl-row{
+    display:flex;align-items:center;gap:12px;
+    padding:9px 12px;border-radius:14px;
+    background:transparent;
+    border:1px solid transparent;
+    transition:background-color .2s var(--sky-ease),border-color .2s var(--sky-ease),transform .2s var(--sky-ease),box-shadow .2s var(--sky-ease);
+  }
+  .sky-tl-row:hover,.sky-tl-row:focus-within{
+    background:light-dark(rgba(232,245,255,.72),rgba(114,186,249,.1));
+    border-color:light-dark(rgba(176,214,246,.52),rgba(130,188,244,.2));
+    box-shadow:0 6px 16px -10px light-dark(rgba(26,64,104,.14),rgba(0,0,0,.42));
+    transform:translateX(3px);
+  }
+  .sky-tl-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .sky-tl-title-row{display:flex;align-items:center;gap:9px;min-width:0}
+  .sky-tl-dot{
+    width:8.5px;height:8.5px;border-radius:50%;flex:none;
+    background:light-dark(#8ea8f5,#7ea2f8);
+    box-shadow:0 0 0 3px light-dark(rgba(142,168,245,.22),rgba(126,162,248,.22));
+  }
+  .sky-tl-row.pr1 .sky-tl-dot{background:#f5889c;box-shadow:0 0 0 3px rgba(245,136,156,.22)}
+  .sky-tl-row.pr2 .sky-tl-dot{background:#f6d060;box-shadow:0 0 0 3px rgba(246,208,96,.24)}
+  .sky-tl-row.pr3 .sky-tl-dot{background:#7eaaf8;box-shadow:0 0 0 3px rgba(126,170,248,.22)}
+  .sky-tl-row.pr4 .sky-tl-dot{background:#b49ef6;box-shadow:0 0 0 3px rgba(180,158,246,.22)}
+  .sky-tl-info .it-title{
+    font-size:14.5px;font-weight:660;line-height:1.4;letter-spacing:-.01em;
+    color:var(--text);
+  }
+  .sky-tl-sub{
+    display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+    font-size:12px;font-weight:550;color:var(--text-3);
+    padding-left:17.5px;
+  }
+  .sky-tl-sub svg{width:12px;height:12px;opacity:.72;flex:none}
+  .sky-tl-act{
+    display:flex;align-items:center;gap:1px;flex-shrink:0;
+    opacity:.32;transition:opacity .18s var(--sky-ease);
+  }
+  .sky-tl-row:is(:hover,:focus-within) .sky-tl-act{opacity:1}
+
+  /* 卡片平铺模式下的分组块（按优先级 / 按状态 / 按项目 / 按日期保持一致） */
+  .dgroup{margin-bottom:18px}
+  .dgroup:last-child{margin-bottom:0}
+  .dgroup-h{background:transparent;padding:10px 2px 9px}
+  .sky-dg-dot{width:8.5px;height:8.5px;border-radius:50%;flex:none;background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .sky-dg-dot.t-peach{background:var(--danger);box-shadow:0 0 0 3px var(--danger-soft)}
+  .sky-dg-dot.t-cream{background:var(--warn);box-shadow:0 0 0 3px var(--warn-soft)}
+  .sky-dg-dot.t-blue{background:var(--cyan);box-shadow:0 0 0 3px var(--cyan-soft)}
+  .sky-dg-dot.t-lav{background:var(--sky-lav);box-shadow:0 0 0 3px var(--sky-lav-soft)}
+  .dgroup .list{border-left:none;padding-left:0;margin-left:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(276px,1fr));gap:12px}
+
+  /* 复盘页：参考图1「本周概览」圆环 + 四色淡彩卡片 + 双列图表 */
+  .sky-review-top{
+    display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;
+  }
+  .sky-review-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:18px;
+  }
+  .sky-review-grid > .card{margin-bottom:18px}
+  .stat{border:1px solid var(--line-soft);border-radius:18px;box-shadow:none;padding:16px 18px}
+  .stats>.stat:hover{transform:translateY(-2px);box-shadow:var(--sh-2)}
+  .stats>.stat:not(.red):nth-child(4n+1){background:light-dark(#ecfbf3,#13281f);border-color:light-dark(#cef1df,#1f4030)}
+  .stats>.stat:not(.red):nth-child(4n+2){background:light-dark(#fff7e8,#2a2316);border-color:light-dark(#f6e4bf,#413621)}
+  .stats>.stat:not(.red):nth-child(4n+3){background:light-dark(#f4f0ff,#1f1b32);border-color:light-dark(#e2dafc,#322c4d)}
+  .stats>.stat:not(.red):nth-child(4n+4){background:light-dark(#edf6ff,#142333);border-color:light-dark(#d3e8fc,#21384f)}
+  .stats>.stat.red{background:var(--danger-soft);border-color:var(--danger-line)}
+  .stat .n{font-weight:780;letter-spacing:-1px}
+  .bar-track,.pt-bar{height:10px;border-radius:999px;background:light-dark(#edf4f2,#1b2c36)}
+  .bar-fill,.pt-fill{border-radius:999px}
+  .pt-fill{background:linear-gradient(90deg,light-dark(#5de29e,#45cc8a),light-dark(#2eb974,#6be6aa))}
+
+  /* 圆形优先级勾选框 / 精致圆角微标签 / 轻量图标按钮 */
+  .chk{
+    width:20px;height:20px;flex:0 0 20px;
+    border-radius:50%;border:1.8px solid light-dark(#b7ccd8,#40576b);
+    background:light-dark(#ffffff,rgba(255,255,255,.03));
+    transition:transform .16s var(--sky-spring),border-color .16s,background-color .16s,box-shadow .16s;
+  }
+  .item.pr1 .chk:not(.on){border-color:color-mix(in srgb,var(--danger) 55%,transparent);background:color-mix(in srgb,var(--danger-soft) 45%,var(--surface))}
+  .item.pr2 .chk:not(.on){border-color:color-mix(in srgb,var(--warn) 55%,transparent);background:color-mix(in srgb,var(--warn-soft) 45%,var(--surface))}
+  .item.pr3 .chk:not(.on){border-color:color-mix(in srgb,var(--cyan) 55%,transparent);background:color-mix(in srgb,var(--cyan-soft) 45%,var(--surface))}
+  .item.pr4 .chk:not(.on){border-color:color-mix(in srgb,var(--sky-lav) 50%,transparent);background:color-mix(in srgb,var(--sky-lav-soft) 45%,var(--surface))}
+  .chk:hover{border-color:var(--accent) !important;background:var(--accent-soft2) !important;transform:scale(1.08)}
+  /* 完成态勾选按钮改用低饱和灰绿色，与活跃薄荷绿区分，更柔和耐看 */
+  .chk.on{
+    background:light-dark(linear-gradient(145deg,#a5c9b6 0%,#8cb39f 100%),linear-gradient(145deg,#4f7a65 0%,#3c614f 100%));
+    border-color:transparent;
+    box-shadow:0 2px 6px -2px light-dark(rgba(74,116,95,.26),rgba(0,0,0,.35));
+  }
+  .chk.on:hover{
+    background:light-dark(linear-gradient(145deg,#94bba6 0%,#7ba48f 100%),linear-gradient(145deg,#5b8972 0%,#466f5b 100%)) !important;
+    border-color:transparent !important;
+  }
+  .item.done .pill:not(.gray){filter:saturate(.55);opacity:.82}
+  .ico-btn{border-radius:8px;width:27px;height:27px}
+  .ico-btn svg{width:13.5px;height:13.5px}
+  .ico-btn:hover{background:var(--accent-soft2);color:var(--accent-deep)}
+  .ico-btn.red:hover{background:var(--danger-soft);color:var(--danger)}
+  .pill{padding:2px 8.5px;border-radius:8px;font-size:11px;font-weight:620;line-height:1.55}
+  .pill.red{background:var(--danger-soft);color:var(--danger);box-shadow:inset 0 0 0 1px light-dark(rgba(225,76,88,.18),rgba(255,129,139,.22))}
+  .pill.teal{background:var(--accent-soft);color:var(--accent-deep);box-shadow:inset 0 0 0 1px light-dark(rgba(50,190,122,.18),rgba(79,217,149,.22))}
+  .pill.cyan{background:light-dark(#eef6ff,rgba(114,186,249,.13));color:var(--cyan);box-shadow:inset 0 0 0 1px light-dark(rgba(54,146,227,.16),rgba(114,186,249,.22))}
+  .pill.warn{background:var(--warn-soft);color:var(--warn);box-shadow:inset 0 0 0 1px light-dark(rgba(183,116,14,.18),rgba(240,190,103,.24))}
+  .pill.gray{background:light-dark(#f1f5f8,rgba(255,255,255,.07));color:var(--text-3);box-shadow:none}
+  .p1,.p2,.p3,.p4{display:inline-flex;align-items:center;gap:5px}
+  .p1::before,.p2::before,.p3::before,.p4::before{content:"";width:5.5px;height:5.5px;border-radius:50%;flex:none;background:currentColor}
+  .p1{background:var(--danger-soft);color:var(--danger);box-shadow:inset 0 0 0 1px light-dark(rgba(225,76,88,.18),rgba(255,129,139,.24))}
+  .p2{background:var(--warn-soft);color:var(--warn);box-shadow:inset 0 0 0 1px light-dark(rgba(183,116,14,.18),rgba(240,190,103,.24))}
+  .p3{background:var(--cyan-soft);color:var(--cyan);box-shadow:inset 0 0 0 1px light-dark(rgba(54,146,227,.16),rgba(114,186,249,.22))}
+  .p4{background:var(--sky-lav-soft);color:var(--sky-lav);box-shadow:inset 0 0 0 1px light-dark(rgba(125,105,230,.16),rgba(180,165,255,.22))}
+  .pill.proj-link{border-radius:8px;box-shadow:inset 0 0 0 1px light-dark(rgba(50,190,122,.16),rgba(79,217,149,.2))}
+  .tag-chip{border-radius:999px;border-color:var(--line-soft);background:var(--surface)}
+  .tag-chip.on{
+    background:linear-gradient(135deg,light-dark(#52d896,#48cf8d),light-dark(#2ab570,#2fa86d));
+    border-color:transparent;color:var(--on-accent);
+  }
+  .bk,.note,.proj{border-radius:18px;border-color:var(--line-soft)}
+  .note::before{border-radius:18px 0 0 18px;width:3.5px;background:linear-gradient(180deg,var(--accent),var(--cyan))}
+  .proj::after{height:3.5px;border-radius:4px 4px 0 0;background:linear-gradient(90deg,var(--accent),var(--cyan))}
+  .proj-h{border-bottom-color:var(--line-soft)}
+  .dg-n{border-radius:999px}
+
+  .btn{
+    border-color:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.1));border-radius:13px;font-weight:650;
+    background:light-dark(rgba(255,255,255,.82),rgba(24,39,55,.78));
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    box-shadow:var(--sh-1),inset 0 1px 0 light-dark(rgba(255,255,255,.98),rgba(255,255,255,.08));
+  }
+  .btn:hover{border-color:color-mix(in srgb,var(--accent) 44%,var(--line-soft));background:light-dark(rgba(255,255,255,.96),rgba(30,48,66,.88));box-shadow:var(--sh-2)}
+  .btn-primary{
+    border-color:transparent;color:var(--on-accent);
+    background:linear-gradient(148deg,light-dark(#56dc9a,#5ee3a0) 0%,light-dark(#24af6a,#32b876) 100%);
+    box-shadow:0 8px 20px -8px color-mix(in srgb,var(--accent) 82%,transparent),inset 0 1px 0 rgba(255,255,255,.38);
+  }
+  .btn-primary:hover{
+    border-color:transparent;color:var(--on-accent);
+    background:linear-gradient(148deg,light-dark(#44ce89,#6be8aa),light-dark(#1d9a5b,#27a265));
+    box-shadow:0 10px 24px -8px color-mix(in srgb,var(--accent) 88%,transparent),inset 0 1px 0 rgba(255,255,255,.45);
+  }
+  .btn-danger{border-radius:13px;border-color:var(--danger-line)}
+  .modal,.cmd-box{
+    border-radius:calc(var(--radius) + 2px);
+    border-color:light-dark(rgba(255,255,255,.9),rgba(182,218,248,.14));
+    background:light-dark(rgba(255,255,255,.88),rgba(18,30,44,.88));
+    -webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);
+  }
+  .toast{border-radius:14px}
+  .kbd-key,.cmd-kbd{border-radius:7px}
+
+  /* 响应式收束 */
+  @media (max-width:980px){
+    .hero-c{grid-template-columns:1fr;gap:16px}
+    .sky-ring-box{justify-content:space-between}
+    .sky-review-top{grid-template-columns:1fr}
+    .sky-stage.has-open{grid-template-columns:1fr;gap:14px;align-items:start}
+    .sky-stage.has-open .sky-shelf{
+      display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+      gap:20px 14px;padding:24px 2px 4px;
+    }
+    .sky-stage.has-open .sky-folder.is-open,
+    .sky-stage.has-open .sky-folder.is-open:hover{transform:translateY(-2px)}
+    .sky-deck{margin-top:0;min-height:220px}
+  }
+  @media (max-width:860px){
+    .nav{background:var(--nav-mobile-bg);border-right:none;box-shadow:var(--sh-2);padding:12px 12px 10px}
+    .main{padding:16px 14px 48px}
+    .sky-ring-box{flex-direction:column;align-items:center;padding:16px}
+    .sky-pie-legend{width:100%}
+    .sky-tasks-card{min-height:380px}
+    .focus-b{grid-template-columns:1fr;padding:12px 15px 15px}
+    .sky-shelf{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));padding-top:24px;gap:20px 14px}
+    .sky-folder{height:164px}
+    .card-b.tight .list:not(.sky-timeline),
+    .sky-deck .list,
+    .sky-flat-cards,
+    .dgroup .list{grid-template-columns:1fr}
+    .sky-review-grid{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .sky-folder:is(:hover,:focus-visible,.is-open) .sky-mini-card,
+    .sky-folder:is(:hover,:focus-visible,.is-open) .sky-folder-front,
+    .sky-folder:hover,.item:hover,.sky-pie-slice,.sky-pie-svg{transform:none !important;animation:none !important}
+  }
+}
+@keyframes skyDeckIn{from{opacity:0;transform:translateX(6px)}to{opacity:1;transform:none}}
+@keyframes skyCardPop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes skyPieIn{from{opacity:0;transform:scale(.88) rotate(-18deg)}to{opacity:1;transform:none}}
+
 /* ================= Print (Force Light Paper Palette Across All Skins/Modes) ================= */
 @media print{
   :root,:root[data-skin],:root[data-skin][data-mode]{
@@ -2106,6 +3144,7 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{
             <button type="button" class="theme-opt" data-skin-opt="notion"><span class="theme-sw s-notion"></span>Notion</button>
             <button type="button" class="theme-opt" data-skin-opt="almond"><span class="theme-sw s-almond"></span>杏仁看板</button>
             <button type="button" class="theme-opt" data-skin-opt="vermilion"><span class="theme-sw s-vermilion"></span>朱墨头版</button>
+            <button type="button" class="theme-opt" data-skin-opt="sky"><span class="theme-sw s-sky"></span>琉璃晴 Glassy</button>
           </div>
           <div class="theme-sec-h" id="themeModeHead">明暗</div>
           <div class="theme-modes" role="radiogroup" aria-label="明暗模式">
@@ -2342,7 +3381,7 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{
 const I18N = {
   zh: {
     appName: 'personal-workbench', appTag: '单文件离线版',
-    navWorkspace: '工作区', navFocus: '今日焦点', navTasks: '今天待办', navNotes: '灵感速记',
+    navWorkspace: '工作区', navFocus: '今日焦点', navTasks: '待办事项', navNotes: '灵感速记',
     navProjects: '项目跟进', navReview: '每周复盘', navBackup: '数据说明',
     footRecords: n => `共 ${n} 条记录`,
     localStore: '数据保存到本地目录',
@@ -2359,7 +3398,7 @@ const I18N = {
 
     focusTitle: '今天要处理的',
     focusClearPill: '没有逾期，也没有卡住的项目',
-    focusClearText: '清空了。按优先级往下推「今天待办」就行。',
+    focusClearText: '清空了。按优先级往下推「待办事项」就行。',
     focusPill: (od, st) => `逾期 ${od} · 卡住 ${st}`,
     rollAll: '全部顺延到明天',
     fTask: '待办', fDue: d => `原定 ${d}`, fOverdue: n => `逾期 ${n} 天`,
@@ -2375,11 +3414,11 @@ const I18N = {
     focusSub: (u, d, a) => `${u} 件待办待处理 · 今天已完成 ${d} 件 · ${a} 个项目在跑`,
     goTasks: '去待办', exportBackup: '导出备份',
     todayList: '今天的清单', todayHint: '昨天没做完的会自动留在这里，不会消失',
-    addTask: '加任务', todayEmpty: '今天没有待办了，去「今天待办」加一条。',
+    addTask: '加任务', todayEmpty: '今天没有待办了，去「待办事项」加一条。',
     upNext: '接下来几天', upHint: '还没到期，先有个数', upAll: n => `全部 ${n} 件`,
     projProgress: '项目进展', allProjects: '全部项目', noProjects: '还没有在跑的项目。',
 
-    tasksHead: '今天待办',
+    tasksHead: '待办事项',
     tasksSub: '填任务、选轻重缓急、填截止日期，做完打勾。逾期的会标红，未来的排在「即将到来」。',
     rollAllOverdue: '逾期全部顺延到明天',
     addOneTask: '加一条任务', addTaskHint: '可以挂到某个项目下，项目卡上会显示进度',
@@ -2613,7 +3652,7 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 
 /* ---------- 状态 ---------- */
 let S = null;
-let ui = { view: 'focus', taskFilter: 'today', projFilter: '', tagFilter: '', noteQ: '', weekOff: 0, nudgeHidden: false };
+let ui = { view: 'focus', taskFilter: 'today', projFilter: '', tagFilter: '', noteQ: '', weekOff: 0, nudgeHidden: false, skyMode: 'folder', skyGroup: 'priority', skyFolder: null };
 
 const blank = () => ({
   v: 1,
@@ -3072,7 +4111,8 @@ $('view').addEventListener('keydown', e => {
   e.preventDefault();
 });
 
-function render() {
+function render(opts) {
+  const quiet = !!(opts && opts.quiet);
   const focused = document.activeElement || document.body;
   const row = focused.closest('[data-task]');
   const board = $('view').querySelector('.board-lanes');
@@ -3088,12 +4128,22 @@ function render() {
     };
     _preservingInlineEdit = true;
   }
+  if (quiet) {
+    $('view').classList.add('sky-no-anim');
+    $('hero').classList.add('sky-no-anim');
+  }
   renderNav();
   $('hero').innerHTML = ui.view === 'focus' && !skinIs('vermilion') ? heroBanner() : '';
   renderNudge(); renderFocus();
   const v = { focus: vFocus, tasks: vTasks, notes: vNotes, projects: vProjects, review: vReview, backup: vBackup }[ui.view];
   $('view').innerHTML = v();
   bind();
+  if (quiet) {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      $('view').classList.remove('sky-no-anim');
+      $('hero').classList.remove('sky-no-anim');
+    }));
+  }
   if (typeof lithoAfterRender === 'function') lithoAfterRender();
   const lanes = $('view').querySelector('.board-lanes');
   if (lanes && board) {
@@ -3168,11 +4218,11 @@ function renderFocus() {
   const od = overdue(), st = stuck();
   // 非焦点页：只显示一条紧凑提醒，避免重复占据大块版面
   if (ui.view !== 'focus') {
-    if (!od.length && !st.length) { $('focus').innerHTML = ''; return; }
-    $('focus').innerHTML = `<div class="mini-alert">
+    const next = (!od.length && !st.length) ? '' : `<div class="mini-alert">
       ${I.alert}
       <div class="mt">${T('miniAlert', od.length, st.length)}</div>
       <button class="btn btn-sm" data-act="go" data-to="focus">${T('miniGo')}</button></div>`;
+    if ($('focus').innerHTML !== next) $('focus').innerHTML = next;
     return;
   }
   if (!od.length && !st.length) {
@@ -3207,6 +4257,114 @@ function renderFocus() {
 
 /* ================= 视图 ================= */
 /* Hero 横幅：仅「今日焦点」页展示，带一句动态问候 */
+function skyDonut(pct, label, gradId) {
+  const safe = Math.max(0, Math.min(100, Math.round(pct || 0)));
+  const r = 34, circ = +(2 * Math.PI * r).toFixed(2);
+  const off = +(circ * (1 - safe / 100)).toFixed(2);
+  return `<div class="sky-donut" aria-label="${esc(label)} ${safe}%">
+    <svg viewBox="0 0 84 84" aria-hidden="true">
+      <defs><linearGradient id="${esc(gradId)}" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#62e6a4"/><stop offset="100%" stop-color="#25b46e"/>
+      </linearGradient></defs>
+      <circle class="ring-bg" cx="42" cy="42" r="${r}"/>
+      <circle class="ring-fg" cx="42" cy="42" r="${r}" stroke-dasharray="${circ}" stroke-dashoffset="${off}" style="stroke:url(#${esc(gradId)})"/>
+    </svg>
+    <div class="sky-donut-val"><b>${safe}%</b><span>${esc(label)}</span></div>
+  </div>`;
+}
+
+function skyHeroPie({ doneToday, pendingNormal, od, activeProj, pct }) {
+  const total = doneToday + pendingNormal + od;
+  const taskSlices = [
+    { key: 'done', label: '今日完成', short: '已完成', val: doneToday, unit: '件', grad: 'skyPieMint', color: '#32be7a', target: 'done' },
+    { key: 'pending', label: '待处理', short: '待处理', val: pendingNormal, unit: '件', grad: 'skyPieBlue', color: '#3692e3', target: 'today' },
+    { key: 'overdue', label: '逾期项', short: '已逾期', val: od, unit: '件', grad: 'skyPieCoral', color: '#e14c58', target: 'overdue' }
+  ];
+  const legendItems = [
+    ...taskSlices,
+    { key: 'projects', label: '进行项目', short: '进行项目', val: activeProj, unit: '个', grad: '', color: '#7d69e6', target: 'projects' }
+  ];
+
+  const active = taskSlices.filter(s => s.val > 0);
+  const cx = 80, cy = 80, R = 64, r = 39;
+  const f = n => +n.toFixed(2);
+  let slicesSvg = '';
+
+  if (!active.length) {
+    slicesSvg = `<circle class="sky-pie-track" cx="${cx}" cy="${cy}" r="51.5"/>`;
+  } else if (active.length === 1) {
+    const s = active[0];
+    slicesSvg = `<circle class="sky-pie-slice is-full" cx="${cx}" cy="${cy}" r="51.5" fill="none" stroke="url(#${s.grad})" stroke-width="25"
+      style="--slice-c:${s.color}" data-pie-key="${s.key}" data-pie-val="${s.val}${s.unit}" data-pie-sub="${s.short} · 100%" data-pie-color="${s.color}"
+      data-act="sky-pie-go" data-target="${s.target}" tabindex="0" role="button" aria-label="${esc(s.label)} ${s.val}${s.unit}，占比 100%，点击查看"/>`;
+  } else {
+    let cur = -90;
+    const gap = 2.6;
+    slicesSvg = active.map(s => {
+      const rawSweep = (s.val / total) * 360;
+      const pctOf = Math.round((s.val / total) * 100);
+      const halfGap = Math.min(gap / 2, rawSweep * 0.22);
+      const a0 = cur + halfGap;
+      const a1 = cur + Math.max(rawSweep - halfGap, 1.5);
+      const rad0 = (a0 * Math.PI) / 180;
+      const rad1 = (a1 * Math.PI) / 180;
+      const midRad = (((a0 + a1) / 2) * Math.PI) / 180;
+      const ox1 = f(cx + R * Math.cos(rad0)), oy1 = f(cy + R * Math.sin(rad0));
+      const ox2 = f(cx + R * Math.cos(rad1)), oy2 = f(cy + R * Math.sin(rad1));
+      const ix2 = f(cx + r * Math.cos(rad1)), iy2 = f(cy + r * Math.sin(rad1));
+      const ix1 = f(cx + r * Math.cos(rad0)), iy1 = f(cy + r * Math.sin(rad0));
+      const large = (a1 - a0) > 180 ? 1 : 0;
+      const px = f(Math.cos(midRad) * 6.5);
+      const py = f(Math.sin(midRad) * 6.5);
+      const d = `M ${ox1} ${oy1} A ${R} ${R} 0 ${large} 1 ${ox2} ${oy2} L ${ix2} ${iy2} A ${r} ${r} 0 ${large} 0 ${ix1} ${iy1} Z`;
+      cur += rawSweep;
+      return `<path class="sky-pie-slice" d="${d}" fill="url(#${s.grad})"
+        style="--px:${px}px;--py:${py}px;--slice-c:${s.color}"
+        data-pie-key="${s.key}" data-pie-val="${s.val}${s.unit}" data-pie-sub="${s.short} · ${pctOf}%" data-pie-color="${s.color}"
+        data-act="sky-pie-go" data-target="${s.target}" tabindex="0" role="button" aria-label="${esc(s.label)} ${s.val}${s.unit}，占比 ${pctOf}%，点击查看"/>`;
+    }).join('');
+  }
+
+  const legendHtml = legendItems.map(item => {
+    const pctText = item.key === 'projects'
+      ? '进行中项目'
+      : (total ? `${item.short} · ${Math.round((item.val / total) * 100)}%` : `${item.short} · 0%`);
+    return `<button type="button" class="sky-pie-item${item.val ? '' : ' is-zero'}" style="--item-c:${item.color}"
+      data-pie-key="${item.key}" data-pie-val="${item.val}${item.unit}" data-pie-sub="${esc(pctText)}" data-pie-color="${item.color}"
+      data-act="sky-pie-go" data-target="${item.target}" title="点击查看${esc(item.label)}">
+      <span class="sky-pie-dot" aria-hidden="true"></span>
+      <span class="sky-pie-lbl">${esc(item.label)}</span>
+      <b class="sky-pie-num">${item.val}</b>
+      <span class="sky-pie-arr" aria-hidden="true">›</span>
+    </button>`;
+  }).join('');
+
+  return `<div class="sky-ring-box" id="skyHeroPie" data-def-val="${pct}%" data-def-sub="今日完成率">
+    <div class="sky-pie-wrap" aria-label="今日进展饼图，完成率 ${pct}%">
+      <svg class="sky-pie-svg" viewBox="0 0 160 160">
+        <defs>
+          <linearGradient id="skyPieMint" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#62e6a4"/><stop offset="100%" stop-color="#22ae68"/>
+          </linearGradient>
+          <linearGradient id="skyPieBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#7bc9ff"/><stop offset="100%" stop-color="#2f8de0"/>
+          </linearGradient>
+          <linearGradient id="skyPieCoral" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ff8c9a"/><stop offset="100%" stop-color="#dc4252"/>
+          </linearGradient>
+        </defs>
+        <circle class="sky-pie-halo" cx="${cx}" cy="${cy}" r="71"/>
+        ${slicesSvg}
+      </svg>
+      <div class="sky-pie-center" aria-live="polite">
+        <b>${pct}%</b>
+        <span>今日完成率</span>
+      </div>
+    </div>
+    <div class="sky-pie-legend">${legendHtml}</div>
+  </div>`;
+}
+
 function heroBanner() {
   const h = new Date().getHours();
   const greet = h < 6 ? T('greetNight') : h < 11 ? T('greetMorning') : h < 14 ? T('greetNoon')
@@ -3215,6 +4373,8 @@ function heroBanner() {
   const t = TODAY();
   const undone = todayList().filter(k => !k.done).length;
   const doneToday = S.tasks.filter(k => k.done && k.doneAt && ds(new Date(k.doneAt)) === t).length;
+  const pendingNormal = Math.max(0, undone - od);
+  const activeProj = S.projects.filter(p => p.status !== 'done').length;
   let line;
   if (od || st) {
     line = T('heroLineBusy', od, st, undone);
@@ -3225,20 +4385,30 @@ function heroBanner() {
   }
   const d = new Date();
   const qp = ui.quickPrio || 2;
+  const isSky = skinIs('sky');
+  const totalToday = undone + doneToday;
+  const pct = totalToday ? Math.round(doneToday / totalToday * 100) : (doneToday ? 100 : 0);
+  const sprout = isSky ? `<svg class="sky-sprout" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20v-9" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M12 12c0-5 4-8 8.5-8 0 4.5-3 8-8.5 8Z" fill="currentColor" opacity=".88"/><path d="M12 14c0-4-3.2-6.5-7-6.5 0 3.8 2.4 6.5 7 6.5Z" fill="currentColor" opacity=".48"/></svg>` : '';
+  const skyRing = isSky ? skyHeroPie({ doneToday, pendingNormal, od, activeProj, pct }) : '';
   return `<div class="hero" id="heroMasthead">
     <div class="hero-img"></div>
     <div class="hero-ov"></div>
     <div class="hero-c">
       <div class="hero-lead">
         <div class="hero-eyebrow">${I.focus}<span>${T('heroDate', d)} · ${WD[d.getDay()]}</span></div>
-        <div class="hero-title-row"><h1>${greet}</h1><span class="hero-date-inline">${T('heroDate', d)} · ${WD[d.getDay()]}</span></div>
+        <div class="hero-title-row"><h1>${greet}</h1>${sprout}<span class="hero-date-inline">${T('heroDate', d)} · ${WD[d.getDay()]}</span></div>
         <p>${line}</p>
+        ${isSky ? `<form class="litho-quick" id="quickTaskForm" autocomplete="off">
+          <input type="text" id="quickTitle" placeholder="快速记一条今天待办，回车添加…" maxlength="140" aria-label="快速添加今天待办">
+          <button type="button" class="q-prio" id="quickPrio" data-p="${esc(qp)}" title="点击切换优先级：${esc(PRIO[qp].n)}">P${esc(qp)}</button>
+          <button type="submit" class="btn btn-primary btn-sm">添加</button>
+        </form>` : ''}
       </div>
-      <form class="litho-quick" id="quickTaskForm" autocomplete="off">
+      ${isSky ? skyRing : `<form class="litho-quick" id="quickTaskForm" autocomplete="off">
         <input type="text" id="quickTitle" placeholder="快速记一条今天待办，回车添加" maxlength="140" aria-label="快速添加今天待办">
         <button type="button" class="q-prio" id="quickPrio" data-p="${esc(qp)}" title="点击切换优先级：${esc(PRIO[qp].n)}">P${esc(qp)}</button>
         <button type="submit" class="btn btn-primary btn-sm">添加</button>
-      </form>
+      </form>`}
     </div></div>`;
 }
 
@@ -3263,6 +4433,41 @@ function editionFocus() {
   </div>`;
 }
 
+function skyUpcomingTimeline(up) {
+  const groups = groupByDue(up);
+  return `<div class="sky-tl">${groups.map(([d, ks]) => {
+    const mmdd = d ? d.slice(5).replace('-', ' / ') : '待定';
+    const wd = d ? WD[new Date(d + 'T00:00:00').getDay()] : '';
+    const rel = d ? `${human(d)}${human(d).includes(wd) ? '' : ' · ' + wd}` : '暂未定日期';
+    return `<div class="sky-tl-group">
+      <div class="sky-tl-date">
+        <span class="sky-tl-node" aria-hidden="true"></span>
+        <strong class="sky-tl-d">${esc(mmdd)}</strong>
+        <span class="sky-tl-rel">${esc(rel)}</span>
+      </div>
+      <div class="sky-tl-items">${ks.map(k => {
+        const pn = k.pid ? projName(k.pid) : '';
+        const metaParts = [pn, PRIO[k.prio].n].filter(Boolean).join(' · ');
+        return `<div class="sky-tl-row pr${esc(k.prio)}" data-task-id="${esc(k.id)}">
+          <div class="sky-tl-info">
+            <div class="sky-tl-title-row">
+              <span class="sky-tl-dot" aria-hidden="true"></span>
+              <div class="it-title" data-inline-id="${esc(k.id)}">${esc(k.title)}</div>
+            </div>
+            <div class="sky-tl-sub">${pn ? I.proj : I.focus}<span>${esc(metaParts)}</span></div>
+          </div>
+          <div class="sky-tl-act">
+            <button class="ico-btn" data-act="toggle" data-id="${esc(k.id)}" title="${esc(T('ttComplete'))}" aria-label="${esc(T('ttComplete'))}">${I.check}</button>
+            <button class="ico-btn" data-act="tomorrow" data-id="${esc(k.id)}" title="${esc(T('ttPostpone'))}">${I.fwd}</button>
+            <button class="ico-btn" data-act="edit-task" data-id="${esc(k.id)}" title="${esc(T('ttEdit'))}">${I.edit}</button>
+            <button class="ico-btn red" data-act="del-task" data-id="${esc(k.id)}" title="${esc(T('ttDelete'))}">${I.trash}</button>
+          </div>
+        </div>`;
+      }).join('')}</div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
 function vFocus() {
   const t = TODAY();
   const undone = todayList().filter(k => !k.done);
@@ -3271,10 +4476,11 @@ function vFocus() {
   const upBlock = (() => {
     const up = upcoming().slice(0, 5), all = upcoming().length;
     if (!all) return '';
+    const isSky = skinIs('sky');
     return `<div class="card"><div class="card-h">${I.fwd}<h2>${T('upNext')}</h2>
       <span class="hint">${T('upHint')}</span>
       <div class="sp"><button class="btn btn-sm" data-act="go-upcoming">${T('upAll', all)}</button></div></div>
-      <div class="card-b tight"><div class="list">${up.map(taskRow).join('')}</div></div></div>`;
+      <div class="card-b tight${isSky ? ' sky-tl-card-b' : ''}">${isSky ? skyUpcomingTimeline(up) : `<div class="list">${up.map(taskRow).join('')}</div>`}</div></div>`;
   })();
   const projects = `<div class="card"><div class="card-h">${I.proj}<h2>${T('projProgress')}</h2>
       <div class="sp"><button class="btn btn-sm" data-act="go" data-to="projects">${T('allProjects')}</button></div></div>
@@ -3357,6 +4563,208 @@ function taskBoard(arr, segs, emptyText) {
     <aside id="selectedDetail" aria-live="polite">${current ? taskDetail(current) : esc(emptyText)}</aside>`;
 }
 
+/* 琉璃晴 Glassy 玻璃文件夹收纳展开视图（统一按优先级 / 按状态 / 按项目 / 按日期切换，展开为左右分栏工作区） */
+function skyStatusBuckets(arr) {
+  const today = TODAY();
+  const od = arr.filter(k => !k.done && k.due && k.due < today);
+  const td = arr.filter(k => !k.done && (!k.due || k.due === today));
+  const up = arr.filter(k => !k.done && k.due && k.due > today)
+    .sort((a, b) => (a.due > b.due ? 1 : a.due < b.due ? -1 : a.prio - b.prio));
+  const dn = arr.filter(k => k.done)
+    .sort((a, b) => (b.doneAt || 0) - (a.doneAt || 0));
+  return [
+    { key: 'status:overdue', title: '已逾期', sub: '需优先清理或顺延', badge: '逾期', tasks: od, tone: 'peach' },
+    { key: 'status:today', title: '今天待办', sub: '今日及无期限待办', badge: '今天', tasks: td, tone: 'mint' },
+    { key: 'status:upcoming', title: '即将到来', sub: '未来日程安排', badge: '即将到来', tasks: up, tone: 'blue' },
+    { key: 'status:done', title: '已完成', sub: '已完成记录', badge: '已完成', tasks: dn, tone: 'lav' }
+  ].filter(g => g.tasks.length > 0);
+}
+
+function skyFolderDeck(arr) {
+  const tones = ['mint', 'blue', 'lav', 'cream', 'peach'];
+  const activeGroup = (ui.skyGroup === 'status' || ui.skyGroup === 'project' || ui.skyGroup === 'priority' || ui.skyGroup === 'due') ? ui.skyGroup : 'priority';
+  const groups = [];
+
+  if (activeGroup === 'priority') {
+    const pTones = { 1: 'peach', 2: 'cream', 3: 'blue', 4: 'lav' };
+    for (const v of [1, 2, 3, 4]) {
+      const ks = arr.filter(k => Number(k.prio) === v);
+      if (!ks.length) continue;
+      groups.push({
+        key: 'prio:' + v,
+        title: PRIO[v].n,
+        sub: `P${v} · ${PRIO[v].s}`,
+        badge: `P${v} 优先级`,
+        tasks: ks,
+        pid: '',
+        tone: pTones[v]
+      });
+    }
+  } else if (activeGroup === 'status') {
+    skyStatusBuckets(arr).forEach(g => groups.push({ ...g, pid: '' }));
+  } else if (activeGroup === 'due') {
+    const today = TODAY(), tomorrow = shift(today, 1);
+    const odTasks = arr.filter(k => !k.done && k.due && k.due < today);
+    const rest = arr.filter(k => !(!k.done && k.due && k.due < today));
+    if (odTasks.length) {
+      groups.push({
+        key: 'due:__overdue',
+        title: '已逾期',
+        sub: '优先清理或顺延',
+        badge: '紧急逾期',
+        tasks: odTasks,
+        pid: '',
+        tone: 'peach'
+      });
+    }
+    groupByDue(rest).forEach(([d, ks], idx) => {
+      const wd = d ? WD[new Date(d + 'T00:00:00').getDay()] : '';
+      const tone = d === today ? 'mint' : d === tomorrow ? 'blue' : !d ? 'lav' : tones[(idx + 2) % tones.length];
+      groups.push({
+        key: 'due:' + (d || '__none'),
+        title: d ? human(d) : T('noDue'),
+        sub: d ? `${d.replace(/-/g, '/')} · ${wd}` : '暂未定日期',
+        badge: d === today ? '今日夹' : d ? '日程夹' : '待定夹',
+        tasks: ks,
+        pid: '',
+        tone
+      });
+    });
+  } else {
+    const byPid = new Map();
+    for (const k of arr) {
+      const key = k.pid || '';
+      if (!byPid.has(key)) byPid.set(key, []);
+      byPid.get(key).push(k);
+    }
+    const orderedIds = S.projects.map(p => p.id).filter(id => byPid.has(id));
+    if (byPid.has('')) orderedIds.push('');
+    orderedIds.forEach((pid, idx) => {
+      const p = pid ? projById(pid) : null;
+      const ks = byPid.get(pid) || [];
+      groups.push({
+        key: 'proj:' + (pid || '__none'),
+        title: p ? p.name : T('filterNoProj'),
+        sub: p ? (p.stage || (PSTAT[p.status]?.n || '')) : '独立待办',
+        badge: p ? (p.status === 'blocked' ? '卡住项目' : '项目夹') : '收件夹',
+        tasks: ks,
+        pid,
+        tone: tones[idx % tones.length]
+      });
+    });
+  }
+
+  let openKey = '';
+  if (groups.length) {
+    if (ui.skyFolder === null) openKey = groups[0].key;
+    else if (ui.skyFolder !== '') openKey = groups.some(g => g.key === ui.skyFolder) ? ui.skyFolder : groups[0].key;
+  }
+
+  const shelfHtml = groups.map(g => {
+    const isOpen = g.key === openKey;
+    const openN = g.tasks.filter(k => !k.done).length;
+    const doneN = g.tasks.filter(k => k.done).length;
+    const odN = g.tasks.filter(k => !k.done && k.due && k.due < TODAY()).length;
+    const pct = g.tasks.length ? Math.round(doneN / g.tasks.length * 100) : 0;
+    const previews = g.tasks.slice(0, 4).map((k, i) => `
+      <div class="sky-mini-card c${i + 1}">
+        <div class="smc-row"><span class="smc-dot p${esc(k.prio)}"></span><span class="smc-t">${esc(k.title)}</span></div>
+        <div class="smc-sub"><span>${esc(PRIO[k.prio].n)}</span><span>·</span><span>${esc(k.done ? '已完成' : human(k.due))}</span></div>
+        <div class="smc-bar"></div>
+      </div>`).join('');
+    return `<button type="button" class="sky-folder sky-tone-${esc(g.tone)}${isOpen ? ' is-open' : ''}" data-act="sky-folder" data-fk="${esc(g.key)}" aria-expanded="${isOpen ? 'true' : 'false'}">
+      <div class="sky-folder-back" aria-hidden="true"><div class="sky-folder-back-fill"></div></div>
+      <div class="sky-folder-stack" aria-hidden="true">${previews}</div>
+      <div class="sky-folder-front">
+        <div class="sky-folder-glare" aria-hidden="true"></div>
+        <div class="sky-folder-top">
+          <span class="sky-folder-badge">${esc(g.badge)} · ${g.tasks.length}</span>
+          <span class="sky-folder-state">${isOpen ? '展开中 ›' : '展开'}</span>
+        </div>
+        <div class="sky-folder-meta">
+          <strong class="sky-folder-title">${esc(g.title)}</strong>
+          <div class="sky-folder-sub">
+            ${openN && g.key !== 'status:overdue' ? `<span>${openN} 待办</span>` : ''}
+            ${odN ? `<span class="sky-f-od">${odN} 逾期</span>` : ''}
+            ${doneN ? `<span>${doneN} 完成</span>` : ''}
+          </div>
+          <div class="sky-folder-bar"><span style="width:${pct}%"></span></div>
+        </div>
+      </div>
+    </button>`;
+  }).join('');
+
+  const active = groups.find(g => g.key === openKey);
+  const deckHtml = active ? `<section class="sky-deck sky-tone-${esc(active.tone)}" aria-label="${esc(active.title)}">
+    <div class="sky-deck-h">
+      <span class="sky-deck-dot" aria-hidden="true"></span>
+      <h3>${esc(active.title)}</h3>
+      <span class="sky-deck-sub">${esc(active.sub ? active.sub + ' · ' : '')}共 ${active.tasks.length} 件</span>
+      <div class="sp">
+        ${active.pid ? `<button type="button" class="btn btn-sm" data-act="add-task-to" data-id="${esc(active.pid)}">${I.plus}加到该项目</button>` : ''}
+        <button type="button" class="btn btn-sm sky-close-btn" data-act="sky-folder-close">收起总览</button>
+      </div>
+    </div>
+    <div class="list">${active.tasks.map(taskRow).join('')}</div>
+  </section>` : '';
+
+  return `<div class="sky-stage${openKey ? ' has-open' : ''}">
+      <div class="sky-shelf">${shelfHtml}</div>
+      ${deckHtml}
+    </div>`;
+}
+
+function skyFlatGrouped(arr, activeGroup) {
+  if (activeGroup === 'due') return groupedList(arr);
+  if (activeGroup === 'status') {
+    return skyStatusBuckets(arr).map(g => `<div class="dgroup">
+      <div class="dgroup-h">
+        <span class="sky-dg-dot t-${esc(g.tone)}" aria-hidden="true"></span>
+        <span class="dg-d">${esc(g.title)}</span>
+        <span class="dg-x">${esc(g.sub)}</span>
+        <span class="dg-n">${T('groupCount', g.tasks.length)}</span>
+      </div>
+      <div class="list">${g.tasks.map(taskRow).join('')}</div></div>`).join('');
+  }
+  if (activeGroup === 'project') {
+    const byPid = new Map();
+    for (const k of arr) {
+      const key = k.pid || '';
+      if (!byPid.has(key)) byPid.set(key, []);
+      byPid.get(key).push(k);
+    }
+    const orderedIds = S.projects.map(p => p.id).filter(id => byPid.has(id));
+    if (byPid.has('')) orderedIds.push('');
+    return orderedIds.map(pid => {
+      const p = pid ? projById(pid) : null;
+      const ks = byPid.get(pid) || [];
+      return `<div class="dgroup">
+        <div class="dgroup-h">
+          <span class="sky-dg-dot${p && p.status === 'blocked' ? ' t-peach' : ''}" aria-hidden="true"></span>
+          <span class="dg-d">${esc(p ? p.name : T('filterNoProj'))}</span>
+          ${p && p.stage ? `<span class="dg-x">${esc(p.stage)}</span>` : ''}
+          <span class="dg-n">${T('groupCount', ks.length)}</span>
+        </div>
+        <div class="list">${ks.map(taskRow).join('')}</div></div>`;
+    }).join('');
+  }
+  const pTones = { 1: 'peach', 2: 'cream', 3: 'blue', 4: 'lav' };
+  const blocks = [];
+  for (const v of [1, 2, 3, 4]) {
+    const ks = arr.filter(k => Number(k.prio) === v);
+    if (!ks.length) continue;
+    blocks.push(`<div class="dgroup">
+      <div class="dgroup-h">
+        <span class="sky-dg-dot t-${pTones[v]}" aria-hidden="true"></span>
+        <span class="dg-d">${esc(PRIO[v].n)}</span>
+        <span class="dg-x">P${v} · ${esc(PRIO[v].s)}</span>
+        <span class="dg-n">${T('groupCount', ks.length)}</span>
+      </div>
+      <div class="list">${ks.map(taskRow).join('')}</div></div>`);
+  }
+  return blocks.join('');
+}
+
 function vTasks() {
   const t = TODAY(), f = ui.taskFilter;
   const od = overdue().length, up = upcoming(), sd = someday();
@@ -3382,6 +4790,13 @@ function vTasks() {
   ];
   const openProjs = S.projects.filter(p => p.status !== 'done');
   const board = skinIs('almond');
+  const isSky = skinIs('sky');
+  if (isSky) {
+    arr = S.tasks.slice().sort((a,b) => (a.done-b.done) || (a.prio-b.prio) || ((a.due||'9')>(b.due||'9')?1:-1));
+    if (pf === '__none') arr = arr.filter(k => !k.pid);
+    else if (pf) arr = arr.filter(k => k.pid === pf);
+    emptyTxt = T('emptyDefault');
+  }
   const intro = head(board ? '项目看板' : T('tasksHead'), board ? '' : T('tasksSub'),
     od ? `<button class="btn btn-danger" data-act="roll-all">${I.fwd}${T('rollAllOverdue')}</button>` : '')
   + `<div class="card"><div class="card-h">${I.plus}<h2>${T('addOneTask')}</h2>
@@ -3402,8 +4817,21 @@ function vTasks() {
           <button class="btn btn-primary" type="submit">${I.plus}${T('btnAdd')}</button>
         </div></form></div></div>`;
   if (board) return intro + taskBoard(arr, segs, pf ? T('emptyProjFilter') : emptyTxt);
-  return intro + `<div class="card"><div class="card-h">${I.task}<h2>${T('taskListTitle')}</h2>
-      <div class="sp"><div class="seg">${segs.map(([k,n]) => `<button data-act="tfilter" data-f="${esc(k)}" class="${esc(f===k?'on':'')}">${n}</button>`).join('')}</div></div></div>
+  const skyActiveGroup = (ui.skyGroup === 'status' || ui.skyGroup === 'project' || ui.skyGroup === 'priority' || ui.skyGroup === 'due') ? ui.skyGroup : 'priority';
+  const headerControls = isSky
+    ? `<div class="seg" role="group" aria-label="筛选与分组">${[['priority', '按优先级'], ['status', '按状态'], ['project', '按项目'], ['due', '按日期']].map(([k, n]) => `<button type="button" data-act="sky-group" data-g="${k}" class="${skyActiveGroup === k ? 'on' : ''}">${n}</button>`).join('')}</div>
+      <div class="seg sky-mode-seg" role="group" aria-label="视图形式">
+        <button type="button" data-act="sky-mode" data-m="folder" class="${ui.skyMode !== 'cards' ? 'on' : ''}">${I.proj}文件夹</button>
+        <button type="button" data-act="sky-mode" data-m="cards" class="${ui.skyMode === 'cards' ? 'on' : ''}">${I.task}卡片</button>
+      </div>`
+    : `<div class="seg">${segs.map(([k,n]) => `<button data-act="tfilter" data-f="${esc(k)}" class="${esc(f===k?'on':'')}">${n}</button>`).join('')}</div>`;
+  const bodyContent = arr.length
+    ? (isSky
+        ? (ui.skyMode !== 'cards' ? skyFolderDeck(arr) : skyFlatGrouped(arr, skyActiveGroup))
+        : (grouped ? groupedList(arr) : `<div class="list">${arr.map(taskRow).join('')}</div>`))
+    : emptyBox(pf ? T('emptyProjFilter') : emptyTxt, 'ok');
+  return intro + `<div class="card${isSky ? ' sky-tasks-card' : ''}"><div class="card-h">${I.task}<h2>${T('taskListTitle')}</h2>
+      <div class="sp">${headerControls}</div></div>
       ${openProjs.length ? `<div class="subbar">
         <span class="sb-l">${T('filterByProj')}</span>
         <button class="tag-chip${esc(pf?'':' on')}" data-act="filter-proj" data-id="">${T('filterAll')}</button>
@@ -3411,11 +4839,7 @@ function vTasks() {
           return `<button class="tag-chip${esc(pf===p.id?' on':'')}" data-act="filter-proj" data-id="${esc(p.id)}">${esc(p.name)}${g.total?` ${g.done}/${g.total}`:''}</button>`; }).join('')}
         <button class="tag-chip${esc(pf==='__none'?' on':'')}" data-act="filter-proj" data-id="__none">${T('filterNoProj')}</button>
       </div>` : ''}
-      <div class="card-b tight">${
-        arr.length
-          ? (grouped ? groupedList(arr) : `<div class="list">${arr.map(taskRow).join('')}</div>`)
-          : emptyBox(pf ? T('emptyProjFilter') : emptyTxt, 'ok')
-      }</div></div>`;
+      <div class="card-b tight">${bodyContent}</div></div>`;
 }
 
 /* --- 灵感 --- */
@@ -3535,30 +4959,24 @@ function vReview() {
   doneArr.forEach(k => { const d = ds(new Date(k.doneAt)); days[d] = (days[d]||0)+1; });
   const bestDay = Object.entries(days).sort((a,b)=>b[1]-a[1])[0];
 
-  return head(T('reviewHead'), T('reviewRange', label, ws.replace(/-/g,'/'), we.replace(/-/g,'/')),
-    `<button class="btn" data-act="week" data-d="-1">${T('wPrev')}</button>
-     <button class="btn" data-act="week" data-d="0">${T('wCur')}</button>
-     <button class="btn" data-act="week" data-d="1" ${off>=0?'disabled style="opacity:.45"':''}>${T('wNext')}</button>`)
-  + `<div class="card"><div class="card-h">${I.chart}<h2>${T('doneWhat', label)}</h2></div><div class="card-b">
-      <div class="stats">
+  const isSky = skinIs('sky');
+  const ratePct = doneArr.length ? (created ? Math.round(doneArr.length / Math.max(created, doneArr.length) * 100) : 100) : 0;
+  const statsHtml = `<div class="stats">
         <div class="stat"><div class="n">${doneArr.length}</div><div class="l">${T('stDoneTasks')}</div></div>
         <div class="stat"><div class="n">${created}</div><div class="l">${T('stNewTasks')}</div></div>
         <div class="stat"><div class="n">${notesN}</div><div class="l">${T('stNotes')}</div></div>
         <div class="stat${esc(od.length?' red':'')}"><div class="n">${od.length}</div><div class="l">${T('stOverdueNow')}</div></div>
         <div class="stat${esc(st.length?' red':'')}"><div class="n">${st.length}</div><div class="l">${T('stStuckProj')}</div></div>
-      </div>
-      <div style="margin-top:14px;font-size:12.5px;color:var(--text-2)">
-        ${doneArr.length ? T('rateLine', created ? Math.round(doneArr.length/Math.max(created,doneArr.length)*100) : 100, bestDay ? bestDay[0].slice(5).replace('-','/') : '', bestDay ? bestDay[1] : 0) : T('noDoneThisWeek')}
-      </div></div></div>`
-  + `<div class="card"><div class="card-h">${I.focus}<h2>${T('prioDist')}</h2>
+      </div>`;
+  const prioCard = `<div class="card"><div class="card-h">${I.focus}<h2>${T('prioDist')}</h2>
       <span class="hint">${T('prioHint')}</span></div>
       <div class="card-b"><div class="bars">
         ${Object.entries(PRIO).map(([v,p]) => { const c = dist[v]||0;
           return `<div class="bar-row"><span class="bl">${p.n}</span>
             <span class="bar-track"><span class="bar-fill${esc(c?'':' z')}" style="width:${esc(Math.round(c/mx*100))}%;background:${esc(p.bar)}"></span></span>
             <span class="bv">${T('barUnit', c)}</span></div>`; }).join('')}
-      </div></div></div>`
-  + (() => {
+      </div></div></div>`;
+  const effortCard = (() => {
       // 本周完成的任务按项目归集，看精力实际花在哪
       const byP = {};
       doneArr.forEach(k => { const key = k.pid && projById(k.pid) ? k.pid : '__none'; byP[key] = (byP[key]||0)+1; });
@@ -3571,11 +4989,22 @@ function vReview() {
         ${ent.map(([k,c]) => {
           const nm = k === '__none' ? T('noProjLabel') : projName(k);
           return `<div class="bar-row"><span class="bl" title="${esc(nm)}">${esc(nm.length>9?nm.slice(0,9)+'…':nm)}</span>
-            <span class="bar-track"><span class="bar-fill" style="width:${esc(Math.round(c/mx2*100))}%;background:${esc(k==='__none'?'#a9bebd':'linear-gradient(90deg,#0d9488,#0e93b5)')}"></span></span>
+            <span class="bar-track"><span class="bar-fill" style="width:${esc(Math.round(c/mx2*100))}%;background:${esc(k==='__none'?'#a9bebd':(isSky?'linear-gradient(90deg,#5ce09e,#2bb873)':'linear-gradient(90deg,#0d9488,#0e93b5)'))}"></span></span>
             <span class="bv">${T('barUnit', c)}</span></div>`;
         }).join('')}
       </div></div></div>`;
-    })()
+    })();
+
+  return head(T('reviewHead'), T('reviewRange', label, ws.replace(/-/g,'/'), we.replace(/-/g,'/')),
+    `<button class="btn" data-act="week" data-d="-1">${T('wPrev')}</button>
+     <button class="btn" data-act="week" data-d="0">${T('wCur')}</button>
+     <button class="btn" data-act="week" data-d="1" ${off>=0?'disabled style="opacity:.45"':''}>${T('wNext')}</button>`)
+  + `<div class="card"><div class="card-h">${I.chart}<h2>${T('doneWhat', label)}</h2></div><div class="card-b">
+      ${isSky ? `<div class="sky-review-top">${skyDonut(ratePct, '计划完成率', 'skyMintGradReview')}${statsHtml}</div>` : statsHtml}
+      <div style="margin-top:14px;font-size:12.5px;color:var(--text-2)">
+        ${doneArr.length ? T('rateLine', ratePct, bestDay ? bestDay[0].slice(5).replace('-','/') : '', bestDay ? bestDay[1] : 0) : T('noDoneThisWeek')}
+      </div></div></div>`
+  + (isSky && effortCard ? `<div class="sky-review-grid">${prioCard}${effortCard}</div>` : (prioCard + effortCard))
   + `<div class="card"><div class="card-h">${I.alert}<h2>${T('blockSummary')}</h2>
       <div class="sp"><span class="pill ${esc((od.length+st.length)?'red':'teal')}">${T('blockUnit', od.length + st.length)}</span></div></div>
       <div class="card-b">${(od.length || st.length) ? `
@@ -3903,14 +5332,199 @@ function promptBox(title, val) {
 const tById = id => S.tasks.find(x => x.id === id);
 const pById = id => S.projects.find(x => x.id === id);
 
+/* 勾选/取消勾选单条任务时的局部 DOM 增量更新：避免重绘整张任务列表导致闪烁、动画重播与焦点丢失 */
+function patchTaskToggle(k) {
+  if (ui.view !== 'tasks') return false;
+  const view = $('view');
+  const row = view && view.querySelector(`.item[data-task-id="${CSS.escape(k.id)}"]`);
+  if (!row) return false;
+
+  const isSky = skinIs('sky');
+  const t = TODAY();
+  const g = (ui.skyGroup === 'status' || ui.skyGroup === 'project' || ui.skyGroup === 'priority' || ui.skyGroup === 'due') ? ui.skyGroup : 'priority';
+  if (isSky) {
+    // 按状态分组或按日期中的逾期项切换完成态会跨文件夹移动，交由静默重绘处理
+    if (g === 'status') return false;
+    if (g === 'due' && k.due && k.due < t) return false;
+  } else {
+    if (skinIs('almond') || skinIs('vermilion') || skinIs('litho')) return false;
+    const staysInTab = ui.taskFilter === 'all' || (ui.taskFilter === 'today' && (!k.due || k.due <= t));
+    if (!staysInTab) return false;
+  }
+
+  const list = row.parentElement;
+  const siblings = list ? Array.from(list.children).filter(el => el.classList.contains('item')) : [];
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hadFocus = row.contains(document.activeElement);
+
+  // FIRST：记录重排前同列表内各卡片位置，用于 FLIP 平滑过渡
+  const firstRects = new Map();
+  if (siblings.length > 1 && !reduceMotion) {
+    siblings.forEach(el => firstRects.set(el, el.getBoundingClientRect()));
+  }
+
+  // 1) 原地增量更新当前任务节点本身（保留节点，完整触发背景/勾选框平滑过渡）
+  const tpl = document.createElement('template');
+  tpl.innerHTML = taskRow(k).trim();
+  const fresh = tpl.content.firstElementChild;
+  if (fresh) {
+    row.className = fresh.className;
+    const chk = row.querySelector('.chk'), fChk = fresh.querySelector('.chk');
+    if (chk && fChk) chk.className = fChk.className;
+    const meta = row.querySelector('.it-meta'), fMeta = fresh.querySelector('.it-meta');
+    if (meta && fMeta) meta.innerHTML = fMeta.innerHTML;
+    const acts = row.querySelector('.it-act'), fActs = fresh.querySelector('.it-act');
+    if (acts && fActs) acts.innerHTML = fActs.innerHTML;
+  }
+
+  // 1.5) 稳定排序：未完成在前、已完成在后；仅重排位置变化的节点并用 FLIP 平滑滑入新位
+  if (list && siblings.length > 1) {
+    const rank = new Map(siblings.map((el, idx) => [el, idx]));
+    const sorted = siblings.slice().sort((a, b) => {
+      const ka = tById(a.dataset.taskId), kb = tById(b.dataset.taskId);
+      if (!ka || !kb) return 0;
+      return (Number(ka.done) - Number(kb.done))
+          || (ka.prio - kb.prio)
+          || ((ka.due || '9') > (kb.due || '9') ? 1 : (ka.due || '9') < (kb.due || '9') ? -1 : 0)
+          || (rank.get(a) - rank.get(b));
+    });
+    if (sorted.some((el, idx) => el !== siblings[idx])) {
+      list.classList.add('sky-list-settled');
+      for (let i = sorted.length - 1; i >= 0; i--) {
+        const node = sorted[i];
+        const next = sorted[i + 1] || null;
+        if (node.nextElementSibling !== next) list.insertBefore(node, next);
+      }
+      if (hadFocus) {
+        const chk = row.querySelector('.chk');
+        if (chk) chk.focus({ preventScroll: true });
+      }
+      if (firstRects.size) {
+        const moved = [];
+        sorted.forEach(el => {
+          const f = firstRects.get(el);
+          if (!f) return;
+          const l = el.getBoundingClientRect();
+          const dx = f.left - l.left, dy = f.top - l.top;
+          if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
+            el.style.transition = 'none';
+            el.style.transform = `translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0)`;
+            moved.push(el);
+          }
+        });
+        if (moved.length) {
+          void list.offsetHeight;
+          moved.forEach(el => {
+            el.style.transition = 'transform .32s cubic-bezier(.22,1,.36,1)';
+            el.style.transform = '';
+            clearTimeout(el._flipT);
+            el._flipT = setTimeout(() => { el.style.transition = ''; }, 340);
+          });
+        }
+      }
+    }
+  }
+
+  // 2) 同步侧栏计数与顶部逾期提醒条（仅在内容变化时写 DOM）
+  renderNav();
+  renderFocus();
+
+  // 3) 同步右上角「逾期全部顺延」按钮
+  const topAct = view.querySelector('.topbar-act');
+  if (topAct) {
+    const odN = overdue().length;
+    const hasRoll = !!topAct.querySelector('[data-act="roll-all"]');
+    if (odN && !hasRoll) topAct.innerHTML = `<button class="btn btn-danger" data-act="roll-all">${I.fwd}${T('rollAllOverdue')}</button>`;
+    else if (!odN && hasRoll) topAct.innerHTML = '';
+  }
+
+  // 4) 同步项目筛选胶囊上的进度数字
+  if (k.pid) {
+    const chip = view.querySelector(`.subbar [data-act="filter-proj"][data-id="${CSS.escape(k.pid)}"]`);
+    const p = projById(k.pid);
+    if (chip && p) {
+      const pg = projProgress(p.id);
+      chip.textContent = `${p.name}${pg.total ? ` ${pg.done}/${pg.total}` : ''}`;
+    }
+  }
+
+  // 5) 同步玻璃文件夹上的待办/完成计数与进度条（触发平滑 width 过渡）
+  if (isSky && ui.skyMode !== 'cards') {
+    const fk = g === 'priority' ? 'prio:' + k.prio : g === 'project' ? 'proj:' + (k.pid || '__none') : 'due:' + (k.due || '__none');
+    const folder = view.querySelector(`.sky-folder[data-fk="${CSS.escape(fk)}"]`);
+    if (folder) {
+      const pf = ui.projFilter;
+      let pool = S.tasks;
+      if (pf === '__none') pool = pool.filter(x => !x.pid);
+      else if (pf) pool = pool.filter(x => x.pid === pf);
+      const ks = g === 'priority' ? pool.filter(x => Number(x.prio) === Number(k.prio))
+               : g === 'project' ? pool.filter(x => (x.pid || '') === (k.pid || ''))
+               : pool.filter(x => !(!x.done && x.due && x.due < t) && (x.due || '') === (k.due || ''));
+      const openN = ks.filter(x => !x.done).length;
+      const doneN = ks.filter(x => x.done).length;
+      const odN = ks.filter(x => !x.done && x.due && x.due < t).length;
+      const pct = ks.length ? Math.round(doneN / ks.length * 100) : 0;
+      const sub = folder.querySelector('.sky-folder-sub');
+      if (sub) {
+        sub.innerHTML = `${openN ? `<span>${openN} 待办</span>` : ''}${odN ? `<span class="sky-f-od">${odN} 逾期</span>` : ''}${doneN ? `<span>${doneN} 完成</span>` : ''}`;
+      }
+      const bar = folder.querySelector('.sky-folder-bar span');
+      if (bar) bar.style.width = pct + '%';
+    }
+  } else if (!isSky) {
+    const odBtn = view.querySelector('[data-act="tfilter"][data-f="overdue"]');
+    if (odBtn) {
+      const odN = overdue().length;
+      odBtn.textContent = `${T('segOverdue')}${odN ? ' ' + odN : ''}`;
+    }
+  }
+  return true;
+}
+
 async function act(a, el) {
   const id = el && el.dataset.id;
   switch (a) {
     case 'nav': ui.view = el.dataset.nav; window.scrollTo({top:0,behavior:'smooth'}); render(); return;
     case 'go': ui.view = el.dataset.to; window.scrollTo({top:0,behavior:'smooth'}); render(); return;
-    case 'go-upcoming': ui.view = 'tasks'; ui.taskFilter = 'upcoming'; ui.projFilter = ''; window.scrollTo({top:0,behavior:'smooth'}); render(); return;
+    case 'go-upcoming': ui.view = 'tasks'; ui.taskFilter = 'upcoming'; ui.projFilter = ''; ui.skyGroup = 'status'; ui.skyFolder = 'status:upcoming'; window.scrollTo({top:0,behavior:'smooth'}); render(); return;
     case 'goproj': ui.view = 'projects'; window.scrollTo({top:0,behavior:'smooth'}); render(); return;
-    case 'tfilter': ui.taskFilter = el.dataset.f; render(); return;
+    case 'tfilter': ui.taskFilter = el.dataset.f; ui.skyFolder = null; render(); return;
+    case 'sky-mode': ui.skyMode = el.dataset.m === 'cards' ? 'cards' : 'folder'; render(); return;
+    case 'sky-group': {
+      const g = el.dataset.g;
+      if (g === 'priority' || g === 'status' || g === 'project' || g === 'due') {
+        ui.skyGroup = g;
+        ui.skyFolder = null;
+        render();
+      }
+      return;
+    }
+    case 'sky-folder': {
+      const fk = el.dataset.fk || '';
+      ui.skyFolder = ui.skyFolder === fk || (ui.skyFolder === null && el.classList.contains('is-open')) ? '' : fk;
+      render();
+      return;
+    }
+    case 'sky-folder-close': ui.skyFolder = ''; render(); return;
+    case 'sky-pie-go': {
+      const target = el.dataset.target || '';
+      if (target === 'projects') {
+        ui.view = 'projects';
+      } else {
+        ui.view = 'tasks';
+        ui.projFilter = '';
+        ui.skyGroup = 'status';
+        if (target === 'done' || target === 'overdue' || target === 'today') {
+          ui.taskFilter = target;
+          ui.skyFolder = 'status:' + target;
+        } else {
+          ui.skyFolder = null;
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+      return;
+    }
     case 'filter-proj': {
       // 从任务清单点：切换筛选；从项目页点：跳到待办并筛选
       const v = el.dataset.id || '';
@@ -3940,7 +5554,8 @@ async function act(a, el) {
       k.doneAt = k.done ? Date.now() : null;
       if (k.pid) { const p = projById(k.pid); if (p) p.updatedAt = Date.now(); }
       if (k.done && document.documentElement.getAttribute('data-skin') === 'litho') window.__lithoFx = { type: 'done', id: k.id };
-      save(); render();
+      save();
+      if (!patchTaskToggle(k)) render({ quiet: true });
       if (k.done) {
         // 关联项目的任务全做完时给一句提示
         if (k.pid) {
@@ -4096,6 +5711,53 @@ function openProjEdit(id) {
 function bind() {
   const filter = $('boardFilter');
   if (filter) filter.onchange = () => { ui.projFilter = filter.value; render(); };
+  const pieBox = $('skyHeroPie');
+  if (pieBox) {
+    const wrap = pieBox.querySelector('.sky-pie-wrap');
+    const center = pieBox.querySelector('.sky-pie-center');
+    const valEl = center && center.querySelector('b');
+    const subEl = center && center.querySelector('span');
+    const slices = pieBox.querySelectorAll('.sky-pie-slice');
+    const items = pieBox.querySelectorAll('.sky-pie-item');
+    const setActive = (src) => {
+      if (!src) {
+        delete pieBox.dataset.active;
+        if (wrap) { wrap.classList.remove('has-active'); wrap.style.setProperty('--pie-glow', 'transparent'); }
+        if (center) center.style.removeProperty('--pie-text');
+        if (valEl) valEl.textContent = pieBox.dataset.defVal || '0%';
+        if (subEl) subEl.textContent = pieBox.dataset.defSub || '今日完成率';
+        slices.forEach(s => s.classList.remove('is-active'));
+        items.forEach(i => i.classList.remove('is-active'));
+        return;
+      }
+      const key = src.dataset.pieKey || '';
+      const color = src.dataset.pieColor || 'var(--accent)';
+      pieBox.dataset.active = key;
+      const hasSlice = Array.from(slices).some(s => s.dataset.pieKey === key);
+      if (wrap) {
+        wrap.classList.toggle('has-active', hasSlice);
+        wrap.style.setProperty('--pie-glow', color);
+      }
+      if (center) center.style.setProperty('--pie-text', color);
+      if (valEl) valEl.textContent = src.dataset.pieVal || '';
+      if (subEl) subEl.textContent = src.dataset.pieSub || '';
+      slices.forEach(s => s.classList.toggle('is-active', s.dataset.pieKey === key));
+      items.forEach(i => i.classList.toggle('is-active', i.dataset.pieKey === key));
+    };
+    pieBox.querySelectorAll('[data-pie-key]').forEach(node => {
+      node.addEventListener('mouseenter', () => setActive(node));
+      node.addEventListener('focus', () => setActive(node));
+      if (node.classList.contains('sky-pie-slice')) {
+        node.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act('sky-pie-go', node); }
+        });
+      }
+    });
+    pieBox.addEventListener('mouseleave', () => setActive(null));
+    pieBox.addEventListener('focusout', e => {
+      if (!pieBox.contains(e.relatedTarget)) setActive(null);
+    });
+  }
   const tf = $('taskForm');
   if (tf) tf.onsubmit = e => {
     e.preventDefault();
@@ -4107,9 +5769,18 @@ function bind() {
     S.tasks.unshift({ id: nid, title: v, prio: Number($('tPrio').value), due: $('tDue').value || '', done: false, pid: pid, createdAt: Date.now(), doneAt: null, rolls: 0 });
     if (document.documentElement.getAttribute('data-skin') === 'litho') window.__lithoFx = { type: 'added', id: nid };
     if (pid) { const p = projById(pid); if (p) p.updatedAt = Date.now(); }
-    // 加到未来的任务，自动跳到「即将到来」，否则留在今天
+    // 加到未来的任务，自动跳到「即将到来」，否则留在今天；晴空皮肤定位到新任务对应文件夹
     const due = $('tDue').value || '';
-    ui.taskFilter = (due && due > TODAY()) ? 'upcoming' : 'today';
+    const t = TODAY();
+    const prio = Number($('tPrio').value);
+    ui.taskFilter = (due && due > t) ? 'upcoming' : 'today';
+    if (skinIs('sky') && ui.skyFolder !== '') {
+      const g = ui.skyGroup || 'priority';
+      if (g === 'priority') ui.skyFolder = 'prio:' + prio;
+      else if (g === 'status') ui.skyFolder = 'status:' + (due && due < t ? 'overdue' : (due && due > t ? 'upcoming' : 'today'));
+      else if (g === 'project') ui.skyFolder = 'proj:' + (pid || '__none');
+      else if (g === 'due') ui.skyFolder = 'due:' + (due && due < t ? '__overdue' : (due || '__none'));
+    }
     save(true); render();
     toast(pid ? T('tAddedTo', projName(pid)) : T('tAdded'));
     setTimeout(() => { const i = $('tTitle'); if (i) i.focus(); }, 40);
@@ -4233,7 +5904,7 @@ function openCmdPalette() {
       out.push(...views, ...skins.slice(0, 3));
       const openTasks = todayList().filter(k => !k.done).slice(0, 6);
       openTasks.forEach(k => out.push({
-        grp: '今天待办', icon: 'task', label: k.title,
+        grp: '待办事项', icon: 'task', label: k.title,
         sub: `${PRIO[k.prio].n} · 回车完成`,
         run: () => { act('done', { dataset: { id: k.id } }); }
       }));
@@ -4468,10 +6139,10 @@ function projectStatusText(st){if(st==='done')return '已完成';if(st==='blocke
 
 /* ---- 主题切换模块（纯视觉，存 localStorage.personal_workbench_theme，不进 S / workbench.json） ---- */
 const SKINS = { litho: '石印 Litho', notion: 'Notion', claude: 'Claude',
-  almond: '杏仁看板', vermilion: '朱墨头版' };
+  almond: '杏仁看板', vermilion: '朱墨头版', sky: '琉璃晴 Glassy' };
 ;(function(){
   const KEY = 'personal_workbench_theme';
-  const defaultSplit = skin => skin === 'litho' || skin === 'vermilion';
+  const defaultSplit = skin => skin === 'litho' || skin === 'vermilion' || skin === 'sky';
   const EN = document.documentElement.lang === 'en';
   const MODE_LBL = EN
     ? { auto: 'Auto', light: 'Light', dark: 'Dark' }
@@ -4558,13 +6229,13 @@ const SKINS = { litho: '石印 Litho', notion: 'Notion', claude: 'Claude',
         apply(true);
         if (!changed || !S) return;
         ui.selectedTask = '';
-        if (ui.view === 'tasks' && skins.includes('almond')) {
+        if (ui.view === 'tasks' && (skins.includes('almond') || skins.includes('sky'))) {
           // 切换版式时保留录入中的草稿。
           const fields = ['tTitle', 'tPrio', 'tDue', 'tPid'];
-          const values = fields.map(id => $(id).value);
+          const values = fields.map(id => $(id)?.value ?? '');
           render();
-          fields.forEach((id, i) => { $(id).value = values[i]; });
-        } else if (ui.view === 'focus' && skins.includes('vermilion')) render();
+          fields.forEach((id, i) => { if ($(id)) $(id).value = values[i]; });
+        } else if ((ui.view === 'focus' && (skins.includes('vermilion') || skins.includes('sky'))) || (ui.view === 'review' && skins.includes('sky'))) render();
         else if (skins.includes('almond') || skins.includes('vermilion')) renderNav();
       }
     },

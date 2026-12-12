@@ -10,7 +10,7 @@ A single-file, offline-first workbench for tasks, notes and projects — open `i
 
 - **单文件页面**：`index.html` 一个文件搞定界面与逻辑，双击即可用，断网也能用。
 - **本地优先**：数据通过 File System Access API 写入你选择的目录，`workbench.json` 是唯一真相，另自动生成三个 CSV 便于 Excel 处理。
-- **五套皮肤 × 明暗**：Notion、Claude、石印 Litho、杏仁看板、朱墨头版；其中杏仁看板是项目看板版式，朱墨头版把当天最重要的事放大成头版。
+- **六套皮肤 × 明暗**：Notion、Claude、石印 Litho、杏仁看板、朱墨头版、琉璃晴 Glassy；其中杏仁看板是项目看板版式，朱墨头版把当天最重要的事放大成头版，琉璃晴 Glassy 采用晴空薄荷渐变、磨砂琉璃文件夹收纳展开、多列任务卡片、交互式完成率饼图与治愈时间线。
 - **手感细节**：litho 皮肤支持把任务拖到「今天 / 明天」或另一行，直接改日期和顺序，带吸附回弹；所有动效尊重 `prefers-reduced-motion`。
 - **行内编辑与撤销**：双击标题直接改；删除、清空、批量顺延后有 6 秒撤销窗口。
 - **零依赖**：没有 npm 包、没有构建步骤、没有后台进程。
@@ -60,6 +60,7 @@ node scripts/import.mjs            # 从备份 JSON 导入
 | 石印 Litho | 矿物灰纸 + 松墨青 + 建筑细线，带景深与拖拽手感 |
 | 杏仁看板 | 图标栏 + 按项目分列的看板，底栏出详情 |
 | 朱墨头版 | 宋体大标题、报纸头版式，把今日焦点放大 |
+| 琉璃晴 Glassy | 晴空浅蓝渐变 + 清新薄荷绿强调 + 磨砂琉璃文件夹收纳展开 + 多列任务卡片 + 交互式饼图与治愈时间线 |
 
 ![石印 Litho](docs/screenshots/litho-light.png)
 
