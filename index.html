@@ -7,9 +7,10 @@
 (function(){
   try{
     var r=JSON.parse(localStorage.getItem('personal_workbench_theme')||'null');
-    var s=r&&/^(claude|notion|litho|almond|vermilion|sky)$/.test(r.skin)?r.skin:'notion';
+    var rs=r&&r.skin==='sky'?'glassy':(r&&r.skin);
+    var s=rs&&/^(claude|notion|litho|almond|vermilion|glassy)$/.test(rs)?rs:'notion';
     var m=r&&/^(auto|light|dark)$/.test(r.mode)?r.mode:'auto';
-    var sp=r&&typeof r.split==='boolean'?r.split:(s==='litho'||s==='vermilion'||s==='sky');
+    var sp=r&&typeof r.split==='boolean'?r.split:(s==='litho'||s==='vermilion'||s==='glassy');
     var dn=r&&typeof r.dense==='boolean'?r.dense:false;
     var el=document.documentElement;
     el.setAttribute('data-skin',s);
@@ -522,7 +523,7 @@ button{cursor:pointer;border:none;background:none;padding:0}
 .theme-sw.s-litho{background:linear-gradient(135deg,#146356 50%,#f2f3f0 50%);border-color:#146356}
 .theme-sw.s-almond{background:linear-gradient(135deg,#ac4421 50%,#f6efe5 50%);border-color:#ac4421}
 .theme-sw.s-vermilion{background:linear-gradient(135deg,#b62f24 50%,#faf8f1 50%);border-color:#b62f24}
-.theme-sw.s-sky{background:linear-gradient(135deg,#c9e8ff 0%,#52d896 100%);border-color:#2ab271;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
+.theme-sw.s-glassy{background:linear-gradient(135deg,#c9e8ff 0%,#52d896 100%);border-color:#2ab271;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
 .theme-opt.wide{grid-column:1 / -1;justify-content:space-between}
 .theme-opt-tag{font-size:10.5px;color:var(--accent-deep);background:var(--accent-soft);padding:1px 6px;border-radius:3px;font-weight:700}
 .theme-prefs{display:flex;flex-direction:column;gap:5px;margin-top:10px;padding-top:9px;border-top:1px solid var(--line-soft)}
@@ -2039,7 +2040,7 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{
 /* 琉璃晴 Glassy —— 治愈晴空薄荷风 + 悬浮白卡 + 磨砂玻璃文件夹收纳展开动效 + 卡片式待办网格。
    视觉语言：顶部晴空浅蓝 + 柔云微光 + 清新薄荷绿主色 + 薄荷/天蓝/薰衣草/奶油淡彩；
    交互形态：宽屏居中、待办收纳为磨砂琉璃文件夹，悬停扇形探出，点击展开多列任务卡片。 */
-:root[data-skin="sky"]{
+:root[data-skin="glassy"]{
   scrollbar-gutter:stable;
   --font-body:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
   --font-head:var(--font-body);
@@ -2071,8 +2072,8 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{
   --warn:light-dark(#b7740e,#f0be67);
   --warn-soft:light-dark(#fef6e2,#322716);
   --warn-line:light-dark(#e8ca86,#8a6d38);
-  --sky-lav:light-dark(#7d69e6,#b4a5ff);
-  --sky-lav-soft:light-dark(#f3f0ff,#211c38);
+  --glassy-lav:light-dark(#7d69e6,#b4a5ff);
+  --glassy-lav-soft:light-dark(#f3f0ff,#211c38);
   --focus-ring:color-mix(in srgb,var(--accent) 26%,transparent);
   --scroll-thumb:light-dark(#c5d8e6,#34485c);--scroll-thumb-h:var(--line);
   --toast-bg:light-dark(#172736,#eaf5fc);--toast-text:light-dark(#f4fbff,#11202e);
@@ -2089,8 +2090,8 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{
   --hero-img-filter:none;
   --hero-ov:none;
   --hero-ov-m:none;
-  --sky-spring:cubic-bezier(.34,1.56,.64,1);
-  --sky-ease:cubic-bezier(.22,1,.36,1);
+  --glassy-spring:cubic-bezier(.34,1.56,.64,1);
+  --glassy-ease:cubic-bezier(.22,1,.36,1);
 
   /* 琉璃晴画布：顶部晴空天蓝 + 右上薄荷阳光 + 左下淡紫柔光，透过磨砂琉璃卡折射出柔和渐变 */
   body{
@@ -2110,17 +2111,17 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{
     padding:24px clamp(20px,2.8vw,42px) 28px;
   }
   #view{flex:1;display:flex;flex-direction:column;min-height:0}
-  .sky-tasks-card{
+  .glassy-tasks-card{
     flex:1 0 auto;display:flex;flex-direction:column;
     margin-bottom:0;min-height:460px;
   }
-  .sky-tasks-card > .card-h{min-height:60px;flex:0 0 auto}
-  .sky-tasks-card > .subbar{flex:0 0 auto}
-  .sky-tasks-card > .card-b.tight{
+  .glassy-tasks-card > .card-h{min-height:60px;flex:0 0 auto}
+  .glassy-tasks-card > .subbar{flex:0 0 auto}
+  .glassy-tasks-card > .card-b.tight{
     flex:1;display:flex;flex-direction:column;
     padding:10px 22px 22px;
   }
-  .sky-tasks-card .empty{margin:auto;padding:48px 16px}
+  .glassy-tasks-card .empty{margin:auto;padding:48px 16px}
 
   /* 磨砂侧栏 */
   .nav{
@@ -2137,7 +2138,7 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{
     box-shadow:0 8px 18px -8px rgba(40,180,110,.65);
   }
   .brand-t{letter-spacing:-.01em;font-weight:700}
-  .nav-item{border-radius:14px;font-weight:550;color:var(--text-2);transition:background-color .16s var(--sky-ease),color .16s var(--sky-ease),transform .18s var(--sky-spring),box-shadow .16s var(--sky-ease)}
+  .nav-item{border-radius:14px;font-weight:550;color:var(--text-2);transition:background-color .16s var(--glassy-ease),color .16s var(--glassy-ease),transform .18s var(--glassy-spring),box-shadow .16s var(--glassy-ease)}
   .nav-item:hover{background:light-dark(rgba(255,255,255,.82),rgba(255,255,255,.07));color:var(--text)}
   .nav-item.on{
     background:light-dark(#ffffff,rgba(79,217,149,.14));
@@ -2213,7 +2214,7 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{
     border:1px solid light-dark(#f4e1e4,rgba(255,129,139,.18));
     background:light-dark(#fffafb,rgba(255,129,139,.05));
     flex-direction:column;gap:9px;
-    transition:transform .18s var(--sky-spring),box-shadow .18s var(--sky-ease),border-color .16s;
+    transition:transform .18s var(--glassy-spring),box-shadow .18s var(--glassy-ease),border-color .16s;
   }
   .frow:last-child{border-bottom:1px solid light-dark(#f4e1e4,rgba(255,129,139,.18))}
   .frow:hover{background:light-dark(#fff5f6,rgba(255,129,139,.09));transform:translateY(-2px);box-shadow:var(--sh-2)}
@@ -2254,7 +2255,7 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{
   .hero-eyebrow svg{color:var(--accent)}
   .hero-title-row{display:flex;align-items:center;gap:8px}
   .hero h1{font-size:28px;font-weight:750;letter-spacing:-.02em}
-  .sky-sprout{width:24px;height:24px;color:var(--accent);flex:none;filter:drop-shadow(0 3px 6px rgba(50,190,122,.28))}
+  .glassy-sprout{width:24px;height:24px;color:var(--accent);flex:none;filter:drop-shadow(0 3px 6px rgba(50,190,122,.28))}
   .hero p{margin-top:6px;font-size:13.5px;color:var(--text-2);max-width:560px}
 
   /* 晴空快速输入条（呼应参考图「快速记录」浅薄荷输入区） */
@@ -2286,55 +2287,55 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{
   .litho-quick .btn-primary{border-radius:12px;padding:7px 14px}
 
   /* 焦点页交互式饼图统计卡（突出展示今日进展分布，支持扇区/图例联动与一键直达） */
-  .sky-ring-box{
+  .glassy-ring-box{
     display:flex;align-items:center;gap:18px;
     padding:14px 18px 14px 14px;border-radius:22px;
     background:light-dark(rgba(255,255,255,.88),rgba(17,30,44,.82));
     border:1px solid light-dark(rgba(255,255,255,.96),rgba(255,255,255,.09));
     -webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
     box-shadow:var(--sh-2),inset 0 1px 0 light-dark(rgba(255,255,255,.95),rgba(255,255,255,.06));
-    transition:box-shadow .24s var(--sky-ease),border-color .24s var(--sky-ease);
+    transition:box-shadow .24s var(--glassy-ease),border-color .24s var(--glassy-ease);
   }
-  .sky-ring-box:hover{box-shadow:var(--sh-3),inset 0 1px 0 light-dark(rgba(255,255,255,1),rgba(255,255,255,.08))}
+  .glassy-ring-box:hover{box-shadow:var(--sh-3),inset 0 1px 0 light-dark(rgba(255,255,255,1),rgba(255,255,255,.08))}
 
-  .sky-pie-wrap{
+  .glassy-pie-wrap{
     position:relative;width:152px;height:152px;flex:none;
     display:flex;align-items:center;justify-content:center;
     --pie-glow:transparent;
   }
-  .sky-pie-wrap::before{
+  .glassy-pie-wrap::before{
     content:"";position:absolute;inset:12px;border-radius:50%;pointer-events:none;
     background:radial-gradient(circle,var(--pie-glow) 0%,transparent 70%);
-    opacity:.26;transition:background .28s var(--sky-ease),opacity .28s var(--sky-ease),transform .32s var(--sky-ease);
+    opacity:.26;transition:background .28s var(--glassy-ease),opacity .28s var(--glassy-ease),transform .32s var(--glassy-ease);
     transform:scale(.92);
   }
-  .sky-pie-wrap.has-active::before{opacity:.42;transform:scale(1.06)}
-  .sky-pie-svg{
+  .glassy-pie-wrap.has-active::before{opacity:.42;transform:scale(1.06)}
+  .glassy-pie-svg{
     width:152px;height:152px;overflow:visible;
-    animation:skyPieIn .46s var(--sky-ease) both;
+    animation:glassyPieIn .46s var(--glassy-ease) both;
   }
-  .sky-pie-track{fill:none;stroke:light-dark(rgba(208,228,240,.55),rgba(255,255,255,.07));stroke-width:24}
-  .sky-pie-halo{
-    fill:none;stroke:var(--sky-lav);stroke-width:2.5;stroke-dasharray:4 4;
+  .glassy-pie-track{fill:none;stroke:light-dark(rgba(208,228,240,.55),rgba(255,255,255,.07));stroke-width:24}
+  .glassy-pie-halo{
+    fill:none;stroke:var(--glassy-lav);stroke-width:2.5;stroke-dasharray:4 4;
     opacity:0;transform-origin:80px 80px;transform:scale(.94);
-    transition:opacity .26s var(--sky-ease),transform .32s var(--sky-ease);
+    transition:opacity .26s var(--glassy-ease),transform .32s var(--glassy-ease);
     pointer-events:none;
   }
-  .sky-ring-box[data-active="projects"] .sky-pie-halo{opacity:.85;transform:scale(1.01)}
-  .sky-pie-slice{
+  .glassy-ring-box[data-active="projects"] .glassy-pie-halo{opacity:.85;transform:scale(1.01)}
+  .glassy-pie-slice{
     cursor:pointer;outline:none;
     transform-origin:80px 80px;
-    transition:transform .3s var(--sky-ease),opacity .22s ease,filter .24s ease;
+    transition:transform .3s var(--glassy-ease),opacity .22s ease,filter .24s ease;
   }
-  .sky-pie-wrap.has-active .sky-pie-slice:not(.is-active){opacity:.36}
-  .sky-pie-slice.is-active{
+  .glassy-pie-wrap.has-active .glassy-pie-slice:not(.is-active){opacity:.36}
+  .glassy-pie-slice.is-active{
     transform:translate(var(--px,0px),var(--py,0px)) scale(1.03);
     filter:drop-shadow(0 8px 14px color-mix(in srgb,var(--slice-c,var(--accent)) 45%,transparent));
   }
-  .sky-pie-slice.is-full.is-active{transform:scale(1.045)}
-  .sky-pie-slice:focus-visible{filter:drop-shadow(0 0 8px var(--slice-c,var(--accent)))}
+  .glassy-pie-slice.is-full.is-active{transform:scale(1.045)}
+  .glassy-pie-slice:focus-visible{filter:drop-shadow(0 0 8px var(--slice-c,var(--accent)))}
 
-  .sky-pie-center{
+  .glassy-pie-center{
     position:absolute;width:78px;height:78px;border-radius:50%;pointer-events:none;
     display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
     padding:4px;
@@ -2342,65 +2343,65 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{
     box-shadow:
       0 4px 14px -4px light-dark(rgba(20,58,88,.14),rgba(0,0,0,.45)),
       inset 0 1px 0 light-dark(rgba(255,255,255,1),rgba(255,255,255,.08));
-    transition:transform .26s var(--sky-ease),box-shadow .26s var(--sky-ease);
+    transition:transform .26s var(--glassy-ease),box-shadow .26s var(--glassy-ease);
   }
-  .sky-pie-wrap.has-active .sky-pie-center{transform:scale(1.04)}
-  .sky-pie-center b{
+  .glassy-pie-wrap.has-active .glassy-pie-center{transform:scale(1.04)}
+  .glassy-pie-center b{
     font-size:22px;font-weight:820;line-height:1.05;letter-spacing:-.6px;
     color:var(--pie-text,var(--text));
-    transition:color .2s var(--sky-ease);
+    transition:color .2s var(--glassy-ease);
   }
-  .sky-pie-center span{
+  .glassy-pie-center span{
     font-size:10.5px;font-weight:650;color:var(--text-3);margin-top:3px;
     line-height:1.15;max-width:68px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
 
-  .sky-pie-legend{
+  .glassy-pie-legend{
     display:flex;flex-direction:column;gap:5px;min-width:162px;
   }
-  .sky-pie-item{
+  .glassy-pie-item{
     display:flex;align-items:center;gap:8px;width:100%;
     padding:6px 10px 6px 9px;border-radius:12px;text-align:left;
     background:transparent;border:1px solid transparent;
-    transition:background-color .18s var(--sky-ease),border-color .18s var(--sky-ease),transform .2s var(--sky-ease),opacity .2s ease;
+    transition:background-color .18s var(--glassy-ease),border-color .18s var(--glassy-ease),transform .2s var(--glassy-ease),opacity .2s ease;
   }
-  .sky-pie-item:hover,.sky-pie-item.is-active,.sky-pie-item:focus-visible{
+  .glassy-pie-item:hover,.glassy-pie-item.is-active,.glassy-pie-item:focus-visible{
     background:light-dark(color-mix(in srgb,var(--item-c) 10%,#ffffff),color-mix(in srgb,var(--item-c) 16%,rgba(20,33,46,.9)));
     border-color:color-mix(in srgb,var(--item-c) 30%,transparent);
     transform:translateX(3px);
   }
-  .sky-ring-box[data-active] .sky-pie-item:not(.is-active){opacity:.58}
-  .sky-pie-dot{
+  .glassy-ring-box[data-active] .glassy-pie-item:not(.is-active){opacity:.58}
+  .glassy-pie-dot{
     width:9px;height:9px;border-radius:50%;flex:none;background:var(--item-c);
     box-shadow:0 0 0 3px color-mix(in srgb,var(--item-c) 20%,transparent);
-    transition:transform .2s var(--sky-spring);
+    transition:transform .2s var(--glassy-spring);
   }
-  .sky-pie-item.is-active .sky-pie-dot{transform:scale(1.18)}
-  .sky-pie-lbl{font-size:12px;font-weight:620;color:var(--text-2);flex:1;min-width:0;white-space:nowrap}
-  .sky-pie-num{font-size:14.5px;font-weight:780;color:var(--text);font-variant-numeric:tabular-nums}
-  .sky-pie-item.is-zero .sky-pie-num{color:var(--text-3);font-weight:650}
-  .sky-pie-item[data-pie-key="overdue"]:not(.is-zero) .sky-pie-num{color:var(--danger)}
-  .sky-pie-item[data-pie-key="done"]:not(.is-zero) .sky-pie-num{color:var(--accent-dark)}
-  .sky-pie-arr{
+  .glassy-pie-item.is-active .glassy-pie-dot{transform:scale(1.18)}
+  .glassy-pie-lbl{font-size:12px;font-weight:620;color:var(--text-2);flex:1;min-width:0;white-space:nowrap}
+  .glassy-pie-num{font-size:14.5px;font-weight:780;color:var(--text);font-variant-numeric:tabular-nums}
+  .glassy-pie-item.is-zero .glassy-pie-num{color:var(--text-3);font-weight:650}
+  .glassy-pie-item[data-pie-key="overdue"]:not(.is-zero) .glassy-pie-num{color:var(--danger)}
+  .glassy-pie-item[data-pie-key="done"]:not(.is-zero) .glassy-pie-num{color:var(--accent-dark)}
+  .glassy-pie-arr{
     font-size:13px;font-weight:700;color:var(--item-c);line-height:1;
     opacity:0;transform:translateX(-4px);
-    transition:opacity .18s var(--sky-ease),transform .2s var(--sky-ease);
+    transition:opacity .18s var(--glassy-ease),transform .2s var(--glassy-ease);
   }
-  .sky-pie-item:hover .sky-pie-arr,.sky-pie-item.is-active .sky-pie-arr,.sky-pie-item:focus-visible .sky-pie-arr{
+  .glassy-pie-item:hover .glassy-pie-arr,.glassy-pie-item.is-active .glassy-pie-arr,.glassy-pie-item:focus-visible .glassy-pie-arr{
     opacity:1;transform:translateX(0);
   }
 
   /* 复盘页圆环（供每周复盘页复用） */
-  .sky-donut{position:relative;width:96px;height:96px;flex:none;display:flex;align-items:center;justify-content:center}
-  .sky-donut svg{width:96px;height:96px;transform:rotate(-90deg)}
-  .sky-donut .ring-bg{fill:none;stroke:light-dark(#e4f2ec,#1c3229);stroke-width:8.5}
-  .sky-donut .ring-fg{
+  .glassy-donut{position:relative;width:96px;height:96px;flex:none;display:flex;align-items:center;justify-content:center}
+  .glassy-donut svg{width:96px;height:96px;transform:rotate(-90deg)}
+  .glassy-donut .ring-bg{fill:none;stroke:light-dark(#e4f2ec,#1c3229);stroke-width:8.5}
+  .glassy-donut .ring-fg{
     fill:none;stroke:var(--accent);stroke-width:8.5;stroke-linecap:round;
-    transition:stroke-dashoffset .65s var(--sky-ease);
+    transition:stroke-dashoffset .65s var(--glassy-ease);
   }
-  .sky-donut-val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
-  .sky-donut-val b{font-size:21px;font-weight:800;color:var(--text);letter-spacing:-.5px}
-  .sky-donut-val span{font-size:10.5px;color:var(--text-3);margin-top:3px;font-weight:600}
+  .glassy-donut-val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+  .glassy-donut-val b{font-size:21px;font-weight:800;color:var(--text);letter-spacing:-.5px}
+  .glassy-donut-val span{font-size:10.5px;color:var(--text-3);margin-top:3px;font-weight:600}
 
   /* 表单输入：浅薄荷/浅晴空柔底 */
   input[type=text],input[type=date],select,textarea{
@@ -2422,46 +2423,46 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{
     border:1px solid light-dark(rgba(255,255,255,.88),rgba(255,255,255,.08));
     box-shadow:inset 0 1px 2px light-dark(rgba(24,68,104,.06),rgba(0,0,0,.28));
   }
-  .seg button{border-radius:999px;padding:5.5px 14px;font-weight:600;transition:background-color .16s,color .16s,transform .16s var(--sky-spring)}
+  .seg button{border-radius:999px;padding:5.5px 14px;font-weight:600;transition:background-color .16s,color .16s,transform .16s var(--glassy-spring)}
   .seg button.on{
     background:linear-gradient(135deg,light-dark(#56dc9a,#4fd694) 0%,light-dark(#2ab671,#2ca56a) 100%);
     color:var(--on-accent);
     box-shadow:0 5px 14px -6px rgba(44,184,115,.65),inset 0 1px 0 rgba(255,255,255,.35);
   }
-  .sky-mode-seg{margin-left:2px}
-  .sky-mode-seg button{display:inline-flex;align-items:center;gap:5px;padding:5px 10.5px;font-size:12px}
-  .sky-mode-seg button svg{width:13px;height:13px}
-  .sky-close-btn{height:28px;padding:0 11px;font-size:12px}
+  .glassy-mode-seg{margin-left:2px}
+  .glassy-mode-seg button{display:inline-flex;align-items:center;gap:5px;padding:5px 10.5px;font-size:12px}
+  .glassy-mode-seg button svg{width:13px;height:13px}
+  .glassy-close-btn{height:28px;padding:0 11px;font-size:12px}
 
   /* ========== 磨砂玻璃文件夹：收纳总览 ↔ 左右分栏展开工作区 ========== */
   /* 舞台容器：全收纳态为宽屏陈列柜；展开态切换为「左侧玻璃文件夹纵列 + 右侧平齐任务卡工作区」 */
-  .sky-stage{flex:1;display:flex;flex-direction:column;min-height:0}
-  .sky-stage.has-open{
+  .glassy-stage{flex:1;display:flex;flex-direction:column;min-height:0}
+  .glassy-stage.has-open{
     display:grid;
     grid-template-columns:272px minmax(0,1fr);
     gap:22px;
     align-items:stretch;
   }
-  .sky-shelf{
+  .glassy-shelf{
     display:grid;
     grid-template-columns:repeat(auto-fill,minmax(238px,1fr));
     gap:28px 20px;
     padding:22px 4px 14px;
     align-content:start;
   }
-  .sky-stage.has-open .sky-shelf{
+  .glassy-stage.has-open .glassy-shelf{
     display:flex;flex-direction:column;
     gap:22px;
     padding:22px 2px 12px;
   }
 
   /* 单个磨砂玻璃文件夹：严格平铺层叠上下文（绝不用 preserve-3d，彻底杜绝 Chromium 悬停移出时毛玻璃前袋穿模/闪烁） */
-  .sky-folder{
+  .glassy-folder{
     position:relative;height:184px;width:100%;
     text-align:left;cursor:pointer;
     isolation:isolate;z-index:1;
     border-radius:22px;
-    transition:transform .32s var(--sky-ease);
+    transition:transform .32s var(--glassy-ease);
     /* 浅色 / 深色双态高辨识度荧光琉璃色板 */
     --sf-back-a:light-dark(#89f0be,#2fd189);
     --sf-back-b:light-dark(#3ec982,#146e48);
@@ -2471,8 +2472,8 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{
     --sf-glass-border:light-dark(rgba(255,255,255,.84),rgba(130,242,188,.24));
     --sf-ring:light-dark(rgba(62,201,130,.36),rgba(79,217,149,.42));
   }
-  .sky-stage.has-open .sky-folder{height:150px}
-  .sky-folder.sky-tone-blue{
+  .glassy-stage.has-open .glassy-folder{height:150px}
+  .glassy-folder.glassy-tone-blue{
     --sf-back-a:light-dark(#98d6ff,#429ef0);
     --sf-back-b:light-dark(#48a0f4,#18528e);
     --sf-accent:light-dark(#1a6bc0,#82c8ff);
@@ -2481,7 +2482,7 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{
     --sf-glass-border:light-dark(rgba(255,255,255,.84),rgba(130,200,255,.24));
     --sf-ring:light-dark(rgba(72,160,244,.36),rgba(114,186,249,.44));
   }
-  .sky-folder.sky-tone-lav{
+  .glassy-folder.glassy-tone-lav{
     --sf-back-a:light-dark(#cdc2ff,#8e7af2);
     --sf-back-b:light-dark(#8d7af0,#443294);
     --sf-accent:light-dark(#5842c9,#c6baff);
@@ -2490,7 +2491,7 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{
     --sf-glass-border:light-dark(rgba(255,255,255,.84),rgba(196,182,255,.24));
     --sf-ring:light-dark(rgba(141,122,240,.36),rgba(180,165,255,.44));
   }
-  .sky-folder.sky-tone-cream{
+  .glassy-folder.glassy-tone-cream{
     --sf-back-a:light-dark(#ffe596,#e0a532);
     --sf-back-b:light-dark(#f0b53a,#7d5310);
     --sf-accent:light-dark(#9e6208,#ffd77a);
@@ -2499,7 +2500,7 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{
     --sf-glass-border:light-dark(rgba(255,255,255,.84),rgba(255,215,122,.24));
     --sf-ring:light-dark(rgba(240,181,58,.38),rgba(240,190,103,.44));
   }
-  .sky-folder.sky-tone-peach{
+  .glassy-folder.glassy-tone-peach{
     --sf-back-a:light-dark(#ffc0c9,#e65d72);
     --sf-back-b:light-dark(#ef687b,#852334);
     --sf-accent:light-dark(#c62b40,#ff9aa7);
@@ -2508,17 +2509,17 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{
     --sf-glass-border:light-dark(rgba(255,255,255,.84),rgba(255,154,167,.26));
     --sf-ring:light-dark(rgba(239,104,123,.38),rgba(255,129,139,.44));
   }
-  .sky-folder:hover{z-index:6;transform:translateY(-3px)}
-  .sky-folder.is-open{z-index:4;transform:translateY(-2px)}
-  .sky-stage.has-open .sky-folder.is-open{transform:translateX(6px)}
-  .sky-stage.has-open .sky-folder.is-open:hover{z-index:6;transform:translateX(6px) translateY(-2px)}
+  .glassy-folder:hover{z-index:6;transform:translateY(-3px)}
+  .glassy-folder.is-open{z-index:4;transform:translateY(-2px)}
+  .glassy-stage.has-open .glassy-folder.is-open{transform:translateX(6px)}
+  .glassy-stage.has-open .glassy-folder.is-open:hover{z-index:6;transform:translateX(6px) translateY(-2px)}
 
   /* 文件夹背板：纯 CSS 渐变 + SVG Mask 贝塞尔耳标（浅色/深色原生即时响应，无内联 SVG 渐变残留问题） */
-  .sky-folder-back{
+  .glassy-folder-back{
     position:absolute;inset:0;z-index:1;pointer-events:none;
     filter:drop-shadow(0 12px 22px light-dark(rgba(26,74,108,.12),rgba(0,0,0,.46)));
   }
-  .sky-folder-back-fill{
+  .glassy-folder-back-fill{
     position:absolute;inset:0;
     background:linear-gradient(148deg,var(--sf-back-a) 0%,var(--sf-back-b) 100%);
     -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 184' preserveAspectRatio='none'%3E%3Cpath d='M18 0H86C98 0 105 4 114 14C121 21 127 24 139 24H242C252 24 260 32 260 42V162C260 174 250 184 238 184H22C10 184 0 174 0 162V18C0 8 8 0 18 0Z' fill='%23000'/%3E%3C/svg%3E");
@@ -2528,11 +2529,11 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{
   }
 
   /* 文件夹内收纳的迷你任务卡片（z-index:2 严格夹在背板与玻璃前袋之间） */
-  .sky-folder-stack{
+  .glassy-folder-stack{
     position:absolute;left:12px;right:12px;top:14px;height:122px;z-index:2;
     pointer-events:none;
   }
-  .sky-mini-card{
+  .glassy-mini-card{
     position:absolute;left:50%;top:10px;width:78%;height:92px;
     margin-left:-39%;padding:9px 11px;border-radius:14px;
     background:light-dark(#ffffff,#1f3144);
@@ -2542,63 +2543,63 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{
     display:flex;flex-direction:column;gap:5px;overflow:hidden;
     transform-origin:50% 92%;
     will-change:transform;
-    transition:transform .42s var(--sky-spring),box-shadow .3s var(--sky-ease);
+    transition:transform .42s var(--glassy-spring),box-shadow .3s var(--glassy-ease);
   }
-  .sky-stage.has-open .sky-mini-card{height:76px;padding:7px 10px}
-  .sky-mini-card.c2{border-top-color:var(--cyan)}
-  .sky-mini-card.c3{border-top-color:var(--sky-lav)}
-  .sky-mini-card.c4{border-top-color:var(--warn)}
-  .sky-mini-card .smc-row{display:flex;align-items:center;gap:6px;min-width:0}
-  .sky-mini-card .smc-dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--accent)}
-  .sky-mini-card .smc-dot.p1{background:var(--danger)}
-  .sky-mini-card .smc-dot.p2{background:var(--warn)}
-  .sky-mini-card .smc-dot.p3{background:var(--cyan)}
-  .sky-mini-card .smc-dot.p4{background:var(--text-3)}
-  .sky-mini-card .smc-t{
+  .glassy-stage.has-open .glassy-mini-card{height:76px;padding:7px 10px}
+  .glassy-mini-card.c2{border-top-color:var(--cyan)}
+  .glassy-mini-card.c3{border-top-color:var(--glassy-lav)}
+  .glassy-mini-card.c4{border-top-color:var(--warn)}
+  .glassy-mini-card .smc-row{display:flex;align-items:center;gap:6px;min-width:0}
+  .glassy-mini-card .smc-dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--accent)}
+  .glassy-mini-card .smc-dot.p1{background:var(--danger)}
+  .glassy-mini-card .smc-dot.p2{background:var(--warn)}
+  .glassy-mini-card .smc-dot.p3{background:var(--cyan)}
+  .glassy-mini-card .smc-dot.p4{background:var(--text-3)}
+  .glassy-mini-card .smc-t{
     font-size:11.5px;font-weight:680;color:var(--text);
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
-  .sky-mini-card .smc-sub{
+  .glassy-mini-card .smc-sub{
     display:flex;align-items:center;gap:5px;font-size:10px;color:var(--text-3);
   }
-  .sky-mini-card .smc-bar{
+  .glassy-mini-card .smc-bar{
     height:12px;border-radius:7px;width:72%;margin-top:auto;
     background:linear-gradient(90deg,var(--sf-back-a),var(--sf-back-b));
     opacity:light-dark(.46,.62);
   }
   /* 收纳闭态位置：顶端微露，主体在毛玻璃后透出柔和色块 */
-  .sky-mini-card.c1{z-index:4;transform:translate3d(0,-2px,0) rotate(-1.5deg) scale(.96)}
-  .sky-mini-card.c2{z-index:3;transform:translate3d(6px,5px,0) rotate(2.5deg) scale(.92)}
-  .sky-mini-card.c3{z-index:2;transform:translate3d(-6px,10px,0) rotate(-3.5deg) scale(.88)}
-  .sky-mini-card.c4{z-index:1;transform:translate3d(2px,14px,0) rotate(3.5deg) scale(.84)}
+  .glassy-mini-card.c1{z-index:4;transform:translate3d(0,-2px,0) rotate(-1.5deg) scale(.96)}
+  .glassy-mini-card.c2{z-index:3;transform:translate3d(6px,5px,0) rotate(2.5deg) scale(.92)}
+  .glassy-mini-card.c3{z-index:2;transform:translate3d(-6px,10px,0) rotate(-3.5deg) scale(.88)}
+  .glassy-mini-card.c4{z-index:1;transform:translate3d(2px,14px,0) rotate(3.5deg) scale(.84)}
 
   /* 悬停 & 展开态：卡片扇形弹起（参考图 2） */
-  .sky-folder:is(:hover,:focus-visible,.is-open) .sky-mini-card.c1{
+  .glassy-folder:is(:hover,:focus-visible,.is-open) .glassy-mini-card.c1{
     transform:translate3d(-22px,-30px,0) rotate(-9deg) scale(1.01);
     box-shadow:0 12px 24px -6px light-dark(rgba(18,52,82,.26),rgba(0,0,0,.55));
   }
-  .sky-folder:is(:hover,:focus-visible,.is-open) .sky-mini-card.c2{
+  .glassy-folder:is(:hover,:focus-visible,.is-open) .glassy-mini-card.c2{
     transform:translate3d(2px,-38px,0) rotate(-1.5deg) scale(1.03);
     box-shadow:0 14px 26px -6px light-dark(rgba(18,52,82,.28),rgba(0,0,0,.58));
     transition-delay:.025s;
   }
-  .sky-folder:is(:hover,:focus-visible,.is-open) .sky-mini-card.c3{
+  .glassy-folder:is(:hover,:focus-visible,.is-open) .glassy-mini-card.c3{
     transform:translate3d(22px,-28px,0) rotate(8.5deg) scale(1.01);
     box-shadow:0 12px 24px -6px light-dark(rgba(18,52,82,.25),rgba(0,0,0,.55));
     transition-delay:.05s;
   }
-  .sky-folder:is(:hover,:focus-visible,.is-open) .sky-mini-card.c4{
+  .glassy-folder:is(:hover,:focus-visible,.is-open) .glassy-mini-card.c4{
     transform:translate3d(8px,-44px,0) rotate(4deg) scale(.96);
     transition-delay:.07s;
   }
   /* 纵列导航态略收幅度，避免遮挡上方文件夹 */
-  .sky-stage.has-open .sky-folder:is(:hover,:focus-visible,.is-open) .sky-mini-card.c1{transform:translate3d(-18px,-22px,0) rotate(-7deg) scale(.98)}
-  .sky-stage.has-open .sky-folder:is(:hover,:focus-visible,.is-open) .sky-mini-card.c2{transform:translate3d(2px,-27px,0) rotate(-1deg) scale(1)}
-  .sky-stage.has-open .sky-folder:is(:hover,:focus-visible,.is-open) .sky-mini-card.c3{transform:translate3d(18px,-20px,0) rotate(7deg) scale(.98)}
-  .sky-stage.has-open .sky-folder:is(:hover,:focus-visible,.is-open) .sky-mini-card.c4{transform:translate3d(6px,-31px,0) rotate(3deg) scale(.94)}
+  .glassy-stage.has-open .glassy-folder:is(:hover,:focus-visible,.is-open) .glassy-mini-card.c1{transform:translate3d(-18px,-22px,0) rotate(-7deg) scale(.98)}
+  .glassy-stage.has-open .glassy-folder:is(:hover,:focus-visible,.is-open) .glassy-mini-card.c2{transform:translate3d(2px,-27px,0) rotate(-1deg) scale(1)}
+  .glassy-stage.has-open .glassy-folder:is(:hover,:focus-visible,.is-open) .glassy-mini-card.c3{transform:translate3d(18px,-20px,0) rotate(7deg) scale(.98)}
+  .glassy-stage.has-open .glassy-folder:is(:hover,:focus-visible,.is-open) .glassy-mini-card.c4{transform:translate3d(6px,-31px,0) rotate(3deg) scale(.94)}
 
   /* 磨砂玻璃前袋（z-index:3 永远位于最前；同构 transform + 无过冲缓动，移出零闪烁） */
-  .sky-folder-front{
+  .glassy-folder-front{
     position:absolute;inset:38px 0 0 0;z-index:3;
     border-radius:19px 19px 22px 22px;
     padding:13px 16px 13px;
@@ -2614,19 +2615,19 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{
     transform:perspective(900px) rotateX(0deg) translate3d(0,0,0);
     backface-visibility:hidden;-webkit-backface-visibility:hidden;
     will-change:transform;
-    transition:transform .34s var(--sky-ease),box-shadow .28s var(--sky-ease),border-color .22s;
+    transition:transform .34s var(--glassy-ease),box-shadow .28s var(--glassy-ease),border-color .22s;
     overflow:hidden;
   }
-  .sky-stage.has-open .sky-folder-front{inset:32px 0 0 0;padding:11px 14px 11px}
-  .sky-folder-glare{
+  .glassy-stage.has-open .glassy-folder-front{inset:32px 0 0 0;padding:11px 14px 11px}
+  .glassy-folder-glare{
     position:absolute;inset:0;pointer-events:none;opacity:light-dark(.55,.32);
     background:linear-gradient(122deg,rgba(255,255,255,.52) 0%,rgba(255,255,255,.1) 34%,transparent 54%);
-    transition:opacity .28s var(--sky-ease);
+    transition:opacity .28s var(--glassy-ease);
   }
-  .sky-folder:is(:hover,:focus-visible) .sky-folder-front{
+  .glassy-folder:is(:hover,:focus-visible) .glassy-folder-front{
     transform:perspective(900px) rotateX(-12deg) translate3d(0,4px,0);
   }
-  .sky-folder.is-open .sky-folder-front{
+  .glassy-folder.is-open .glassy-folder-front{
     transform:perspective(900px) rotateX(-13deg) translate3d(0,4px,0);
     border-color:var(--sf-back-a);
     box-shadow:
@@ -2634,105 +2635,105 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{
       0 0 0 3px var(--sf-ring),
       0 18px 34px -12px light-dark(rgba(22,64,98,.24),rgba(0,0,0,.58));
   }
-  .sky-folder:is(:hover,:focus-visible,.is-open) .sky-folder-glare{opacity:light-dark(.9,.52)}
+  .glassy-folder:is(:hover,:focus-visible,.is-open) .glassy-folder-glare{opacity:light-dark(.9,.52)}
 
-  .sky-folder-top{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:1}
-  .sky-folder-badge{
+  .glassy-folder-top{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:1}
+  .glassy-folder-badge{
     display:inline-flex;align-items:center;gap:4px;
     padding:2.5px 9px;border-radius:999px;font-size:11px;font-weight:700;
     background:light-dark(rgba(255,255,255,.84),rgba(12,22,32,.68));
     color:var(--sf-accent);
     box-shadow:0 1px 3px rgba(0,0,0,.08);
   }
-  .sky-folder-state{
+  .glassy-folder-state{
     font-size:11px;font-weight:650;color:var(--text-2);
     display:inline-flex;align-items:center;gap:3px;
     padding:2px 8px;border-radius:999px;
     background:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.1));
   }
-  .sky-folder.is-open .sky-folder-state{background:var(--sf-accent);color:light-dark(#ffffff,#0a1d15)}
-  .sky-folder-meta{position:relative;z-index:1;margin-top:auto;padding-top:8px}
-  .sky-folder-title{
+  .glassy-folder.is-open .glassy-folder-state{background:var(--sf-accent);color:light-dark(#ffffff,#0a1d15)}
+  .glassy-folder-meta{position:relative;z-index:1;margin-top:auto;padding-top:8px}
+  .glassy-folder-title{
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
     font-size:15px;font-weight:780;line-height:1.28;letter-spacing:-.02em;
     color:light-dark(#132332,#f4faff);
     text-shadow:0 1px 0 light-dark(rgba(255,255,255,.65),rgba(0,0,0,.35));
   }
-  .sky-folder-sub{
+  .glassy-folder-sub{
     display:flex;align-items:center;gap:8px;flex-wrap:wrap;
     margin-top:4px;font-size:11.5px;font-weight:650;color:var(--text-2);
   }
-  .sky-folder-sub .sky-f-od{color:var(--danger);font-weight:750}
-  .sky-folder-bar{
+  .glassy-folder-sub .glassy-f-od{color:var(--danger);font-weight:750}
+  .glassy-folder-bar{
     position:relative;z-index:1;margin-top:8px;height:5px;border-radius:999px;
     background:light-dark(rgba(18,44,68,.1),rgba(255,255,255,.16));overflow:hidden;
   }
-  .sky-folder-bar span{
+  .glassy-folder-bar span{
     display:block;height:100%;border-radius:999px;
     background:linear-gradient(90deg,var(--sf-back-a),var(--sf-accent));
-    transition:width .45s var(--sky-ease);
+    transition:width .45s var(--glassy-ease);
   }
 
   /* 展开后的文件夹任务卡片工作区（与左侧玻璃文件夹呼应的磨砂琉璃面） */
-  .sky-deck{
+  .glassy-deck{
     margin-top:22px;padding:18px 20px 20px;border-radius:20px;
     align-self:stretch;display:flex;flex-direction:column;min-height:280px;
     border:1px solid light-dark(rgba(196,226,214,.76),rgba(79,217,149,.22));
     background:light-dark(linear-gradient(180deg,rgba(240,251,246,.82) 0%,rgba(249,253,252,.86) 100%),linear-gradient(180deg,rgba(16,38,32,.72) 0%,rgba(15,27,37,.8) 100%));
     -webkit-backdrop-filter:blur(14px) saturate(1.35);backdrop-filter:blur(14px) saturate(1.35);
     box-shadow:inset 0 1px 0 light-dark(rgba(255,255,255,.96),rgba(255,255,255,.08));
-    animation:skyDeckIn .22s var(--sky-ease);
+    animation:glassyDeckIn .22s var(--glassy-ease);
   }
-  .sky-deck.sky-tone-blue{
+  .glassy-deck.glassy-tone-blue{
     border-color:light-dark(rgba(186,218,248,.75),rgba(114,186,249,.24));
     background:light-dark(linear-gradient(180deg,rgba(241,248,255,.9) 0%,rgba(248,252,255,.95) 100%),linear-gradient(180deg,rgba(16,34,52,.78) 0%,rgba(15,26,38,.86) 100%));
   }
-  .sky-deck.sky-tone-lav{
+  .glassy-deck.glassy-tone-lav{
     border-color:light-dark(rgba(212,204,248,.78),rgba(180,165,255,.24));
     background:light-dark(linear-gradient(180deg,rgba(245,243,255,.9) 0%,rgba(250,249,255,.95) 100%),linear-gradient(180deg,rgba(25,23,48,.78) 0%,rgba(18,23,38,.86) 100%));
   }
-  .sky-deck.sky-tone-cream{
+  .glassy-deck.glassy-tone-cream{
     border-color:light-dark(rgba(238,218,168,.75),rgba(240,190,103,.24));
     background:light-dark(linear-gradient(180deg,rgba(255,250,238,.9) 0%,rgba(255,253,247,.95) 100%),linear-gradient(180deg,rgba(36,30,18,.78) 0%,rgba(20,25,34,.86) 100%));
   }
-  .sky-deck.sky-tone-peach{
+  .glassy-deck.glassy-tone-peach{
     border-color:light-dark(rgba(244,198,206,.78),rgba(255,129,139,.26));
     background:light-dark(linear-gradient(180deg,rgba(255,245,247,.9) 0%,rgba(255,250,251,.95) 100%),linear-gradient(180deg,rgba(40,21,28,.78) 0%,rgba(20,23,34,.86) 100%));
   }
-  .sky-deck-h{
+  .glassy-deck-h{
     flex:0 0 auto;
     display:flex;align-items:center;gap:10px;flex-wrap:wrap;
     padding-bottom:13px;margin-bottom:15px;
     border-bottom:1px solid light-dark(rgba(24,62,92,.07),rgba(255,255,255,.07));
   }
-  .sky-deck-dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
-  .sky-deck.sky-tone-blue .sky-deck-dot{background:var(--cyan);box-shadow:0 0 0 4px var(--cyan-soft)}
-  .sky-deck.sky-tone-lav .sky-deck-dot{background:var(--sky-lav);box-shadow:0 0 0 4px var(--sky-lav-soft)}
-  .sky-deck.sky-tone-cream .sky-deck-dot{background:var(--warn);box-shadow:0 0 0 4px var(--warn-soft)}
-  .sky-deck.sky-tone-peach .sky-deck-dot{background:var(--danger);box-shadow:0 0 0 4px var(--danger-soft)}
-  .sky-deck-h h3{margin:0;font-size:15.5px;font-weight:750;letter-spacing:-.015em;color:var(--text)}
-  .sky-deck-h .sky-deck-sub{font-size:12px;color:var(--text-3);font-weight:550}
-  .sky-deck-h .sp{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .glassy-deck-dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+  .glassy-deck.glassy-tone-blue .glassy-deck-dot{background:var(--cyan);box-shadow:0 0 0 4px var(--cyan-soft)}
+  .glassy-deck.glassy-tone-lav .glassy-deck-dot{background:var(--glassy-lav);box-shadow:0 0 0 4px var(--glassy-lav-soft)}
+  .glassy-deck.glassy-tone-cream .glassy-deck-dot{background:var(--warn);box-shadow:0 0 0 4px var(--warn-soft)}
+  .glassy-deck.glassy-tone-peach .glassy-deck-dot{background:var(--danger);box-shadow:0 0 0 4px var(--danger-soft)}
+  .glassy-deck-h h3{margin:0;font-size:15.5px;font-weight:750;letter-spacing:-.015em;color:var(--text)}
+  .glassy-deck-h .glassy-deck-sub{font-size:12px;color:var(--text-3);font-weight:550}
+  .glassy-deck-h .sp{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 
   /* ========== 精致卡片式待办网格 ========== */
-  .card-b.tight .list:not(.sky-timeline),
-  .sky-flat-cards{
+  .card-b.tight .list:not(.glassy-timeline),
+  .glassy-flat-cards{
     display:grid;
     grid-template-columns:repeat(auto-fill,minmax(286px,1fr));
     gap:12px;
     padding:8px 0 2px;
     align-content:start;
   }
-  .sky-deck .list{
+  .glassy-deck .list{
     display:grid;
     grid-template-columns:repeat(auto-fill,minmax(268px,1fr));
     gap:12px;
     padding:0;
     align-content:start;
   }
-  .card-b.tight .list:not(.sky-timeline) > .item,
-  .sky-deck .list > .item,
-  .sky-flat-cards > .item,
+  .card-b.tight .list:not(.glassy-timeline) > .item,
+  .glassy-deck .list > .item,
+  .glassy-flat-cards > .item,
   .dgroup .list > .item{
     margin:0;padding:14px 15px 13px;
     border:1px solid light-dark(rgba(255,255,255,.92),rgba(182,218,248,.1));
@@ -2750,27 +2751,27 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{
     gap:9px 10px;
     align-items:start;
     overflow:hidden;
-    transition:transform .2s var(--sky-ease),box-shadow .22s var(--sky-ease),border-color .18s,background-color .18s,opacity .18s var(--sky-ease);
+    transition:transform .2s var(--glassy-ease),box-shadow .22s var(--glassy-ease),border-color .18s,background-color .18s,opacity .18s var(--glassy-ease);
   }
-  .sky-no-anim .sky-deck,
-  .sky-no-anim .sky-deck .list > .item,
-  .sky-no-anim .sky-pie-svg,
-  .sky-deck .list.sky-list-settled > .item{animation:none !important}
-  .sky-deck .list > .item{animation:skyCardPop .24s var(--sky-ease) both}
-  .sky-deck .list > .item:nth-child(2){animation-delay:.025s}
-  .sky-deck .list > .item:nth-child(3){animation-delay:.05s}
-  .sky-deck .list > .item:nth-child(4){animation-delay:.075s}
-  .sky-deck .list > .item:nth-child(n+5){animation-delay:.095s}
+  .glassy-no-anim .glassy-deck,
+  .glassy-no-anim .glassy-deck .list > .item,
+  .glassy-no-anim .glassy-pie-svg,
+  .glassy-deck .list.glassy-list-settled > .item{animation:none !important}
+  .glassy-deck .list > .item{animation:glassyCardPop .24s var(--glassy-ease) both}
+  .glassy-deck .list > .item:nth-child(2){animation-delay:.025s}
+  .glassy-deck .list > .item:nth-child(3){animation-delay:.05s}
+  .glassy-deck .list > .item:nth-child(4){animation-delay:.075s}
+  .glassy-deck .list > .item:nth-child(n+5){animation-delay:.095s}
 
   /* 去掉生硬左侧竖条，改用优先级圆环勾选框 + 圆点微标签表达轻重缓急 */
-  .card-b.tight .list:not(.sky-timeline) > .item::before,
-  .sky-deck .list > .item::before,
-  .sky-flat-cards > .item::before,
+  .card-b.tight .list:not(.glassy-timeline) > .item::before,
+  .glassy-deck .list > .item::before,
+  .glassy-flat-cards > .item::before,
   .dgroup .list > .item::before{display:none}
 
-  .card-b.tight .list:not(.sky-timeline) > .item:hover,
-  .sky-deck .list > .item:hover,
-  .sky-flat-cards > .item:hover,
+  .card-b.tight .list:not(.glassy-timeline) > .item:hover,
+  .glassy-deck .list > .item:hover,
+  .glassy-flat-cards > .item:hover,
   .dgroup .list > .item:hover{
     background:light-dark(#ffffff,rgba(27,42,58,.98));
     border-color:color-mix(in srgb,var(--accent) 42%,light-dark(rgba(22,58,90,.12),rgba(255,255,255,.14)));
@@ -2780,170 +2781,170 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{
       0 12px 26px -12px light-dark(rgba(18,60,92,.16),rgba(0,0,0,.52)),
       0 2px 6px -2px light-dark(rgba(18,60,92,.06),rgba(0,0,0,.25));
   }
-  .card-b.tight .list:not(.sky-timeline) > .item.od,
-  .sky-deck .list > .item.od,
-  .sky-flat-cards > .item.od,
+  .card-b.tight .list:not(.glassy-timeline) > .item.od,
+  .glassy-deck .list > .item.od,
+  .glassy-flat-cards > .item.od,
   .dgroup .list > .item.od{
     margin:0;padding:14px 15px 13px;
     background:light-dark(#fff9f9,rgba(225,76,88,.1));
     border-color:light-dark(rgba(225,76,88,.24),rgba(255,129,139,.28));
   }
-  .card-b.tight .list:not(.sky-timeline) > .item.od:hover,
-  .sky-deck .list > .item.od:hover,
-  .sky-flat-cards > .item.od:hover,
+  .card-b.tight .list:not(.glassy-timeline) > .item.od:hover,
+  .glassy-deck .list > .item.od:hover,
+  .glassy-flat-cards > .item.od:hover,
   .dgroup .list > .item.od:hover{
     background:light-dark(#fff5f6,rgba(225,76,88,.14));
     border-color:light-dark(rgba(225,76,88,.42),rgba(255,129,139,.44));
   }
-  .card-b.tight .list:not(.sky-timeline) > .item.done,
-  .sky-deck .list > .item.done,
-  .sky-flat-cards > .item.done,
+  .card-b.tight .list:not(.glassy-timeline) > .item.done,
+  .glassy-deck .list > .item.done,
+  .glassy-flat-cards > .item.done,
   .dgroup .list > .item.done{
     background:light-dark(rgba(246,251,249,.82),rgba(19,31,44,.65));
     opacity:.8;
   }
 
   /* 卡片内紧凑两行排版：上行「圆形勾选框 + 标题 + 右上轻量操作」，下行「全宽微标签」避免窄卡挤压换行与空白拉伸 */
-  .card-b.tight .list:not(.sky-timeline) > .item .chk,
-  .sky-deck .list > .item .chk,
-  .sky-flat-cards > .item .chk,
+  .card-b.tight .list:not(.glassy-timeline) > .item .chk,
+  .glassy-deck .list > .item .chk,
+  .glassy-flat-cards > .item .chk,
   .dgroup .list > .item .chk{grid-column:1;grid-row:1;margin-top:1px}
-  .card-b.tight .list:not(.sky-timeline) > .item .it-main,
-  .sky-deck .list > .item .it-main,
-  .sky-flat-cards > .item .it-main,
+  .card-b.tight .list:not(.glassy-timeline) > .item .it-main,
+  .glassy-deck .list > .item .it-main,
+  .glassy-flat-cards > .item .it-main,
   .dgroup .list > .item .it-main{display:contents}
-  .card-b.tight .list:not(.sky-timeline) > .item .it-title,
-  .sky-deck .list > .item .it-title,
-  .sky-flat-cards > .item .it-title,
+  .card-b.tight .list:not(.glassy-timeline) > .item .it-title,
+  .glassy-deck .list > .item .it-title,
+  .glassy-flat-cards > .item .it-title,
   .dgroup .list > .item .it-title{
     grid-column:2;grid-row:1;
-    font-size:14.4px;font-weight:620;line-height:1.45;letter-spacing:-.01em;color:var(--text);
+    font-size:14.4px;font-weight:620;line-height:1.45;letter-spacing:-.01em;
   }
-  .card-b.tight .list:not(.sky-timeline) > .item .it-meta,
-  .sky-deck .list > .item .it-meta,
-  .sky-flat-cards > .item .it-meta,
+  .card-b.tight .list:not(.glassy-timeline) > .item .it-meta,
+  .glassy-deck .list > .item .it-meta,
+  .glassy-flat-cards > .item .it-meta,
   .dgroup .list > .item .it-meta{
     grid-column:2 / -1;grid-row:2;align-self:start;
     margin-top:0;gap:5px;min-width:0;
   }
-  .card-b.tight .list:not(.sky-timeline) > .item .it-act,
-  .sky-deck .list > .item .it-act,
-  .sky-flat-cards > .item .it-act,
+  .card-b.tight .list:not(.glassy-timeline) > .item .it-act,
+  .glassy-deck .list > .item .it-act,
+  .glassy-flat-cards > .item .it-act,
   .dgroup .list > .item .it-act{
     grid-column:3;grid-row:1;align-self:start;justify-self:end;
     margin:-3px -4px 0 0;padding-top:0;border-top:none;gap:1px;
-    opacity:.42;transition:opacity .16s var(--sky-ease);
+    opacity:.42;transition:opacity .16s var(--glassy-ease);
   }
-  .card-b.tight .list:not(.sky-timeline) > .item:is(:hover,:focus-within) .it-act,
-  .sky-deck .list > .item:is(:hover,:focus-within) .it-act,
-  .sky-flat-cards > .item:is(:hover,:focus-within) .it-act,
+  .card-b.tight .list:not(.glassy-timeline) > .item:is(:hover,:focus-within) .it-act,
+  .glassy-deck .list > .item:is(:hover,:focus-within) .it-act,
+  .glassy-flat-cards > .item:is(:hover,:focus-within) .it-act,
   .dgroup .list > .item:is(:hover,:focus-within) .it-act{opacity:1}
 
   .item .it-main{min-width:0}
-  .item .it-title{font-size:14.4px;font-weight:620;line-height:1.46;color:var(--text)}
+  .item .it-title{font-size:14.4px;font-weight:620;line-height:1.46}
   .item .it-meta{margin-top:6px;gap:5px}
-  &[data-dense="1"] .card-b.tight .list:not(.sky-timeline) > .item,
-  &[data-dense="1"] .sky-deck .list > .item,
-  &[data-dense="1"] .sky-flat-cards > .item,
+  &[data-dense="1"] .card-b.tight .list:not(.glassy-timeline) > .item,
+  &[data-dense="1"] .glassy-deck .list > .item,
+  &[data-dense="1"] .glassy-flat-cards > .item,
   &[data-dense="1"] .dgroup .list > .item{padding:11px 13px 10px;gap:7px 9px}
 
   /* 焦点页「接下来几天」：通透无底色时间线 + 淡紫竖轴空心圆环节点 + 彩点标题 + 悬停微光底色 */
-  .sky-tl-card-b{padding:12px 20px 18px !important}
-  .sky-tl{
+  .glassy-tl-card-b{padding:12px 20px 18px !important}
+  .glassy-tl{
     position:relative;
     display:flex;flex-direction:column;gap:14px;
     padding:4px 2px 4px 26px;
     background:transparent;
     border:none;
   }
-  .sky-tl::before{
+  .glassy-tl::before{
     content:"";position:absolute;left:9px;top:11px;bottom:12px;width:2px;border-radius:99px;
     background:light-dark(
       linear-gradient(180deg,#b7b1f0 0%,#c7c3f4 72%,rgba(199,195,244,.22) 100%),
       linear-gradient(180deg,#6e67b8 0%,#525096 72%,rgba(82,80,150,.2) 100%)
     );
   }
-  .sky-tl-group{display:flex;flex-direction:column;gap:6px;position:relative}
-  .sky-tl-date{
+  .glassy-tl-group{display:flex;flex-direction:column;gap:6px;position:relative}
+  .glassy-tl-date{
     display:flex;align-items:center;gap:9px;position:relative;
     line-height:1.2;padding:2px 0;
   }
-  .sky-tl-node{
+  .glassy-tl-node{
     position:absolute;left:-22px;top:50%;transform:translateY(-50%);
     width:12px;height:12px;border-radius:50%;
     background:light-dark(#ffffff,#142234);
     border:3px solid light-dark(#9a92e8,#9d93f5);
     box-shadow:0 0 0 3px light-dark(rgba(154,146,232,.15),rgba(157,147,245,.2));
   }
-  .sky-tl-d{
+  .glassy-tl-d{
     font-size:13.5px;font-weight:760;letter-spacing:.03em;
     color:light-dark(#566485,#b6c7e2);
     font-variant-numeric:tabular-nums;
   }
-  .sky-tl-rel{
+  .glassy-tl-rel{
     font-size:11.5px;font-weight:600;
     color:light-dark(#7d8da8,#8598b5);
   }
-  .sky-tl-items{display:flex;flex-direction:column;gap:4px}
-  .sky-tl-row{
+  .glassy-tl-items{display:flex;flex-direction:column;gap:4px}
+  .glassy-tl-row{
     display:flex;align-items:center;gap:12px;
     padding:9px 12px;border-radius:14px;
     background:transparent;
     border:1px solid transparent;
-    transition:background-color .2s var(--sky-ease),border-color .2s var(--sky-ease),transform .2s var(--sky-ease),box-shadow .2s var(--sky-ease);
+    transition:background-color .2s var(--glassy-ease),border-color .2s var(--glassy-ease),transform .2s var(--glassy-ease),box-shadow .2s var(--glassy-ease);
   }
-  .sky-tl-row:hover,.sky-tl-row:focus-within{
+  .glassy-tl-row:hover,.glassy-tl-row:focus-within{
     background:light-dark(rgba(232,245,255,.72),rgba(114,186,249,.1));
     border-color:light-dark(rgba(176,214,246,.52),rgba(130,188,244,.2));
     box-shadow:0 6px 16px -10px light-dark(rgba(26,64,104,.14),rgba(0,0,0,.42));
     transform:translateX(3px);
   }
-  .sky-tl-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-  .sky-tl-title-row{display:flex;align-items:center;gap:9px;min-width:0}
-  .sky-tl-dot{
+  .glassy-tl-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .glassy-tl-title-row{display:flex;align-items:center;gap:9px;min-width:0}
+  .glassy-tl-dot{
     width:8.5px;height:8.5px;border-radius:50%;flex:none;
     background:light-dark(#8ea8f5,#7ea2f8);
     box-shadow:0 0 0 3px light-dark(rgba(142,168,245,.22),rgba(126,162,248,.22));
   }
-  .sky-tl-row.pr1 .sky-tl-dot{background:#f5889c;box-shadow:0 0 0 3px rgba(245,136,156,.22)}
-  .sky-tl-row.pr2 .sky-tl-dot{background:#f6d060;box-shadow:0 0 0 3px rgba(246,208,96,.24)}
-  .sky-tl-row.pr3 .sky-tl-dot{background:#7eaaf8;box-shadow:0 0 0 3px rgba(126,170,248,.22)}
-  .sky-tl-row.pr4 .sky-tl-dot{background:#b49ef6;box-shadow:0 0 0 3px rgba(180,158,246,.22)}
-  .sky-tl-info .it-title{
+  .glassy-tl-row.pr1 .glassy-tl-dot{background:#f5889c;box-shadow:0 0 0 3px rgba(245,136,156,.22)}
+  .glassy-tl-row.pr2 .glassy-tl-dot{background:#f6d060;box-shadow:0 0 0 3px rgba(246,208,96,.24)}
+  .glassy-tl-row.pr3 .glassy-tl-dot{background:#7eaaf8;box-shadow:0 0 0 3px rgba(126,170,248,.22)}
+  .glassy-tl-row.pr4 .glassy-tl-dot{background:#b49ef6;box-shadow:0 0 0 3px rgba(180,158,246,.22)}
+  .glassy-tl-info .it-title{
     font-size:14.5px;font-weight:660;line-height:1.4;letter-spacing:-.01em;
     color:var(--text);
   }
-  .sky-tl-sub{
+  .glassy-tl-sub{
     display:flex;align-items:center;gap:6px;flex-wrap:wrap;
     font-size:12px;font-weight:550;color:var(--text-3);
     padding-left:17.5px;
   }
-  .sky-tl-sub svg{width:12px;height:12px;opacity:.72;flex:none}
-  .sky-tl-act{
+  .glassy-tl-sub svg{width:12px;height:12px;opacity:.72;flex:none}
+  .glassy-tl-act{
     display:flex;align-items:center;gap:1px;flex-shrink:0;
-    opacity:.32;transition:opacity .18s var(--sky-ease);
+    opacity:.32;transition:opacity .18s var(--glassy-ease);
   }
-  .sky-tl-row:is(:hover,:focus-within) .sky-tl-act{opacity:1}
+  .glassy-tl-row:is(:hover,:focus-within) .glassy-tl-act{opacity:1}
 
   /* 卡片平铺模式下的分组块（按优先级 / 按状态 / 按项目 / 按日期保持一致） */
   .dgroup{margin-bottom:18px}
   .dgroup:last-child{margin-bottom:0}
   .dgroup-h{background:transparent;padding:10px 2px 9px}
-  .sky-dg-dot{width:8.5px;height:8.5px;border-radius:50%;flex:none;background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-  .sky-dg-dot.t-peach{background:var(--danger);box-shadow:0 0 0 3px var(--danger-soft)}
-  .sky-dg-dot.t-cream{background:var(--warn);box-shadow:0 0 0 3px var(--warn-soft)}
-  .sky-dg-dot.t-blue{background:var(--cyan);box-shadow:0 0 0 3px var(--cyan-soft)}
-  .sky-dg-dot.t-lav{background:var(--sky-lav);box-shadow:0 0 0 3px var(--sky-lav-soft)}
+  .glassy-dg-dot{width:8.5px;height:8.5px;border-radius:50%;flex:none;background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .glassy-dg-dot.t-peach{background:var(--danger);box-shadow:0 0 0 3px var(--danger-soft)}
+  .glassy-dg-dot.t-cream{background:var(--warn);box-shadow:0 0 0 3px var(--warn-soft)}
+  .glassy-dg-dot.t-blue{background:var(--cyan);box-shadow:0 0 0 3px var(--cyan-soft)}
+  .glassy-dg-dot.t-lav{background:var(--glassy-lav);box-shadow:0 0 0 3px var(--glassy-lav-soft)}
   .dgroup .list{border-left:none;padding-left:0;margin-left:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(276px,1fr));gap:12px}
 
   /* 复盘页：参考图1「本周概览」圆环 + 四色淡彩卡片 + 双列图表 */
-  .sky-review-top{
+  .glassy-review-top{
     display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;
   }
-  .sky-review-grid{
+  .glassy-review-grid{
     display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:18px;
   }
-  .sky-review-grid > .card{margin-bottom:18px}
+  .glassy-review-grid > .card{margin-bottom:18px}
   .stat{border:1px solid var(--line-soft);border-radius:18px;box-shadow:none;padding:16px 18px}
   .stats>.stat:hover{transform:translateY(-2px);box-shadow:var(--sh-2)}
   .stats>.stat:not(.red):nth-child(4n+1){background:light-dark(#ecfbf3,#13281f);border-color:light-dark(#cef1df,#1f4030)}
@@ -2961,12 +2962,12 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{
     width:20px;height:20px;flex:0 0 20px;
     border-radius:50%;border:1.8px solid light-dark(#b7ccd8,#40576b);
     background:light-dark(#ffffff,rgba(255,255,255,.03));
-    transition:transform .16s var(--sky-spring),border-color .16s,background-color .16s,box-shadow .16s;
+    transition:transform .16s var(--glassy-spring),border-color .16s,background-color .16s,box-shadow .16s;
   }
   .item.pr1 .chk:not(.on){border-color:color-mix(in srgb,var(--danger) 55%,transparent);background:color-mix(in srgb,var(--danger-soft) 45%,var(--surface))}
   .item.pr2 .chk:not(.on){border-color:color-mix(in srgb,var(--warn) 55%,transparent);background:color-mix(in srgb,var(--warn-soft) 45%,var(--surface))}
   .item.pr3 .chk:not(.on){border-color:color-mix(in srgb,var(--cyan) 55%,transparent);background:color-mix(in srgb,var(--cyan-soft) 45%,var(--surface))}
-  .item.pr4 .chk:not(.on){border-color:color-mix(in srgb,var(--sky-lav) 50%,transparent);background:color-mix(in srgb,var(--sky-lav-soft) 45%,var(--surface))}
+  .item.pr4 .chk:not(.on){border-color:color-mix(in srgb,var(--glassy-lav) 50%,transparent);background:color-mix(in srgb,var(--glassy-lav-soft) 45%,var(--surface))}
   .chk:hover{border-color:var(--accent) !important;background:var(--accent-soft2) !important;transform:scale(1.08)}
   /* 完成态勾选按钮改用低饱和灰绿色，与活跃薄荷绿区分，更柔和耐看 */
   .chk.on{
@@ -2994,7 +2995,7 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{
   .p1{background:var(--danger-soft);color:var(--danger);box-shadow:inset 0 0 0 1px light-dark(rgba(225,76,88,.18),rgba(255,129,139,.24))}
   .p2{background:var(--warn-soft);color:var(--warn);box-shadow:inset 0 0 0 1px light-dark(rgba(183,116,14,.18),rgba(240,190,103,.24))}
   .p3{background:var(--cyan-soft);color:var(--cyan);box-shadow:inset 0 0 0 1px light-dark(rgba(54,146,227,.16),rgba(114,186,249,.22))}
-  .p4{background:var(--sky-lav-soft);color:var(--sky-lav);box-shadow:inset 0 0 0 1px light-dark(rgba(125,105,230,.16),rgba(180,165,255,.22))}
+  .p4{background:var(--glassy-lav-soft);color:var(--glassy-lav);box-shadow:inset 0 0 0 1px light-dark(rgba(125,105,230,.16),rgba(180,165,255,.22))}
   .pill.proj-link{border-radius:8px;box-shadow:inset 0 0 0 1px light-dark(rgba(50,190,122,.16),rgba(79,217,149,.2))}
   .tag-chip{border-radius:999px;border-color:var(--line-soft);background:var(--surface)}
   .tag-chip.on{
@@ -3037,41 +3038,41 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{
   /* 响应式收束 */
   @media (max-width:980px){
     .hero-c{grid-template-columns:1fr;gap:16px}
-    .sky-ring-box{justify-content:space-between}
-    .sky-review-top{grid-template-columns:1fr}
-    .sky-stage.has-open{grid-template-columns:1fr;gap:14px;align-items:start}
-    .sky-stage.has-open .sky-shelf{
+    .glassy-ring-box{justify-content:space-between}
+    .glassy-review-top{grid-template-columns:1fr}
+    .glassy-stage.has-open{grid-template-columns:1fr;gap:14px;align-items:start}
+    .glassy-stage.has-open .glassy-shelf{
       display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
       gap:20px 14px;padding:24px 2px 4px;
     }
-    .sky-stage.has-open .sky-folder.is-open,
-    .sky-stage.has-open .sky-folder.is-open:hover{transform:translateY(-2px)}
-    .sky-deck{margin-top:0;min-height:220px}
+    .glassy-stage.has-open .glassy-folder.is-open,
+    .glassy-stage.has-open .glassy-folder.is-open:hover{transform:translateY(-2px)}
+    .glassy-deck{margin-top:0;min-height:220px}
   }
   @media (max-width:860px){
     .nav{background:var(--nav-mobile-bg);border-right:none;box-shadow:var(--sh-2);padding:12px 12px 10px}
     .main{padding:16px 14px 48px}
-    .sky-ring-box{flex-direction:column;align-items:center;padding:16px}
-    .sky-pie-legend{width:100%}
-    .sky-tasks-card{min-height:380px}
+    .glassy-ring-box{flex-direction:column;align-items:center;padding:16px}
+    .glassy-pie-legend{width:100%}
+    .glassy-tasks-card{min-height:380px}
     .focus-b{grid-template-columns:1fr;padding:12px 15px 15px}
-    .sky-shelf{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));padding-top:24px;gap:20px 14px}
-    .sky-folder{height:164px}
-    .card-b.tight .list:not(.sky-timeline),
-    .sky-deck .list,
-    .sky-flat-cards,
+    .glassy-shelf{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));padding-top:24px;gap:20px 14px}
+    .glassy-folder{height:164px}
+    .card-b.tight .list:not(.glassy-timeline),
+    .glassy-deck .list,
+    .glassy-flat-cards,
     .dgroup .list{grid-template-columns:1fr}
-    .sky-review-grid{grid-template-columns:1fr}
+    .glassy-review-grid{grid-template-columns:1fr}
   }
   @media (prefers-reduced-motion:reduce){
-    .sky-folder:is(:hover,:focus-visible,.is-open) .sky-mini-card,
-    .sky-folder:is(:hover,:focus-visible,.is-open) .sky-folder-front,
-    .sky-folder:hover,.item:hover,.sky-pie-slice,.sky-pie-svg{transform:none !important;animation:none !important}
+    .glassy-folder:is(:hover,:focus-visible,.is-open) .glassy-mini-card,
+    .glassy-folder:is(:hover,:focus-visible,.is-open) .glassy-folder-front,
+    .glassy-folder:hover,.item:hover,.glassy-pie-slice,.glassy-pie-svg{transform:none !important;animation:none !important}
   }
 }
-@keyframes skyDeckIn{from{opacity:0;transform:translateX(6px)}to{opacity:1;transform:none}}
-@keyframes skyCardPop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@keyframes skyPieIn{from{opacity:0;transform:scale(.88) rotate(-18deg)}to{opacity:1;transform:none}}
+@keyframes glassyDeckIn{from{opacity:0;transform:translateX(6px)}to{opacity:1;transform:none}}
+@keyframes glassyCardPop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes glassyPieIn{from{opacity:0;transform:scale(.88) rotate(-18deg)}to{opacity:1;transform:none}}
 
 /* ================= Print (Force Light Paper Palette Across All Skins/Modes) ================= */
 @media print{
@@ -3144,7 +3145,7 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{
             <button type="button" class="theme-opt" data-skin-opt="notion"><span class="theme-sw s-notion"></span>Notion</button>
             <button type="button" class="theme-opt" data-skin-opt="almond"><span class="theme-sw s-almond"></span>杏仁看板</button>
             <button type="button" class="theme-opt" data-skin-opt="vermilion"><span class="theme-sw s-vermilion"></span>朱墨头版</button>
-            <button type="button" class="theme-opt" data-skin-opt="sky"><span class="theme-sw s-sky"></span>琉璃晴 Glassy</button>
+            <button type="button" class="theme-opt" data-skin-opt="glassy"><span class="theme-sw s-glassy"></span>琉璃晴 Glassy</button>
           </div>
           <div class="theme-sec-h" id="themeModeHead">明暗</div>
           <div class="theme-modes" role="radiogroup" aria-label="明暗模式">
@@ -3652,7 +3653,7 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 
 /* ---------- 状态 ---------- */
 let S = null;
-let ui = { view: 'focus', taskFilter: 'today', projFilter: '', tagFilter: '', noteQ: '', weekOff: 0, nudgeHidden: false, skyMode: 'folder', skyGroup: 'priority', skyFolder: null };
+let ui = { view: 'focus', taskFilter: 'today', projFilter: '', tagFilter: '', noteQ: '', weekOff: 0, nudgeHidden: false, glassyMode: 'folder', glassyGroup: 'priority', glassyFolder: null };
 
 const blank = () => ({
   v: 1,
@@ -4010,12 +4011,16 @@ function rollover() {
 }
 
 /* ---------- 派生数据 ---------- */
-const overdue  = () => S.tasks.filter(k => !k.done && k.due && k.due < TODAY()).sort((a,b) => (a.due > b.due ? 1 : -1) || a.prio - b.prio);
+const compareTasks = (a, b) =>
+  (Number(a.done) - Number(b.done))
+  || (Number(a.prio) - Number(b.prio))
+  || ((a.due || '9') > (b.due || '9') ? 1 : (a.due || '9') < (b.due || '9') ? -1 : 0);
+const overdue  = () => S.tasks.filter(k => !k.done && k.due && k.due < TODAY()).sort((a,b) => (a.due > b.due ? 1 : a.due < b.due ? -1 : 0) || (a.prio - b.prio));
 const stuck    = () => S.projects.filter(p => p.status === 'blocked');
 const todayList = () => {
   const t = TODAY();
   return S.tasks.filter(k => (!k.done && (!k.due || k.due <= t)) || (k.done && k.doneAt && ds(new Date(k.doneAt)) === t))
-    .sort((a,b) => (a.done - b.done) || (a.prio - b.prio) || ((a.due||'9') > (b.due||'9') ? 1 : -1));
+    .sort(compareTasks);
 };
 const allTags = () => { const m = {}; S.notes.forEach(n => (n.tags||[]).forEach(x => m[x] = (m[x]||0)+1)); return Object.entries(m).sort((a,b) => b[1]-a[1]); };
 
@@ -4037,11 +4042,16 @@ const projProgress = id => {
   return { done, total: arr.length, pct: arr.length ? Math.round(done / arr.length * 100) : 0,
            open: arr.filter(k => !k.done), od: arr.filter(k => !k.done && k.due && k.due < TODAY()) };
 };
-/* 按日期把任务分组，返回 [[日期, [任务...]], ...] */
+/* 按日期把任务分组，返回 [[日期, [任务...]], ...]（按时间升序，无日期在末） */
 const groupByDue = arr => {
   const m = new Map();
   arr.forEach(k => { const d = k.due || ''; if (!m.has(d)) m.set(d, []); m.get(d).push(k); });
-  return [...m.entries()];
+  return [...m.entries()].sort(([a], [b]) => {
+    if (a === b) return 0;
+    if (!a) return 1;
+    if (!b) return -1;
+    return a < b ? -1 : 1;
+  });
 };
 
 /* ---------- 渲染入口 ---------- */
@@ -4111,8 +4121,13 @@ $('view').addEventListener('keydown', e => {
   e.preventDefault();
 });
 
+let _quietAnimRaf1 = 0, _quietAnimRaf2 = 0, _quietAnimToken = 0;
+
 function render(opts) {
   const quiet = !!(opts && opts.quiet);
+  if (_quietAnimRaf1) { cancelAnimationFrame(_quietAnimRaf1); _quietAnimRaf1 = 0; }
+  if (_quietAnimRaf2) { cancelAnimationFrame(_quietAnimRaf2); _quietAnimRaf2 = 0; }
+  const quietToken = ++_quietAnimToken;
   const focused = document.activeElement || document.body;
   const row = focused.closest('[data-task]');
   const board = $('view').querySelector('.board-lanes');
@@ -4129,8 +4144,11 @@ function render(opts) {
     _preservingInlineEdit = true;
   }
   if (quiet) {
-    $('view').classList.add('sky-no-anim');
-    $('hero').classList.add('sky-no-anim');
+    $('view').classList.add('glassy-no-anim');
+    $('hero').classList.add('glassy-no-anim');
+  } else {
+    $('view').classList.remove('glassy-no-anim');
+    $('hero').classList.remove('glassy-no-anim');
   }
   renderNav();
   $('hero').innerHTML = ui.view === 'focus' && !skinIs('vermilion') ? heroBanner() : '';
@@ -4139,10 +4157,16 @@ function render(opts) {
   $('view').innerHTML = v();
   bind();
   if (quiet) {
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      $('view').classList.remove('sky-no-anim');
-      $('hero').classList.remove('sky-no-anim');
-    }));
+    _quietAnimRaf1 = requestAnimationFrame(() => {
+      _quietAnimRaf1 = 0;
+      if (quietToken !== _quietAnimToken) return;
+      _quietAnimRaf2 = requestAnimationFrame(() => {
+        _quietAnimRaf2 = 0;
+        if (quietToken !== _quietAnimToken) return;
+        $('view').classList.remove('glassy-no-anim');
+        $('hero').classList.remove('glassy-no-anim');
+      });
+    });
   }
   if (typeof lithoAfterRender === 'function') lithoAfterRender();
   const lanes = $('view').querySelector('.board-lanes');
@@ -4257,11 +4281,11 @@ function renderFocus() {
 
 /* ================= 视图 ================= */
 /* Hero 横幅：仅「今日焦点」页展示，带一句动态问候 */
-function skyDonut(pct, label, gradId) {
+function glassyDonut(pct, label, gradId) {
   const safe = Math.max(0, Math.min(100, Math.round(pct || 0)));
   const r = 34, circ = +(2 * Math.PI * r).toFixed(2);
   const off = +(circ * (1 - safe / 100)).toFixed(2);
-  return `<div class="sky-donut" aria-label="${esc(label)} ${safe}%">
+  return `<div class="glassy-donut" aria-label="${esc(label)} ${safe}%">
     <svg viewBox="0 0 84 84" aria-hidden="true">
       <defs><linearGradient id="${esc(gradId)}" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stop-color="#62e6a4"/><stop offset="100%" stop-color="#25b46e"/>
@@ -4269,16 +4293,16 @@ function skyDonut(pct, label, gradId) {
       <circle class="ring-bg" cx="42" cy="42" r="${r}"/>
       <circle class="ring-fg" cx="42" cy="42" r="${r}" stroke-dasharray="${circ}" stroke-dashoffset="${off}" style="stroke:url(#${esc(gradId)})"/>
     </svg>
-    <div class="sky-donut-val"><b>${safe}%</b><span>${esc(label)}</span></div>
+    <div class="glassy-donut-val"><b>${safe}%</b><span>${esc(label)}</span></div>
   </div>`;
 }
 
-function skyHeroPie({ doneToday, pendingNormal, od, activeProj, pct }) {
+function glassyHeroPie({ doneToday, pendingNormal, od, activeProj, pct }) {
   const total = doneToday + pendingNormal + od;
   const taskSlices = [
-    { key: 'done', label: '今日完成', short: '已完成', val: doneToday, unit: '件', grad: 'skyPieMint', color: '#32be7a', target: 'done' },
-    { key: 'pending', label: '待处理', short: '待处理', val: pendingNormal, unit: '件', grad: 'skyPieBlue', color: '#3692e3', target: 'today' },
-    { key: 'overdue', label: '逾期项', short: '已逾期', val: od, unit: '件', grad: 'skyPieCoral', color: '#e14c58', target: 'overdue' }
+    { key: 'done', label: '今日完成', short: '已完成', val: doneToday, unit: '件', grad: 'glassyPieMint', color: '#32be7a', target: 'done' },
+    { key: 'pending', label: '待处理', short: '待处理', val: pendingNormal, unit: '件', grad: 'glassyPieBlue', color: '#3692e3', target: 'today' },
+    { key: 'overdue', label: '逾期项', short: '已逾期', val: od, unit: '件', grad: 'glassyPieCoral', color: '#e14c58', target: 'overdue' }
   ];
   const legendItems = [
     ...taskSlices,
@@ -4291,12 +4315,12 @@ function skyHeroPie({ doneToday, pendingNormal, od, activeProj, pct }) {
   let slicesSvg = '';
 
   if (!active.length) {
-    slicesSvg = `<circle class="sky-pie-track" cx="${cx}" cy="${cy}" r="51.5"/>`;
+    slicesSvg = `<circle class="glassy-pie-track" cx="${cx}" cy="${cy}" r="51.5"/>`;
   } else if (active.length === 1) {
     const s = active[0];
-    slicesSvg = `<circle class="sky-pie-slice is-full" cx="${cx}" cy="${cy}" r="51.5" fill="none" stroke="url(#${s.grad})" stroke-width="25"
+    slicesSvg = `<circle class="glassy-pie-slice is-full" cx="${cx}" cy="${cy}" r="51.5" fill="none" stroke="url(#${s.grad})" stroke-width="25"
       style="--slice-c:${s.color}" data-pie-key="${s.key}" data-pie-val="${s.val}${s.unit}" data-pie-sub="${s.short} · 100%" data-pie-color="${s.color}"
-      data-act="sky-pie-go" data-target="${s.target}" tabindex="0" role="button" aria-label="${esc(s.label)} ${s.val}${s.unit}，占比 100%，点击查看"/>`;
+      data-act="glassy-pie-go" data-target="${s.target}" tabindex="0" role="button" aria-label="${esc(s.label)} ${s.val}${s.unit}，占比 100%，点击查看"/>`;
   } else {
     let cur = -90;
     const gap = 2.6;
@@ -4305,7 +4329,7 @@ function skyHeroPie({ doneToday, pendingNormal, od, activeProj, pct }) {
       const pctOf = Math.round((s.val / total) * 100);
       const halfGap = Math.min(gap / 2, rawSweep * 0.22);
       const a0 = cur + halfGap;
-      const a1 = cur + Math.max(rawSweep - halfGap, 1.5);
+      const a1 = cur + rawSweep - halfGap;
       const rad0 = (a0 * Math.PI) / 180;
       const rad1 = (a1 * Math.PI) / 180;
       const midRad = (((a0 + a1) / 2) * Math.PI) / 180;
@@ -4318,10 +4342,10 @@ function skyHeroPie({ doneToday, pendingNormal, od, activeProj, pct }) {
       const py = f(Math.sin(midRad) * 6.5);
       const d = `M ${ox1} ${oy1} A ${R} ${R} 0 ${large} 1 ${ox2} ${oy2} L ${ix2} ${iy2} A ${r} ${r} 0 ${large} 0 ${ix1} ${iy1} Z`;
       cur += rawSweep;
-      return `<path class="sky-pie-slice" d="${d}" fill="url(#${s.grad})"
+      return `<path class="glassy-pie-slice" d="${d}" fill="url(#${s.grad})"
         style="--px:${px}px;--py:${py}px;--slice-c:${s.color}"
         data-pie-key="${s.key}" data-pie-val="${s.val}${s.unit}" data-pie-sub="${s.short} · ${pctOf}%" data-pie-color="${s.color}"
-        data-act="sky-pie-go" data-target="${s.target}" tabindex="0" role="button" aria-label="${esc(s.label)} ${s.val}${s.unit}，占比 ${pctOf}%，点击查看"/>`;
+        data-act="glassy-pie-go" data-target="${s.target}" tabindex="0" role="button" aria-label="${esc(s.label)} ${s.val}${s.unit}，占比 ${pctOf}%，点击查看"/>`;
     }).join('');
   }
 
@@ -4329,39 +4353,39 @@ function skyHeroPie({ doneToday, pendingNormal, od, activeProj, pct }) {
     const pctText = item.key === 'projects'
       ? '进行中项目'
       : (total ? `${item.short} · ${Math.round((item.val / total) * 100)}%` : `${item.short} · 0%`);
-    return `<button type="button" class="sky-pie-item${item.val ? '' : ' is-zero'}" style="--item-c:${item.color}"
+    return `<button type="button" class="glassy-pie-item${item.val ? '' : ' is-zero'}" style="--item-c:${item.color}"
       data-pie-key="${item.key}" data-pie-val="${item.val}${item.unit}" data-pie-sub="${esc(pctText)}" data-pie-color="${item.color}"
-      data-act="sky-pie-go" data-target="${item.target}" title="点击查看${esc(item.label)}">
-      <span class="sky-pie-dot" aria-hidden="true"></span>
-      <span class="sky-pie-lbl">${esc(item.label)}</span>
-      <b class="sky-pie-num">${item.val}</b>
-      <span class="sky-pie-arr" aria-hidden="true">›</span>
+      data-act="glassy-pie-go" data-target="${item.target}" title="点击查看${esc(item.label)}">
+      <span class="glassy-pie-dot" aria-hidden="true"></span>
+      <span class="glassy-pie-lbl">${esc(item.label)}</span>
+      <b class="glassy-pie-num">${item.val}</b>
+      <span class="glassy-pie-arr" aria-hidden="true">›</span>
     </button>`;
   }).join('');
 
-  return `<div class="sky-ring-box" id="skyHeroPie" data-def-val="${pct}%" data-def-sub="今日完成率">
-    <div class="sky-pie-wrap" aria-label="今日进展饼图，完成率 ${pct}%">
-      <svg class="sky-pie-svg" viewBox="0 0 160 160">
+  return `<div class="glassy-ring-box" id="glassyHeroPie" data-def-val="${pct}%" data-def-sub="今日完成率">
+    <div class="glassy-pie-wrap" aria-label="今日进展饼图，完成率 ${pct}%">
+      <svg class="glassy-pie-svg" viewBox="0 0 160 160">
         <defs>
-          <linearGradient id="skyPieMint" x1="0%" y1="0%" x2="100%" y2="100%">
+          <linearGradient id="glassyPieMint" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color="#62e6a4"/><stop offset="100%" stop-color="#22ae68"/>
           </linearGradient>
-          <linearGradient id="skyPieBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+          <linearGradient id="glassyPieBlue" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color="#7bc9ff"/><stop offset="100%" stop-color="#2f8de0"/>
           </linearGradient>
-          <linearGradient id="skyPieCoral" x1="0%" y1="0%" x2="100%" y2="100%">
+          <linearGradient id="glassyPieCoral" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color="#ff8c9a"/><stop offset="100%" stop-color="#dc4252"/>
           </linearGradient>
         </defs>
-        <circle class="sky-pie-halo" cx="${cx}" cy="${cy}" r="71"/>
+        <circle class="glassy-pie-halo" cx="${cx}" cy="${cy}" r="71"/>
         ${slicesSvg}
       </svg>
-      <div class="sky-pie-center" aria-live="polite">
+      <div class="glassy-pie-center" aria-live="polite">
         <b>${pct}%</b>
         <span>今日完成率</span>
       </div>
     </div>
-    <div class="sky-pie-legend">${legendHtml}</div>
+    <div class="glassy-pie-legend">${legendHtml}</div>
   </div>`;
 }
 
@@ -4385,11 +4409,11 @@ function heroBanner() {
   }
   const d = new Date();
   const qp = ui.quickPrio || 2;
-  const isSky = skinIs('sky');
+  const isGlassy = skinIs('glassy');
   const totalToday = undone + doneToday;
   const pct = totalToday ? Math.round(doneToday / totalToday * 100) : (doneToday ? 100 : 0);
-  const sprout = isSky ? `<svg class="sky-sprout" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20v-9" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M12 12c0-5 4-8 8.5-8 0 4.5-3 8-8.5 8Z" fill="currentColor" opacity=".88"/><path d="M12 14c0-4-3.2-6.5-7-6.5 0 3.8 2.4 6.5 7 6.5Z" fill="currentColor" opacity=".48"/></svg>` : '';
-  const skyRing = isSky ? skyHeroPie({ doneToday, pendingNormal, od, activeProj, pct }) : '';
+  const sprout = isGlassy ? `<svg class="glassy-sprout" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20v-9" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M12 12c0-5 4-8 8.5-8 0 4.5-3 8-8.5 8Z" fill="currentColor" opacity=".88"/><path d="M12 14c0-4-3.2-6.5-7-6.5 0 3.8 2.4 6.5 7 6.5Z" fill="currentColor" opacity=".48"/></svg>` : '';
+  const glassyRing = isGlassy ? glassyHeroPie({ doneToday, pendingNormal, od, activeProj, pct }) : '';
   return `<div class="hero" id="heroMasthead">
     <div class="hero-img"></div>
     <div class="hero-ov"></div>
@@ -4398,13 +4422,13 @@ function heroBanner() {
         <div class="hero-eyebrow">${I.focus}<span>${T('heroDate', d)} · ${WD[d.getDay()]}</span></div>
         <div class="hero-title-row"><h1>${greet}</h1>${sprout}<span class="hero-date-inline">${T('heroDate', d)} · ${WD[d.getDay()]}</span></div>
         <p>${line}</p>
-        ${isSky ? `<form class="litho-quick" id="quickTaskForm" autocomplete="off">
+        ${isGlassy ? `<form class="litho-quick" id="quickTaskForm" autocomplete="off">
           <input type="text" id="quickTitle" placeholder="快速记一条今天待办，回车添加…" maxlength="140" aria-label="快速添加今天待办">
           <button type="button" class="q-prio" id="quickPrio" data-p="${esc(qp)}" title="点击切换优先级：${esc(PRIO[qp].n)}">P${esc(qp)}</button>
           <button type="submit" class="btn btn-primary btn-sm">添加</button>
         </form>` : ''}
       </div>
-      ${isSky ? skyRing : `<form class="litho-quick" id="quickTaskForm" autocomplete="off">
+      ${isGlassy ? glassyRing : `<form class="litho-quick" id="quickTaskForm" autocomplete="off">
         <input type="text" id="quickTitle" placeholder="快速记一条今天待办，回车添加" maxlength="140" aria-label="快速添加今天待办">
         <button type="button" class="q-prio" id="quickPrio" data-p="${esc(qp)}" title="点击切换优先级：${esc(PRIO[qp].n)}">P${esc(qp)}</button>
         <button type="submit" class="btn btn-primary btn-sm">添加</button>
@@ -4433,30 +4457,30 @@ function editionFocus() {
   </div>`;
 }
 
-function skyUpcomingTimeline(up) {
+function glassyUpcomingTimeline(up) {
   const groups = groupByDue(up);
-  return `<div class="sky-tl">${groups.map(([d, ks]) => {
+  return `<div class="glassy-tl">${groups.map(([d, ks]) => {
     const mmdd = d ? d.slice(5).replace('-', ' / ') : '待定';
     const wd = d ? WD[new Date(d + 'T00:00:00').getDay()] : '';
     const rel = d ? `${human(d)}${human(d).includes(wd) ? '' : ' · ' + wd}` : '暂未定日期';
-    return `<div class="sky-tl-group">
-      <div class="sky-tl-date">
-        <span class="sky-tl-node" aria-hidden="true"></span>
-        <strong class="sky-tl-d">${esc(mmdd)}</strong>
-        <span class="sky-tl-rel">${esc(rel)}</span>
+    return `<div class="glassy-tl-group">
+      <div class="glassy-tl-date">
+        <span class="glassy-tl-node" aria-hidden="true"></span>
+        <strong class="glassy-tl-d">${esc(mmdd)}</strong>
+        <span class="glassy-tl-rel">${esc(rel)}</span>
       </div>
-      <div class="sky-tl-items">${ks.map(k => {
+      <div class="glassy-tl-items">${ks.map(k => {
         const pn = k.pid ? projName(k.pid) : '';
         const metaParts = [pn, PRIO[k.prio].n].filter(Boolean).join(' · ');
-        return `<div class="sky-tl-row pr${esc(k.prio)}" data-task-id="${esc(k.id)}">
-          <div class="sky-tl-info">
-            <div class="sky-tl-title-row">
-              <span class="sky-tl-dot" aria-hidden="true"></span>
+        return `<div class="glassy-tl-row pr${esc(k.prio)}" data-task-id="${esc(k.id)}">
+          <div class="glassy-tl-info">
+            <div class="glassy-tl-title-row">
+              <span class="glassy-tl-dot" aria-hidden="true"></span>
               <div class="it-title" data-inline-id="${esc(k.id)}">${esc(k.title)}</div>
             </div>
-            <div class="sky-tl-sub">${pn ? I.proj : I.focus}<span>${esc(metaParts)}</span></div>
+            <div class="glassy-tl-sub">${pn ? I.proj : I.focus}<span>${esc(metaParts)}</span></div>
           </div>
-          <div class="sky-tl-act">
+          <div class="glassy-tl-act">
             <button class="ico-btn" data-act="toggle" data-id="${esc(k.id)}" title="${esc(T('ttComplete'))}" aria-label="${esc(T('ttComplete'))}">${I.check}</button>
             <button class="ico-btn" data-act="tomorrow" data-id="${esc(k.id)}" title="${esc(T('ttPostpone'))}">${I.fwd}</button>
             <button class="ico-btn" data-act="edit-task" data-id="${esc(k.id)}" title="${esc(T('ttEdit'))}">${I.edit}</button>
@@ -4476,11 +4500,11 @@ function vFocus() {
   const upBlock = (() => {
     const up = upcoming().slice(0, 5), all = upcoming().length;
     if (!all) return '';
-    const isSky = skinIs('sky');
+    const isGlassy = skinIs('glassy');
     return `<div class="card"><div class="card-h">${I.fwd}<h2>${T('upNext')}</h2>
       <span class="hint">${T('upHint')}</span>
       <div class="sp"><button class="btn btn-sm" data-act="go-upcoming">${T('upAll', all)}</button></div></div>
-      <div class="card-b tight${isSky ? ' sky-tl-card-b' : ''}">${isSky ? skyUpcomingTimeline(up) : `<div class="list">${up.map(taskRow).join('')}</div>`}</div></div>`;
+      <div class="card-b tight${isGlassy ? ' glassy-tl-card-b' : ''}">${isGlassy ? glassyUpcomingTimeline(up) : `<div class="list">${up.map(taskRow).join('')}</div>`}</div></div>`;
   })();
   const projects = `<div class="card"><div class="card-h">${I.proj}<h2>${T('projProgress')}</h2>
       <div class="sp"><button class="btn btn-sm" data-act="go" data-to="projects">${T('allProjects')}</button></div></div>
@@ -4563,8 +4587,19 @@ function taskBoard(arr, segs, emptyText) {
     <aside id="selectedDetail" aria-live="polite">${current ? taskDetail(current) : esc(emptyText)}</aside>`;
 }
 
+/* 琉璃晴 Glassy 辅助：有效项目归属（孤立 pid 归入无项目）与文件夹迷你卡片预览 */
+const glassyTaskProjKey = k => (k.pid && projById(k.pid)) ? k.pid : '';
+function glassyFolderPreviewHtml(tasks) {
+  return tasks.slice(0, 4).map((k, i) => `
+      <div class="glassy-mini-card c${i + 1}">
+        <div class="smc-row"><span class="smc-dot p${esc(k.prio)}"></span><span class="smc-t">${esc(k.title)}</span></div>
+        <div class="smc-sub"><span>${esc(PRIO[k.prio].n)}</span><span>·</span><span>${esc(k.done ? '已完成' : human(k.due))}</span></div>
+        <div class="smc-bar"></div>
+      </div>`).join('');
+}
+
 /* 琉璃晴 Glassy 玻璃文件夹收纳展开视图（统一按优先级 / 按状态 / 按项目 / 按日期切换，展开为左右分栏工作区） */
-function skyStatusBuckets(arr) {
+function glassyStatusBuckets(arr) {
   const today = TODAY();
   const od = arr.filter(k => !k.done && k.due && k.due < today);
   const td = arr.filter(k => !k.done && (!k.due || k.due === today));
@@ -4580,9 +4615,9 @@ function skyStatusBuckets(arr) {
   ].filter(g => g.tasks.length > 0);
 }
 
-function skyFolderDeck(arr) {
+function glassyFolderDeck(arr) {
   const tones = ['mint', 'blue', 'lav', 'cream', 'peach'];
-  const activeGroup = (ui.skyGroup === 'status' || ui.skyGroup === 'project' || ui.skyGroup === 'priority' || ui.skyGroup === 'due') ? ui.skyGroup : 'priority';
+  const activeGroup = (ui.glassyGroup === 'status' || ui.glassyGroup === 'project' || ui.glassyGroup === 'priority' || ui.glassyGroup === 'due') ? ui.glassyGroup : 'priority';
   const groups = [];
 
   if (activeGroup === 'priority') {
@@ -4601,7 +4636,7 @@ function skyFolderDeck(arr) {
       });
     }
   } else if (activeGroup === 'status') {
-    skyStatusBuckets(arr).forEach(g => groups.push({ ...g, pid: '' }));
+    glassyStatusBuckets(arr).forEach(g => groups.push({ ...g, pid: '' }));
   } else if (activeGroup === 'due') {
     const today = TODAY(), tomorrow = shift(today, 1);
     const odTasks = arr.filter(k => !k.done && k.due && k.due < today);
@@ -4633,7 +4668,7 @@ function skyFolderDeck(arr) {
   } else {
     const byPid = new Map();
     for (const k of arr) {
-      const key = k.pid || '';
+      const key = glassyTaskProjKey(k);
       if (!byPid.has(key)) byPid.set(key, []);
       byPid.get(key).push(k);
     }
@@ -4656,8 +4691,11 @@ function skyFolderDeck(arr) {
 
   let openKey = '';
   if (groups.length) {
-    if (ui.skyFolder === null) openKey = groups[0].key;
-    else if (ui.skyFolder !== '') openKey = groups.some(g => g.key === ui.skyFolder) ? ui.skyFolder : groups[0].key;
+    if (ui.glassyFolder === null) openKey = groups[0].key;
+    else if (ui.glassyFolder !== '') {
+      openKey = groups.some(g => g.key === ui.glassyFolder) ? ui.glassyFolder : groups[0].key;
+      if (ui.glassyFolder !== openKey) ui.glassyFolder = openKey;
+    }
   }
 
   const shelfHtml = groups.map(g => {
@@ -4666,60 +4704,55 @@ function skyFolderDeck(arr) {
     const doneN = g.tasks.filter(k => k.done).length;
     const odN = g.tasks.filter(k => !k.done && k.due && k.due < TODAY()).length;
     const pct = g.tasks.length ? Math.round(doneN / g.tasks.length * 100) : 0;
-    const previews = g.tasks.slice(0, 4).map((k, i) => `
-      <div class="sky-mini-card c${i + 1}">
-        <div class="smc-row"><span class="smc-dot p${esc(k.prio)}"></span><span class="smc-t">${esc(k.title)}</span></div>
-        <div class="smc-sub"><span>${esc(PRIO[k.prio].n)}</span><span>·</span><span>${esc(k.done ? '已完成' : human(k.due))}</span></div>
-        <div class="smc-bar"></div>
-      </div>`).join('');
-    return `<button type="button" class="sky-folder sky-tone-${esc(g.tone)}${isOpen ? ' is-open' : ''}" data-act="sky-folder" data-fk="${esc(g.key)}" aria-expanded="${isOpen ? 'true' : 'false'}">
-      <div class="sky-folder-back" aria-hidden="true"><div class="sky-folder-back-fill"></div></div>
-      <div class="sky-folder-stack" aria-hidden="true">${previews}</div>
-      <div class="sky-folder-front">
-        <div class="sky-folder-glare" aria-hidden="true"></div>
-        <div class="sky-folder-top">
-          <span class="sky-folder-badge">${esc(g.badge)} · ${g.tasks.length}</span>
-          <span class="sky-folder-state">${isOpen ? '展开中 ›' : '展开'}</span>
+    const previews = glassyFolderPreviewHtml(g.tasks);
+    return `<button type="button" class="glassy-folder glassy-tone-${esc(g.tone)}${isOpen ? ' is-open' : ''}" data-act="glassy-folder" data-fk="${esc(g.key)}" aria-expanded="${isOpen ? 'true' : 'false'}">
+      <div class="glassy-folder-back" aria-hidden="true"><div class="glassy-folder-back-fill"></div></div>
+      <div class="glassy-folder-stack" aria-hidden="true">${previews}</div>
+      <div class="glassy-folder-front">
+        <div class="glassy-folder-glare" aria-hidden="true"></div>
+        <div class="glassy-folder-top">
+          <span class="glassy-folder-badge">${esc(g.badge)} · ${g.tasks.length}</span>
+          <span class="glassy-folder-state">${isOpen ? '展开中 ›' : '展开'}</span>
         </div>
-        <div class="sky-folder-meta">
-          <strong class="sky-folder-title">${esc(g.title)}</strong>
-          <div class="sky-folder-sub">
+        <div class="glassy-folder-meta">
+          <strong class="glassy-folder-title">${esc(g.title)}</strong>
+          <div class="glassy-folder-sub">
             ${openN && g.key !== 'status:overdue' ? `<span>${openN} 待办</span>` : ''}
-            ${odN ? `<span class="sky-f-od">${odN} 逾期</span>` : ''}
+            ${odN ? `<span class="glassy-f-od">${odN} 逾期</span>` : ''}
             ${doneN ? `<span>${doneN} 完成</span>` : ''}
           </div>
-          <div class="sky-folder-bar"><span style="width:${pct}%"></span></div>
+          <div class="glassy-folder-bar"><span style="width:${pct}%"></span></div>
         </div>
       </div>
     </button>`;
   }).join('');
 
   const active = groups.find(g => g.key === openKey);
-  const deckHtml = active ? `<section class="sky-deck sky-tone-${esc(active.tone)}" aria-label="${esc(active.title)}">
-    <div class="sky-deck-h">
-      <span class="sky-deck-dot" aria-hidden="true"></span>
+  const deckHtml = active ? `<section class="glassy-deck glassy-tone-${esc(active.tone)}" aria-label="${esc(active.title)}">
+    <div class="glassy-deck-h">
+      <span class="glassy-deck-dot" aria-hidden="true"></span>
       <h3>${esc(active.title)}</h3>
-      <span class="sky-deck-sub">${esc(active.sub ? active.sub + ' · ' : '')}共 ${active.tasks.length} 件</span>
+      <span class="glassy-deck-sub">${esc(active.sub ? active.sub + ' · ' : '')}共 ${active.tasks.length} 件</span>
       <div class="sp">
         ${active.pid ? `<button type="button" class="btn btn-sm" data-act="add-task-to" data-id="${esc(active.pid)}">${I.plus}加到该项目</button>` : ''}
-        <button type="button" class="btn btn-sm sky-close-btn" data-act="sky-folder-close">收起总览</button>
+        <button type="button" class="btn btn-sm glassy-close-btn" data-act="glassy-folder-close">收起总览</button>
       </div>
     </div>
     <div class="list">${active.tasks.map(taskRow).join('')}</div>
   </section>` : '';
 
-  return `<div class="sky-stage${openKey ? ' has-open' : ''}">
-      <div class="sky-shelf">${shelfHtml}</div>
+  return `<div class="glassy-stage${openKey ? ' has-open' : ''}">
+      <div class="glassy-shelf">${shelfHtml}</div>
       ${deckHtml}
     </div>`;
 }
 
-function skyFlatGrouped(arr, activeGroup) {
+function glassyFlatGrouped(arr, activeGroup) {
   if (activeGroup === 'due') return groupedList(arr);
   if (activeGroup === 'status') {
-    return skyStatusBuckets(arr).map(g => `<div class="dgroup">
+    return glassyStatusBuckets(arr).map(g => `<div class="dgroup">
       <div class="dgroup-h">
-        <span class="sky-dg-dot t-${esc(g.tone)}" aria-hidden="true"></span>
+        <span class="glassy-dg-dot t-${esc(g.tone)}" aria-hidden="true"></span>
         <span class="dg-d">${esc(g.title)}</span>
         <span class="dg-x">${esc(g.sub)}</span>
         <span class="dg-n">${T('groupCount', g.tasks.length)}</span>
@@ -4729,7 +4762,7 @@ function skyFlatGrouped(arr, activeGroup) {
   if (activeGroup === 'project') {
     const byPid = new Map();
     for (const k of arr) {
-      const key = k.pid || '';
+      const key = glassyTaskProjKey(k);
       if (!byPid.has(key)) byPid.set(key, []);
       byPid.get(key).push(k);
     }
@@ -4740,7 +4773,7 @@ function skyFlatGrouped(arr, activeGroup) {
       const ks = byPid.get(pid) || [];
       return `<div class="dgroup">
         <div class="dgroup-h">
-          <span class="sky-dg-dot${p && p.status === 'blocked' ? ' t-peach' : ''}" aria-hidden="true"></span>
+          <span class="glassy-dg-dot${p && p.status === 'blocked' ? ' t-peach' : ''}" aria-hidden="true"></span>
           <span class="dg-d">${esc(p ? p.name : T('filterNoProj'))}</span>
           ${p && p.stage ? `<span class="dg-x">${esc(p.stage)}</span>` : ''}
           <span class="dg-n">${T('groupCount', ks.length)}</span>
@@ -4755,7 +4788,7 @@ function skyFlatGrouped(arr, activeGroup) {
     if (!ks.length) continue;
     blocks.push(`<div class="dgroup">
       <div class="dgroup-h">
-        <span class="sky-dg-dot t-${pTones[v]}" aria-hidden="true"></span>
+        <span class="glassy-dg-dot t-${pTones[v]}" aria-hidden="true"></span>
         <span class="dg-d">${esc(PRIO[v].n)}</span>
         <span class="dg-x">P${v} · ${esc(PRIO[v].s)}</span>
         <span class="dg-n">${T('groupCount', ks.length)}</span>
@@ -4775,7 +4808,7 @@ function vTasks() {
   else if (f === 'overdue') { arr = overdue(); emptyTxt = T('emptyOverdue'); }
   else if (f === 'upcoming') { arr = up.concat(sd); grouped = true; emptyTxt = T('emptyUpcoming'); }
   else if (f === 'done') { arr = S.tasks.filter(k => k.done).sort((a,b) => (b.doneAt||0)-(a.doneAt||0)); emptyTxt = T('emptyDone'); }
-  else { arr = S.tasks.slice().sort((a,b) => (a.done-b.done) || (a.prio-b.prio) || ((a.due||'9')>(b.due||'9')?1:-1)); }
+  else { arr = S.tasks.slice().sort(compareTasks); }
 
   // 项目筛选叠加在任何 tab 之上
   if (pf === '__none') arr = arr.filter(k => !k.pid);
@@ -4790,9 +4823,9 @@ function vTasks() {
   ];
   const openProjs = S.projects.filter(p => p.status !== 'done');
   const board = skinIs('almond');
-  const isSky = skinIs('sky');
-  if (isSky) {
-    arr = S.tasks.slice().sort((a,b) => (a.done-b.done) || (a.prio-b.prio) || ((a.due||'9')>(b.due||'9')?1:-1));
+  const isGlassy = skinIs('glassy');
+  if (isGlassy) {
+    arr = S.tasks.slice().sort(compareTasks);
     if (pf === '__none') arr = arr.filter(k => !k.pid);
     else if (pf) arr = arr.filter(k => k.pid === pf);
     emptyTxt = T('emptyDefault');
@@ -4817,20 +4850,20 @@ function vTasks() {
           <button class="btn btn-primary" type="submit">${I.plus}${T('btnAdd')}</button>
         </div></form></div></div>`;
   if (board) return intro + taskBoard(arr, segs, pf ? T('emptyProjFilter') : emptyTxt);
-  const skyActiveGroup = (ui.skyGroup === 'status' || ui.skyGroup === 'project' || ui.skyGroup === 'priority' || ui.skyGroup === 'due') ? ui.skyGroup : 'priority';
-  const headerControls = isSky
-    ? `<div class="seg" role="group" aria-label="筛选与分组">${[['priority', '按优先级'], ['status', '按状态'], ['project', '按项目'], ['due', '按日期']].map(([k, n]) => `<button type="button" data-act="sky-group" data-g="${k}" class="${skyActiveGroup === k ? 'on' : ''}">${n}</button>`).join('')}</div>
-      <div class="seg sky-mode-seg" role="group" aria-label="视图形式">
-        <button type="button" data-act="sky-mode" data-m="folder" class="${ui.skyMode !== 'cards' ? 'on' : ''}">${I.proj}文件夹</button>
-        <button type="button" data-act="sky-mode" data-m="cards" class="${ui.skyMode === 'cards' ? 'on' : ''}">${I.task}卡片</button>
+  const glassyActiveGroup = (ui.glassyGroup === 'status' || ui.glassyGroup === 'project' || ui.glassyGroup === 'priority' || ui.glassyGroup === 'due') ? ui.glassyGroup : 'priority';
+  const headerControls = isGlassy
+    ? `<div class="seg" role="group" aria-label="筛选与分组">${[['priority', '按优先级'], ['status', '按状态'], ['project', '按项目'], ['due', '按日期']].map(([k, n]) => `<button type="button" data-act="glassy-group" data-g="${k}" class="${glassyActiveGroup === k ? 'on' : ''}">${n}</button>`).join('')}</div>
+      <div class="seg glassy-mode-seg" role="group" aria-label="视图形式">
+        <button type="button" data-act="glassy-mode" data-m="folder" class="${ui.glassyMode !== 'cards' ? 'on' : ''}">${I.proj}文件夹</button>
+        <button type="button" data-act="glassy-mode" data-m="cards" class="${ui.glassyMode === 'cards' ? 'on' : ''}">${I.task}卡片</button>
       </div>`
     : `<div class="seg">${segs.map(([k,n]) => `<button data-act="tfilter" data-f="${esc(k)}" class="${esc(f===k?'on':'')}">${n}</button>`).join('')}</div>`;
   const bodyContent = arr.length
-    ? (isSky
-        ? (ui.skyMode !== 'cards' ? skyFolderDeck(arr) : skyFlatGrouped(arr, skyActiveGroup))
+    ? (isGlassy
+        ? (ui.glassyMode !== 'cards' ? glassyFolderDeck(arr) : glassyFlatGrouped(arr, glassyActiveGroup))
         : (grouped ? groupedList(arr) : `<div class="list">${arr.map(taskRow).join('')}</div>`))
     : emptyBox(pf ? T('emptyProjFilter') : emptyTxt, 'ok');
-  return intro + `<div class="card${isSky ? ' sky-tasks-card' : ''}"><div class="card-h">${I.task}<h2>${T('taskListTitle')}</h2>
+  return intro + `<div class="card${isGlassy ? ' glassy-tasks-card' : ''}"><div class="card-h">${I.task}<h2>${T('taskListTitle')}</h2>
       <div class="sp">${headerControls}</div></div>
       ${openProjs.length ? `<div class="subbar">
         <span class="sb-l">${T('filterByProj')}</span>
@@ -4959,7 +4992,7 @@ function vReview() {
   doneArr.forEach(k => { const d = ds(new Date(k.doneAt)); days[d] = (days[d]||0)+1; });
   const bestDay = Object.entries(days).sort((a,b)=>b[1]-a[1])[0];
 
-  const isSky = skinIs('sky');
+  const isGlassy = skinIs('glassy');
   const ratePct = doneArr.length ? (created ? Math.round(doneArr.length / Math.max(created, doneArr.length) * 100) : 100) : 0;
   const statsHtml = `<div class="stats">
         <div class="stat"><div class="n">${doneArr.length}</div><div class="l">${T('stDoneTasks')}</div></div>
@@ -4989,7 +5022,7 @@ function vReview() {
         ${ent.map(([k,c]) => {
           const nm = k === '__none' ? T('noProjLabel') : projName(k);
           return `<div class="bar-row"><span class="bl" title="${esc(nm)}">${esc(nm.length>9?nm.slice(0,9)+'…':nm)}</span>
-            <span class="bar-track"><span class="bar-fill" style="width:${esc(Math.round(c/mx2*100))}%;background:${esc(k==='__none'?'#a9bebd':(isSky?'linear-gradient(90deg,#5ce09e,#2bb873)':'linear-gradient(90deg,#0d9488,#0e93b5)'))}"></span></span>
+            <span class="bar-track"><span class="bar-fill" style="width:${esc(Math.round(c/mx2*100))}%;background:${esc(k==='__none'?'#a9bebd':(isGlassy?'linear-gradient(90deg,#5ce09e,#2bb873)':'linear-gradient(90deg,#0d9488,#0e93b5)'))}"></span></span>
             <span class="bv">${T('barUnit', c)}</span></div>`;
         }).join('')}
       </div></div></div>`;
@@ -5000,11 +5033,11 @@ function vReview() {
      <button class="btn" data-act="week" data-d="0">${T('wCur')}</button>
      <button class="btn" data-act="week" data-d="1" ${off>=0?'disabled style="opacity:.45"':''}>${T('wNext')}</button>`)
   + `<div class="card"><div class="card-h">${I.chart}<h2>${T('doneWhat', label)}</h2></div><div class="card-b">
-      ${isSky ? `<div class="sky-review-top">${skyDonut(ratePct, '计划完成率', 'skyMintGradReview')}${statsHtml}</div>` : statsHtml}
+      ${isGlassy ? `<div class="glassy-review-top">${glassyDonut(ratePct, '计划完成率', 'glassyMintGradReview')}${statsHtml}</div>` : statsHtml}
       <div style="margin-top:14px;font-size:12.5px;color:var(--text-2)">
         ${doneArr.length ? T('rateLine', ratePct, bestDay ? bestDay[0].slice(5).replace('-','/') : '', bestDay ? bestDay[1] : 0) : T('noDoneThisWeek')}
       </div></div></div>`
-  + (isSky && effortCard ? `<div class="sky-review-grid">${prioCard}${effortCard}</div>` : (prioCard + effortCard))
+  + (isGlassy && effortCard ? `<div class="glassy-review-grid">${prioCard}${effortCard}</div>` : (prioCard + effortCard))
   + `<div class="card"><div class="card-h">${I.alert}<h2>${T('blockSummary')}</h2>
       <div class="sp"><span class="pill ${esc((od.length+st.length)?'red':'teal')}">${T('blockUnit', od.length + st.length)}</span></div></div>
       <div class="card-b">${(od.length || st.length) ? `
@@ -5339,10 +5372,10 @@ function patchTaskToggle(k) {
   const row = view && view.querySelector(`.item[data-task-id="${CSS.escape(k.id)}"]`);
   if (!row) return false;
 
-  const isSky = skinIs('sky');
+  const isGlassy = skinIs('glassy');
   const t = TODAY();
-  const g = (ui.skyGroup === 'status' || ui.skyGroup === 'project' || ui.skyGroup === 'priority' || ui.skyGroup === 'due') ? ui.skyGroup : 'priority';
-  if (isSky) {
+  const g = (ui.glassyGroup === 'status' || ui.glassyGroup === 'project' || ui.glassyGroup === 'priority' || ui.glassyGroup === 'due') ? ui.glassyGroup : 'priority';
+  if (isGlassy) {
     // 按状态分组或按日期中的逾期项切换完成态会跨文件夹移动，交由静默重绘处理
     if (g === 'status') return false;
     if (g === 'due' && k.due && k.due < t) return false;
@@ -5383,13 +5416,10 @@ function patchTaskToggle(k) {
     const sorted = siblings.slice().sort((a, b) => {
       const ka = tById(a.dataset.taskId), kb = tById(b.dataset.taskId);
       if (!ka || !kb) return 0;
-      return (Number(ka.done) - Number(kb.done))
-          || (ka.prio - kb.prio)
-          || ((ka.due || '9') > (kb.due || '9') ? 1 : (ka.due || '9') < (kb.due || '9') ? -1 : 0)
-          || (rank.get(a) - rank.get(b));
+      return compareTasks(ka, kb) || (rank.get(a) - rank.get(b));
     });
     if (sorted.some((el, idx) => el !== siblings[idx])) {
-      list.classList.add('sky-list-settled');
+      list.classList.add('glassy-list-settled');
       for (let i = sorted.length - 1; i >= 0; i--) {
         const node = sorted[i];
         const next = sorted[i + 1] || null;
@@ -5448,30 +5478,34 @@ function patchTaskToggle(k) {
     }
   }
 
-  // 5) 同步玻璃文件夹上的待办/完成计数与进度条（触发平滑 width 过渡）
-  if (isSky && ui.skyMode !== 'cards') {
-    const fk = g === 'priority' ? 'prio:' + k.prio : g === 'project' ? 'proj:' + (k.pid || '__none') : 'due:' + (k.due || '__none');
-    const folder = view.querySelector(`.sky-folder[data-fk="${CSS.escape(fk)}"]`);
+  // 5) 同步玻璃文件夹上的待办/完成计数、进度条与封面迷你卡片预览
+  if (isGlassy && ui.glassyMode !== 'cards') {
+    const kProj = glassyTaskProjKey(k);
+    const fk = g === 'priority' ? 'prio:' + k.prio : g === 'project' ? 'proj:' + (kProj || '__none') : 'due:' + (k.due || '__none');
+    const folder = view.querySelector(`.glassy-folder[data-fk="${CSS.escape(fk)}"]`);
     if (folder) {
       const pf = ui.projFilter;
       let pool = S.tasks;
       if (pf === '__none') pool = pool.filter(x => !x.pid);
       else if (pf) pool = pool.filter(x => x.pid === pf);
-      const ks = g === 'priority' ? pool.filter(x => Number(x.prio) === Number(k.prio))
-               : g === 'project' ? pool.filter(x => (x.pid || '') === (k.pid || ''))
-               : pool.filter(x => !(!x.done && x.due && x.due < t) && (x.due || '') === (k.due || ''));
+      const ks = (g === 'priority' ? pool.filter(x => Number(x.prio) === Number(k.prio))
+               : g === 'project' ? pool.filter(x => glassyTaskProjKey(x) === kProj)
+               : pool.filter(x => !(!x.done && x.due && x.due < t) && (x.due || '') === (k.due || '')))
+        .slice().sort(compareTasks);
       const openN = ks.filter(x => !x.done).length;
       const doneN = ks.filter(x => x.done).length;
       const odN = ks.filter(x => !x.done && x.due && x.due < t).length;
       const pct = ks.length ? Math.round(doneN / ks.length * 100) : 0;
-      const sub = folder.querySelector('.sky-folder-sub');
+      const sub = folder.querySelector('.glassy-folder-sub');
       if (sub) {
-        sub.innerHTML = `${openN ? `<span>${openN} 待办</span>` : ''}${odN ? `<span class="sky-f-od">${odN} 逾期</span>` : ''}${doneN ? `<span>${doneN} 完成</span>` : ''}`;
+        sub.innerHTML = `${openN ? `<span>${openN} 待办</span>` : ''}${odN ? `<span class="glassy-f-od">${odN} 逾期</span>` : ''}${doneN ? `<span>${doneN} 完成</span>` : ''}`;
       }
-      const bar = folder.querySelector('.sky-folder-bar span');
+      const bar = folder.querySelector('.glassy-folder-bar span');
       if (bar) bar.style.width = pct + '%';
+      const stack = folder.querySelector('.glassy-folder-stack');
+      if (stack) stack.innerHTML = glassyFolderPreviewHtml(ks);
     }
-  } else if (!isSky) {
+  } else if (!isGlassy) {
     const odBtn = view.querySelector('[data-act="tfilter"][data-f="overdue"]');
     if (odBtn) {
       const odN = overdue().length;
@@ -5486,39 +5520,39 @@ async function act(a, el) {
   switch (a) {
     case 'nav': ui.view = el.dataset.nav; window.scrollTo({top:0,behavior:'smooth'}); render(); return;
     case 'go': ui.view = el.dataset.to; window.scrollTo({top:0,behavior:'smooth'}); render(); return;
-    case 'go-upcoming': ui.view = 'tasks'; ui.taskFilter = 'upcoming'; ui.projFilter = ''; ui.skyGroup = 'status'; ui.skyFolder = 'status:upcoming'; window.scrollTo({top:0,behavior:'smooth'}); render(); return;
+    case 'go-upcoming': ui.view = 'tasks'; ui.taskFilter = 'upcoming'; ui.projFilter = ''; ui.glassyGroup = 'status'; ui.glassyFolder = 'status:upcoming'; window.scrollTo({top:0,behavior:'smooth'}); render(); return;
     case 'goproj': ui.view = 'projects'; window.scrollTo({top:0,behavior:'smooth'}); render(); return;
-    case 'tfilter': ui.taskFilter = el.dataset.f; ui.skyFolder = null; render(); return;
-    case 'sky-mode': ui.skyMode = el.dataset.m === 'cards' ? 'cards' : 'folder'; render(); return;
-    case 'sky-group': {
+    case 'tfilter': ui.taskFilter = el.dataset.f; ui.glassyFolder = null; render(); return;
+    case 'glassy-mode': ui.glassyMode = el.dataset.m === 'cards' ? 'cards' : 'folder'; render(); return;
+    case 'glassy-group': {
       const g = el.dataset.g;
       if (g === 'priority' || g === 'status' || g === 'project' || g === 'due') {
-        ui.skyGroup = g;
-        ui.skyFolder = null;
+        ui.glassyGroup = g;
+        ui.glassyFolder = null;
         render();
       }
       return;
     }
-    case 'sky-folder': {
+    case 'glassy-folder': {
       const fk = el.dataset.fk || '';
-      ui.skyFolder = ui.skyFolder === fk || (ui.skyFolder === null && el.classList.contains('is-open')) ? '' : fk;
+      ui.glassyFolder = (ui.glassyFolder === fk || el.classList.contains('is-open')) ? '' : fk;
       render();
       return;
     }
-    case 'sky-folder-close': ui.skyFolder = ''; render(); return;
-    case 'sky-pie-go': {
+    case 'glassy-folder-close': ui.glassyFolder = ''; render(); return;
+    case 'glassy-pie-go': {
       const target = el.dataset.target || '';
       if (target === 'projects') {
         ui.view = 'projects';
       } else {
         ui.view = 'tasks';
         ui.projFilter = '';
-        ui.skyGroup = 'status';
+        ui.glassyGroup = 'status';
         if (target === 'done' || target === 'overdue' || target === 'today') {
           ui.taskFilter = target;
-          ui.skyFolder = 'status:' + target;
+          ui.glassyFolder = 'status:' + target;
         } else {
-          ui.skyFolder = null;
+          ui.glassyFolder = null;
         }
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -5711,14 +5745,14 @@ function openProjEdit(id) {
 function bind() {
   const filter = $('boardFilter');
   if (filter) filter.onchange = () => { ui.projFilter = filter.value; render(); };
-  const pieBox = $('skyHeroPie');
+  const pieBox = $('glassyHeroPie');
   if (pieBox) {
-    const wrap = pieBox.querySelector('.sky-pie-wrap');
-    const center = pieBox.querySelector('.sky-pie-center');
+    const wrap = pieBox.querySelector('.glassy-pie-wrap');
+    const center = pieBox.querySelector('.glassy-pie-center');
     const valEl = center && center.querySelector('b');
     const subEl = center && center.querySelector('span');
-    const slices = pieBox.querySelectorAll('.sky-pie-slice');
-    const items = pieBox.querySelectorAll('.sky-pie-item');
+    const slices = pieBox.querySelectorAll('.glassy-pie-slice');
+    const items = pieBox.querySelectorAll('.glassy-pie-item');
     const setActive = (src) => {
       if (!src) {
         delete pieBox.dataset.active;
@@ -5747,9 +5781,9 @@ function bind() {
     pieBox.querySelectorAll('[data-pie-key]').forEach(node => {
       node.addEventListener('mouseenter', () => setActive(node));
       node.addEventListener('focus', () => setActive(node));
-      if (node.classList.contains('sky-pie-slice')) {
+      if (node.classList.contains('glassy-pie-slice')) {
         node.addEventListener('keydown', e => {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act('sky-pie-go', node); }
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act('glassy-pie-go', node); }
         });
       }
     });
@@ -5774,12 +5808,12 @@ function bind() {
     const t = TODAY();
     const prio = Number($('tPrio').value);
     ui.taskFilter = (due && due > t) ? 'upcoming' : 'today';
-    if (skinIs('sky') && ui.skyFolder !== '') {
-      const g = ui.skyGroup || 'priority';
-      if (g === 'priority') ui.skyFolder = 'prio:' + prio;
-      else if (g === 'status') ui.skyFolder = 'status:' + (due && due < t ? 'overdue' : (due && due > t ? 'upcoming' : 'today'));
-      else if (g === 'project') ui.skyFolder = 'proj:' + (pid || '__none');
-      else if (g === 'due') ui.skyFolder = 'due:' + (due && due < t ? '__overdue' : (due || '__none'));
+    if (skinIs('glassy') && ui.glassyFolder !== '') {
+      const g = ui.glassyGroup || 'priority';
+      if (g === 'priority') ui.glassyFolder = 'prio:' + prio;
+      else if (g === 'status') ui.glassyFolder = 'status:' + (due && due < t ? 'overdue' : (due && due > t ? 'upcoming' : 'today'));
+      else if (g === 'project') ui.glassyFolder = 'proj:' + (pid || '__none');
+      else if (g === 'due') ui.glassyFolder = 'due:' + (due && due < t ? '__overdue' : (due || '__none'));
     }
     save(true); render();
     toast(pid ? T('tAddedTo', projName(pid)) : T('tAdded'));
@@ -6139,20 +6173,22 @@ function projectStatusText(st){if(st==='done')return '已完成';if(st==='blocke
 
 /* ---- 主题切换模块（纯视觉，存 localStorage.personal_workbench_theme，不进 S / workbench.json） ---- */
 const SKINS = { litho: '石印 Litho', notion: 'Notion', claude: 'Claude',
-  almond: '杏仁看板', vermilion: '朱墨头版', sky: '琉璃晴 Glassy' };
+  almond: '杏仁看板', vermilion: '朱墨头版', glassy: '琉璃晴 Glassy' };
 ;(function(){
   const KEY = 'personal_workbench_theme';
-  const defaultSplit = skin => skin === 'litho' || skin === 'vermilion' || skin === 'sky';
+  const defaultSplit = skin => skin === 'litho' || skin === 'vermilion' || skin === 'glassy';
   const EN = document.documentElement.lang === 'en';
   const MODE_LBL = EN
     ? { auto: 'Auto', light: 'Light', dark: 'Dark' }
     : { auto: '自动', light: '浅色', dark: '深色' };
   const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
   let state = { skin: 'notion', mode: 'auto', split: false, dense: false };
+  let migratedSkin = false;
 
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (raw && Object.hasOwn(SKINS, raw.skin)) state.skin = raw.skin;
+    const rawSkin = raw && raw.skin === 'sky' ? (migratedSkin = true, 'glassy') : raw && raw.skin;
+    if (rawSkin && Object.hasOwn(SKINS, rawSkin)) state.skin = rawSkin;
     if (raw && Object.hasOwn(MODE_LBL, raw.mode)) state.mode = raw.mode;
     state.split = raw && typeof raw.split === 'boolean' ? raw.split : defaultSplit(state.skin);
     state.dense = raw && typeof raw.dense === 'boolean' ? raw.dense : false;
@@ -6229,13 +6265,13 @@ const SKINS = { litho: '石印 Litho', notion: 'Notion', claude: 'Claude',
         apply(true);
         if (!changed || !S) return;
         ui.selectedTask = '';
-        if (ui.view === 'tasks' && (skins.includes('almond') || skins.includes('sky'))) {
+        if (ui.view === 'tasks' && (skins.includes('almond') || skins.includes('glassy'))) {
           // 切换版式时保留录入中的草稿。
           const fields = ['tTitle', 'tPrio', 'tDue', 'tPid'];
           const values = fields.map(id => $(id)?.value ?? '');
           render();
           fields.forEach((id, i) => { if ($(id)) $(id).value = values[i]; });
-        } else if ((ui.view === 'focus' && (skins.includes('vermilion') || skins.includes('sky'))) || (ui.view === 'review' && skins.includes('sky'))) render();
+        } else if ((ui.view === 'focus' && (skins.includes('vermilion') || skins.includes('glassy'))) || (ui.view === 'review' && skins.includes('glassy'))) render();
         else if (skins.includes('almond') || skins.includes('vermilion')) renderNav();
       }
     },
@@ -6280,7 +6316,7 @@ const SKINS = { litho: '石印 Litho', notion: 'Notion', claude: 'Claude',
     else if (mq.addListener) mq.addListener(onMq);
   }
 
-  apply(false);
+  apply(migratedSkin);
 })();
 
 /* ================= Litho Game-Feel Runtime (Litho-only, zero impact on other skins) ================= */
