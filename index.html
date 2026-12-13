@@ -979,7 +979,7 @@ input[type=text].it-title-input,.it-title-input{
   .lang-btn{order:3}
   .theme-trigger{width:34px;height:30px;padding:0;justify-content:center;border-radius:20px}
   .theme-name,.theme-mode-tag,.theme-caret{display:none}
-  .theme-pop{left:auto;right:0;width:228px}
+  .theme-pop{left:auto;right:0;width:252px}
   .nav-label,.nav-foot{display:none}
   .nav-scroll{
     display:flex;gap:8px;overflow-x:auto;padding:1px 0 3px;
@@ -2052,14 +2052,14 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{
   --surface-2:light-dark(#f4faf6,#1a2820);
   --text:light-dark(#17241c,#f1f7f3);
   --text-2:light-dark(#526559,#a3b8ab);
-  --text-3:light-dark(#83968a,#708478);
+  --text-3:light-dark(#5b6f63,#788d80);
   --text-4:var(--text-3);
   --line:light-dark(#d1e0d7,#28392f);
   --line-soft:light-dark(#e4efe8,#1e2c24);
   --accent:light-dark(#2EC468,#5CE08C);
   --accent-dark:light-dark(#20A955,#7CEBA4);
   --accent-deep:light-dark(#157A3D,#B8F7CE);
-  --on-accent:light-dark(#ffffff,#072112);
+  --on-accent:light-dark(#072112,#072112);
   --accent-soft:light-dark(rgba(46,196,104,.12),rgba(92,224,140,.17));
   --accent-soft2:light-dark(rgba(46,196,104,.06),rgba(92,224,140,.1));
   --cyan:light-dark(#328CC0,#7EC8EC);
@@ -2139,12 +2139,12 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{
     box-shadow:0 8px 18px -8px rgba(46,196,104,.52),inset 0 1px 1px rgba(255,255,255,.58);
   }
   .brand-t{letter-spacing:-.02em;font-weight:720;color:var(--text)}
-  #navScroll{position:relative}
+  #navScroll{position:relative;display:flex;flex-direction:column;gap:2px}
   .nav-glide{
     position:absolute;left:0;top:0;pointer-events:none;z-index:0;border-radius:14px;
-    background:light-dark(rgba(255,255,255,.86),rgba(152,201,104,.15));
-    border:1px solid light-dark(rgba(255,255,255,.98),rgba(176,214,93,.24));
-    box-shadow:0 6px 18px -10px light-dark(rgba(74,104,52,.2),rgba(0,0,0,.48)),inset 0 1px 0 light-dark(#ffffff,rgba(255,255,255,.12));
+    background:light-dark(rgba(255,255,255,.86),rgba(92,224,140,.15));
+    border:1px solid light-dark(rgba(255,255,255,.98),rgba(92,224,140,.28));
+    box-shadow:0 6px 18px -10px light-dark(rgba(46,98,74,.2),rgba(0,0,0,.48)),inset 0 1px 0 light-dark(#ffffff,rgba(255,255,255,.12));
     transition:transform .34s var(--glassy-ease),width .34s var(--glassy-ease),height .34s var(--glassy-ease);
     will-change:transform,width,height;
   }
@@ -2238,12 +2238,17 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{
   .card:has(#taskForm) > .card-b{padding:14px 18px}
   #taskForm{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
   #taskForm > .form{display:contents}
-  #taskForm .f{gap:0}
-  #taskForm .f > label{display:none}
-  #taskForm .f:has(#tTitle){flex:1 1 220px}
-  #taskForm .f:has(#tPrio){flex:0 0 206px !important}
-  #taskForm .f:has(#tDue){flex:0 0 144px !important}
-  #taskForm .f:has(#tPid){flex:0 1 164px}
+  #taskForm .f{gap:0;position:relative}
+  #taskForm .f > label{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+  }
+  @media (min-width:861px){
+    #taskForm .f:has(#tTitle){flex:1 1 220px}
+    #taskForm .f:has(#tPrio){flex:0 0 206px !important}
+    #taskForm .f:has(#tDue){flex:0 0 144px !important}
+    #taskForm .f:has(#tPid){flex:0 1 164px}
+  }
   #taskForm button[type="submit"]{flex:0 0 auto;padding:9px 20px}
 
   /* 焦点双栏比例 */
@@ -2521,7 +2526,10 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{
       white-space:nowrap;
       overflow:hidden;
       text-overflow:ellipsis;
-      height:39px;
+      min-height:39px;
+    }
+    @media (min-width:861px){
+      select{height:39px}
     }
     select::picker-icon{
       color:var(--text-3);
@@ -3162,7 +3170,7 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{
   .ico-btn.red:hover{background:var(--danger-soft);color:var(--danger)}
   .pill{padding:2.5px 9.5px;border-radius:999px;font-size:11px;font-weight:580;line-height:1.55;box-shadow:none !important}
   .pill.red{background:var(--danger-soft);color:var(--danger)}
-  .pill.teal{background:var(--accent-soft);color:var(--accent)}
+  .pill.teal{background:var(--accent-soft);color:var(--accent-deep)}
   .pill.cyan{background:light-dark(rgba(20,28,42,.045),rgba(255,255,255,.07));color:var(--text-2)}
   .pill.warn{background:var(--warn-soft);color:var(--warn)}
   .pill.gray{background:light-dark(rgba(20,28,42,.04),rgba(255,255,255,.06));color:var(--text-3)}
@@ -3259,7 +3267,10 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{
   }
   @media (max-width:860px){
     .nav{background:var(--nav-mobile-bg);border-right:none;box-shadow:var(--sh-2);padding:12px 12px 10px}
+    #navScroll{flex-direction:row;gap:8px}
     .main{padding:16px 14px 48px}
+    #taskForm .f{flex:1 1 100% !important}
+    #taskForm button[type="submit"]{width:100%}
     .glassy-ring-box{flex-direction:column;align-items:center;padding:16px}
     .glassy-pie-legend{width:100%}
     .glassy-tasks-card{min-height:380px}
@@ -3624,7 +3635,9 @@ const I18N = {
     goTasks: '去待办', exportBackup: '导出备份',
     todayList: '今天的清单', todayHint: '昨天没做完的会自动留在这里，不会消失',
     addTask: '加任务', todayEmpty: '今天没有待办了，去「待办事项」加一条。',
-    upNext: '接下来几天', upHint: '还没到期，先有个数', upAll: n => `全部 ${n} 件`,
+    upNext: '接下来几天', upHint: '还没到期，先有个数',
+    upRangeLabel: '未来天数范围', upDays: d => `${d}天`, upRangeAll: n => `全部 ${n}`,
+    upRangeEmpty: d => `未来 ${d} 天暂无安排`, upRangeShowAll: n => `查看全部 ${n} 件`,
     projProgress: '项目进展', allProjects: '全部项目', noProjects: '还没有在跑的项目。',
 
     tasksHead: '待办事项',
@@ -4453,7 +4466,7 @@ function render(opts) {
     $('view').classList.remove('glassy-no-anim');
     $('hero').classList.remove('glassy-no-anim');
   }
-  renderNav();
+  renderNav(true);
   $('hero').innerHTML = ui.view === 'focus' && !skinIs('vermilion') ? heroBanner() : '';
   renderNudge(); renderFocus();
   const v = { focus: vFocus, tasks: vTasks, notes: vNotes, projects: vProjects, review: vReview, backup: vBackup }[ui.view];
@@ -4497,7 +4510,7 @@ function render(opts) {
   }
 }
 
-function renderNav() {
+function renderNav(skipGlide) {
   const t = new Date();
   document.title = T('appName');
   $('brandName').textContent = T('appName');
@@ -4528,9 +4541,11 @@ function renderNav() {
       try { on.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); } catch (e) {}
     }
   }
+  const ns = $('navScroll');
   if (skinIs('glassy')) {
-    const ns = $('navScroll');
-    glassyMountGlide(ns, ns && ns.querySelector('.nav-item.on'), 'nav-glide', null, true);
+    if (!skipGlide) glassyMountGlide(ns, ns && ns.querySelector('.nav-item.on'), 'nav-glide', null, true);
+  } else if (ns) {
+    ns.classList.remove('has-glide');
   }
 }
 
@@ -4812,15 +4827,15 @@ function vFocus() {
     const r = [3, 7, 30, 0].includes(ui.upRange) ? ui.upRange : 7;
     const up = r > 0 ? allUp.filter(k => dayDiff(t, k.due) <= r) : allUp;
     const rangeOpts = [
-      [3, LANG === 'en' ? '3d' : '3天'],
-      [7, LANG === 'en' ? '7d' : '7天'],
-      [30, LANG === 'en' ? '30d' : '30天'],
-      [0, LANG === 'en' ? `All ${all}` : `全部 ${all}`]
+      [3, T('upDays', 3)],
+      [7, T('upDays', 7)],
+      [30, T('upDays', 30)],
+      [0, T('upRangeAll', all)]
     ];
-    const rangeSeg = `<div class="seg glassy-up-seg" role="group" aria-label="${LANG === 'en' ? 'Upcoming range' : '未来天数范围'}">${rangeOpts.map(([v, lbl]) => `<button type="button" data-act="up-range" data-r="${v}" class="${r === v ? 'on' : ''}">${lbl}</button>`).join('')}</div>`;
+    const rangeSeg = `<div class="seg glassy-up-seg" role="group" aria-label="${esc(T('upRangeLabel'))}">${rangeOpts.map(([v, lbl]) => `<button type="button" data-act="up-range" data-r="${v}" class="${r === v ? 'on' : ''}">${esc(lbl)}</button>`).join('')}</div>`;
     const body = up.length
       ? (isGlassy ? glassyUpcomingTimeline(up) : `<div class="list">${up.map(taskRow).join('')}</div>`)
-      : `<div class="empty">${I.calm}<div>${LANG === 'en' ? `Nothing due in the next ${r} days` : `未来 ${r} 天暂无安排`}</div><button type="button" class="btn btn-sm" style="margin-top:8px" data-act="up-range" data-r="0">${LANG === 'en' ? `Show all ${all}` : `查看全部 ${all} 件`}</button></div>`;
+      : `<div class="empty">${I.calm}<div>${esc(T('upRangeEmpty', r))}</div><button type="button" class="btn btn-sm" style="margin-top:8px" data-act="up-range" data-r="0">${esc(T('upRangeShowAll', all))}</button></div>`;
     return `<div class="card"><div class="card-h">${I.fwd}<h2>${T('upNext')}</h2>
       <span class="hint">${T('upHint')}</span>
       <div class="sp">${rangeSeg}</div></div>
@@ -5121,13 +5136,13 @@ function glassyFlatGrouped(arr, activeGroup) {
 function vTasks() {
   const t = TODAY(), f = ui.taskFilter;
   const od = overdue().length, up = upcoming(), sd = someday();
-  const pf = ui.projFilter;
+  let pf = ui.projFilter;
 
   let arr, grouped = false, emptyTxt = T('emptyDefault');
   if (f === 'today') { arr = todayList(); emptyTxt = T('emptyToday'); }
   else if (f === 'overdue') { arr = overdue(); emptyTxt = T('emptyOverdue'); }
   else if (f === 'upcoming') { arr = up.concat(sd); grouped = true; emptyTxt = T('emptyUpcoming'); }
-  else if (f === 'done') { arr = S.tasks.filter(k => k.done).sort((a,b) => (b.doneAt||0)-(a.doneAt||0)); emptyTxt = T('emptyDone'); }
+  else if (f === 'done') { arr = S.tasks.filter(k => k.done).sort(compareTasks); emptyTxt = T('emptyDone'); }
   else { arr = S.tasks.slice().sort(compareTasks); }
 
   // 项目筛选叠加在任何 tab 之上
@@ -5144,7 +5159,13 @@ function vTasks() {
   const openProjs = S.projects.filter(p => p.status !== 'done');
   const board = skinIs('almond');
   const isGlassy = skinIs('glassy');
+  const glassyActiveGroup = (ui.glassyGroup === 'status' || ui.glassyGroup === 'project' || ui.glassyGroup === 'priority' || ui.glassyGroup === 'due') ? ui.glassyGroup : 'priority';
   if (isGlassy) {
+    if (glassyActiveGroup === 'project' && ui.glassyMode !== 'cards' && pf) {
+      ui.glassyFolder = 'proj:' + pf;
+      ui.projFilter = '';
+      pf = '';
+    }
     arr = S.tasks.slice().sort(compareTasks);
     if (pf === '__none') arr = arr.filter(k => !k.pid);
     else if (pf) arr = arr.filter(k => k.pid === pf);
@@ -5156,21 +5177,20 @@ function vTasks() {
       <span class="hint">${T('addTaskHint')}</span></div><div class="card-b">
       <form id="taskForm">
         <div class="form" style="margin-bottom:11px">
-          <div class="f grow"><label>${T('lblWhat')}</label><input type="text" id="tTitle" placeholder="${esc(T('phWhat'))}" maxlength="140" required></div>
-          <div class="f" style="flex:0 0 176px"><label>${T('lblPrio')}</label><select id="tPrio">
+          <div class="f grow"><label for="tTitle">${T('lblWhat')}</label><input type="text" id="tTitle" placeholder="${esc(T('phWhat'))}" maxlength="140" required></div>
+          <div class="f" style="flex:0 0 176px"><label for="tPrio">${T('lblPrio')}</label><select id="tPrio">
             ${Object.entries(PRIO).map(([v,p]) => `<option value="${esc(v)}"${v==='2'?' selected':''}>${p.n}${LANG==='en'?` (${p.s})`:`（${p.s}）`}</option>`).join('')}
           </select></div>
         </div>
         <div class="form">
-          <div class="f" style="flex:1 1 158px"><label>${T('lblDue')}</label><input type="date" id="tDue" value="${esc(t)}"></div>
-          <div class="f grow"><label>${T('lblLinkProj')}</label><select id="tPid">
+          <div class="f" style="flex:1 1 158px"><label for="tDue">${T('lblDue')}</label><input type="date" id="tDue" value="${esc(t)}"></div>
+          <div class="f grow"><label for="tPid">${T('lblLinkProj')}</label><select id="tPid">
             <option value="">${T('optNoProj')}</option>
             ${S.projects.map(p => `<option value="${esc(p.id)}"${pf===p.id?' selected':''}>${esc(p.name)}${p.status==='done'?(LANG==='en'?' (completed)':'（已完成）'):''}</option>`).join('')}
           </select></div>
           <button class="btn btn-primary" type="submit">${I.plus}${T('btnAdd')}</button>
         </div></form></div></div>`;
   if (board) return intro + taskBoard(arr, segs, pf ? T('emptyProjFilter') : emptyTxt);
-  const glassyActiveGroup = (ui.glassyGroup === 'status' || ui.glassyGroup === 'project' || ui.glassyGroup === 'priority' || ui.glassyGroup === 'due') ? ui.glassyGroup : 'priority';
   const headerControls = isGlassy
     ? `<div class="seg" role="group" aria-label="筛选与分组">${[['priority', '按优先级'], ['status', '按状态'], ['project', '按项目'], ['due', '按日期']].map(([k, n]) => `<button type="button" data-act="glassy-group" data-g="${k}" class="${glassyActiveGroup === k ? 'on' : ''}">${n}</button>`).join('')}</div>
       <div class="seg glassy-mode-seg" role="group" aria-label="视图形式">
@@ -5183,7 +5203,7 @@ function vTasks() {
         ? (ui.glassyMode !== 'cards' ? glassyFolderDeck(arr) : glassyFlatGrouped(arr, glassyActiveGroup))
         : (grouped ? groupedList(arr) : `<div class="list">${arr.map(taskRow).join('')}</div>`))
     : emptyBox(pf ? T('emptyProjFilter') : emptyTxt, 'ok');
-  const showProjSubbar = openProjs.length && !(isGlassy && glassyActiveGroup === 'project');
+  const showProjSubbar = openProjs.length && (!(isGlassy && glassyActiveGroup === 'project') || (ui.glassyMode === 'cards' && !!pf));
   return intro + `<div class="card${isGlassy ? ' glassy-tasks-card' : ''}"><div class="card-h">${I.task}<h2>${T('taskListTitle')}</h2>
       <div class="sp">${headerControls}</div></div>
       ${showProjSubbar ? `<div class="subbar">
@@ -5777,7 +5797,7 @@ function patchTaskToggle(k) {
   }
 
   // 2) 同步侧栏计数与顶部逾期提醒条（仅在内容变化时写 DOM）
-  renderNav();
+  renderNav(true);
   renderFocus();
 
   // 3) 同步右上角「逾期全部顺延」按钮
@@ -5892,11 +5912,12 @@ async function act(a, el) {
       return;
     }
     case 'filter-proj': {
-      // 从任务清单点：切换筛选；在琉璃晴「按项目」分组下直接展开对应项目文件夹；从项目页点：跳到待办并筛选
+      // 在琉璃晴「按项目」文件夹模式下（含跨页跳转）直接展开对应项目夹；其余模式（含卡片模式）正常切换 ui.projFilter
       const v = el.dataset.id || '';
-      if (skinIs('glassy') && ui.view === 'tasks' && ui.glassyGroup === 'project') {
+      if (skinIs('glassy') && ui.glassyGroup === 'project' && ui.glassyMode !== 'cards') {
         ui.projFilter = '';
         ui.glassyFolder = 'proj:' + (v || '__none');
+        if (ui.view !== 'tasks') { ui.view = 'tasks'; ui.taskFilter = 'all'; window.scrollTo({top:0,behavior:'smooth'}); }
         render();
         return;
       }
@@ -6610,8 +6631,10 @@ const SKINS = { litho: '石印 Litho', notion: 'Notion', claude: 'Claude',
           render();
           fields.forEach((id, i) => { if ($(id)) $(id).value = values[i]; });
         } else if ((ui.view === 'focus' && (skins.includes('vermilion') || skins.includes('glassy'))) || (ui.view === 'review' && skins.includes('glassy'))) render();
-        else if (skins.includes('almond') || skins.includes('vermilion')) renderNav();
-        else if (skins.includes('glassy')) glassyPlayGliders(null);
+        else {
+          if (skins.includes('almond') || skins.includes('vermilion')) renderNav();
+          if (skins.includes('glassy')) glassyPlayGliders(null);
+        }
       }
     },
     setMode(v) { if (Object.hasOwn(MODE_LBL, v)) { state.mode = v; apply(true); } },
